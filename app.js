@@ -12,6 +12,23 @@ let latestSearchSeq = 0;
 let saveChain = Promise.resolve();
 let isSavingBacklog = false;
 
+const PLATFORM_PRESETS = [
+  "Steam",
+  "Epic Games Store",
+  "GOG",
+  "Amazon Games",
+  "EA App",
+  "Ubisoft Connect",
+  "Battle.net",
+  "Xbox / PC Game Pass",
+  "Rockstar Games Launcher",
+  "Itch.io",
+  "PlayStation",
+  "Nintendo Switch",
+  "Emulatore",
+  "DRM-Free / Standalone"
+];
+
 const FALLBACK_GAME_THUMB =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
@@ -62,6 +79,14 @@ function decodeBase64UTF8(base64) {
   return new TextDecoder().decode(bytes);
 }
 
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 function normalizeTitleForMatch(title) {
   return (title || "")
     .toLowerCase()
@@ -81,6 +106,40 @@ function extractSteamAppIdFromQuery(rawQuery) {
     return urlMatch[1];
   }
   return null;
+}
+
+// Normalizza il nome di uno store verso il preset piattaforma quando si sposta in Owned
+function mapStoreToPlatformPreset(storeName) {
+  const s = (storeName || "").trim();
+  if (!s) return "";
+  const lower = s.toLowerCase();
+  if (lower === "steam") return "Steam";
+  if (lower.includes("epic")) return "Epic Games Store";
+  if (lower === "gog" || lower.startsWith("gog.")) return "GOG";
+  if (lower.includes("amazon")) return "Amazon Games";
+  if (lower.includes("ea ") || lower === "ea" || lower.includes("origin")) return "EA App";
+  if (lower.includes("ubisoft")) return "Ubisoft Connect";
+  if (lower.includes("battle.net") || lower.includes("blizzard")) return "Battle.net";
+  if (lower.includes("xbox") || lower.includes("game pass") || lower.includes("microsoft")) return "Xbox / PC Game Pass";
+  if (lower.includes("rockstar")) return "Rockstar Games Launcher";
+  if (lower.includes("itch")) return "Itch.io";
+  if (lower.includes("playstation") || lower.includes("psn") || lower.includes("ps5") || lower.includes("ps4")) return "PlayStation";
+  if (lower.includes("nintendo") || lower.includes("switch") || lower.includes("eshop")) return "Nintendo Switch";
+  if (lower.includes("emul")) return "Emulatore";
+  return s;
+}
+
+function getPlatformBadgeClass(platform) {
+  const p = (platform || "").toLowerCase();
+  if (!p) return "badge-neutral";
+  if (p.includes("steam")) return "badge-blue";
+  if (p.includes("epic")) return "badge-neutral";
+  if (p.includes("gog")) return "badge-purple";
+  if (p.includes("amazon")) return "badge-cyan";
+  if (p.includes("xbox") || p.includes("game pass") || p.includes("nintendo")) return "badge-green";
+  if (p.includes("emul")) return "badge-warn";
+  if (p.includes("ea ") || p === "ea app" || p.includes("ubisoft") || p.includes("battle")) return "badge-red";
+  return "badge-cyan";
 }
 
 // Identifica i giochi non collegati a storefront digitali PC (es. console/annunci/manuali)
@@ -115,6 +174,7 @@ function normalizeBacklogItem(raw, index = 0) {
     itadId: item.itadId || null,
     cheapsharkId: item.cheapsharkId ? String(item.cheapsharkId) : null,
     selectedStoreId: item.selectedStoreId || null,
+    ownedPlatform: typeof item.ownedPlatform === "string" ? item.ownedPlatform.trim() : "",
     released,
     releaseDate: typeof item.releaseDate === "string"
       ? item.releaseDate
@@ -256,6 +316,29 @@ function getReleaseDateText(game) {
   return "";
 }
 
+function getReleaseSortTimestamp(game) {
+  if (game.releaseDateISO) {
+    const t = Date.parse(`${game.releaseDateISO}T12:00:00Z`);
+    if (!Number.isNaN(t)) return t;
+  }
+  const text = getReleaseDateText(game);
+  if (!text || text.toUpperCase() === "TBA") return null;
+
+  const monthsIt = {
+    gen: 0, feb: 1, mar: 2, apr: 3, mag: 4, giu: 5,
+    lug: 6, ago: 7, set: 8, ott: 9, nov: 10, dic: 11
+  };
+  const dmyMatch = text.toLowerCase().match(/(\d{1,2})\s+([a-z]{3})\s+(19\d{2}|20\d{2})/);
+  if (dmyMatch && monthsIt[dmyMatch[2]] !== undefined) {
+    return Date.UTC(parseInt(dmyMatch[3], 10), monthsIt[dmyMatch[2]], parseInt(dmyMatch[1], 10));
+  }
+  const yearOnlyMatch = text.match(/\b(19\d{2}|20\d{2})\b/);
+  if (yearOnlyMatch) {
+    return Date.UTC(parseInt(yearOnlyMatch[1], 10), 11, 31);
+  }
+  return null;
+}
+
 function getReleaseBadgeInfo(game) {
   const released = isGameReleased(game);
   const dateText = getReleaseDateText(game);
@@ -384,6 +467,25 @@ function updateEngineBadge() {
   }
 }
 
+function syncToolbarVisibilityForTab() {
+  const isWishlist = currentTab === "wishlist";
+  const isOwned = currentTab === "owned";
+  const isStats = currentTab === "stats";
+
+  document.getElementById("sectionWishlist").classList.toggle("hidden", !isWishlist);
+  document.getElementById("sectionOwned").classList.toggle("hidden", !isOwned);
+  document.getElementById("sectionStats").classList.toggle("hidden", !isStats);
+  document.getElementById("toolbarFilters").classList.toggle("hidden", isStats);
+
+  document.getElementById("filterWishlistState").classList.toggle("hidden", !isWishlist);
+  document.getElementById("filterWishlistStore").classList.toggle("hidden", !isWishlist);
+  document.getElementById("wishlistSortGroup").classList.toggle("hidden", !isWishlist);
+
+  document.getElementById("filterStatus").classList.toggle("hidden", !isOwned);
+  document.getElementById("filterOwnedFree").classList.toggle("hidden", !isOwned);
+  document.getElementById("filterOwnedPlatform").classList.toggle("hidden", !isOwned);
+}
+
 function bindEvents() {
   // Tabs
   document.querySelectorAll(".tab").forEach((btn) => {
@@ -391,30 +493,60 @@ function bindEvents() {
       document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
       btn.classList.add("active");
       currentTab = btn.dataset.tab;
-      document.getElementById("sectionWishlist").classList.toggle("hidden", currentTab !== "wishlist");
-      document.getElementById("sectionOwned").classList.toggle("hidden", currentTab !== "owned");
-      document.getElementById("sectionStats").classList.toggle("hidden", currentTab !== "stats");
-      document.getElementById("toolbarFilters").classList.toggle("hidden", currentTab === "stats");
-      document.getElementById("filterWishlistState").classList.toggle("hidden", currentTab !== "wishlist");
-      document.getElementById("sortWishlist").classList.toggle("hidden", currentTab !== "wishlist");
-      document.getElementById("filterStatus").classList.toggle("hidden", currentTab !== "owned");
+      syncToolbarVisibilityForTab();
       render();
     });
   });
 
-  // Filtri e ordinamento live
+  // Filtri unificati
   document.getElementById("filterText").addEventListener("input", render);
-  document.getElementById("filterHype").addEventListener("change", render);
+  document.getElementById("filterHypeMode").addEventListener("change", render);
   document.getElementById("filterWishlistState").addEventListener("change", render);
-  document.getElementById("sortWishlist").addEventListener("change", render);
+  document.getElementById("filterWishlistStore").addEventListener("change", render);
   document.getElementById("filterStatus").addEventListener("change", render);
+  document.getElementById("filterOwnedFree").addEventListener("change", render);
+  document.getElementById("filterOwnedPlatform").addEventListener("change", render);
+
+  // Ordinamento a Piramide Wishlist
+  const primarySortEl = document.getElementById("sortWishlistPrimary");
+  const dirSortBtn = document.getElementById("btnSortWishlistDir");
+  const secondarySortEl = document.getElementById("sortWishlistSecondary");
+
+  primarySortEl.addEventListener("change", () => {
+    const val = primarySortEl.value;
+    const defaultDesc = val === "DISCOUNT" || val === "SAVINGS_EUR" || val === "HYPE";
+    dirSortBtn.dataset.dir = defaultDesc ? "DESC" : "ASC";
+    dirSortBtn.innerHTML = defaultDesc ? "&darr; Decrescente" : "&uarr; Crescente";
+    render();
+  });
+
+  dirSortBtn.addEventListener("click", () => {
+    const nextDir = dirSortBtn.dataset.dir === "ASC" ? "DESC" : "ASC";
+    dirSortBtn.dataset.dir = nextDir;
+    dirSortBtn.innerHTML = nextDir === "ASC" ? "&uarr; Crescente" : "&darr; Decrescente";
+    render();
+  });
+
+  secondarySortEl.addEventListener("change", render);
+
+  // Reset Filtri
+  document.getElementById("btnResetFilters").addEventListener("click", () => {
+    document.getElementById("filterText").value = "";
+    document.getElementById("filterHypeMode").value = "ALL";
+    document.getElementById("filterWishlistState").value = "ALL";
+    document.getElementById("filterWishlistStore").value = "ALL";
+    document.getElementById("filterStatus").value = "ALL";
+    document.getElementById("filterOwnedFree").value = "ALL";
+    document.getElementById("filterOwnedPlatform").value = "ALL";
+    render();
+  });
 
   // Controlli interattivi Statistiche (Simulatore & Ruota del Destino)
   document.getElementById("simHoursPerWeek").addEventListener("input", updateBacklogSimulator);
   document.getElementById("simAvgGameHours").addEventListener("input", updateBacklogSimulator);
   document.getElementById("btnSpinRoulette").addEventListener("click", spinDestinyRoulette);
 
-  // Ricerca giochi live (debounce a 450ms per evitare rate-limit mentre si digita) + invio immediato
+  // Ricerca giochi live (debounce 450ms) + invio immediato
   const searchInputEl = document.getElementById("searchInput");
   const searchResultsEl = document.getElementById("searchResults");
 
@@ -460,13 +592,13 @@ function bindEvents() {
     }
   });
 
-  // Form manuale
+  // Form manuale con pulsanti diretti + Wishlist / + Owned
   document.getElementById("btnToggleManual").addEventListener("click", () => {
     document.getElementById("manualForm").classList.toggle("hidden");
   });
   document.getElementById("manualForm").addEventListener("submit", addManualGame);
 
-  // Salvataggio stato/data rilascio & Steam ID nel modal
+  // Salvataggio stato/data rilascio, Steam ID e Piattaforma Owned nel modal
   document.getElementById("releaseEditorForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const targetId = currentModalGameId;
@@ -475,9 +607,10 @@ function bindEvents() {
     const stateVal = document.getElementById("modalReleaseState").value;
     const dateVal = document.getElementById("modalReleaseDate").value.trim();
     const steamVal = document.getElementById("modalSteamAppId").value.trim().replace(/\D/g, "");
+    const platformVal = document.getElementById("modalOwnedPlatform").value.trim();
     const gameTitle = backlog.find((g) => g.id === targetId)?.title || targetId;
 
-    await enqueueBacklogMutation(`Update release info for ${gameTitle}`, (list) => {
+    await enqueueBacklogMutation(`Update details for ${gameTitle}`, (list) => {
       const game = list.find((g) => g.id === targetId);
       if (!game) return list;
       game.released = stateVal === "released";
@@ -485,6 +618,7 @@ function bindEvents() {
       game.releaseNote = game.released ? "" : (dateVal || "TBA");
       game.manualReleaseOverride = true;
       game.steamAppId = steamVal || null;
+      game.ownedPlatform = platformVal;
       return list;
     });
 
@@ -873,7 +1007,53 @@ function resolveSearchThumb(item, thumbMap) {
   return FALLBACK_GAME_THUMB;
 }
 
-// --- RICERCA LIVE E AGGIUNTA GIOCHI (TITOLO, STEAM APP ID O URL STEAM) ---
+function buildSearchCardElement({ title, subtitle, thumbUrl, existing, onAddWishlist, onAddOwned }) {
+  const card = document.createElement("div");
+  card.className = `search-card ${existing ? "search-card-existing" : ""}`;
+
+  const safeTitle = escapeHtml(title);
+  const actionsHtml = existing
+    ? `<button type="button" class="btn btn-xs btn-secondary">Apri</button>`
+    : `
+      <div class="search-card-actions">
+        <button type="button" class="btn btn-xs btn-primary" data-add-cat="wishlist">+ Wishlist</button>
+        <button type="button" class="btn btn-xs btn-success" data-add-cat="owned">+ Owned</button>
+      </div>
+    `;
+
+  const subHtml = existing
+    ? `<div class="search-card-price" style="color: var(--amber-text); font-weight: 600;">Già in ${existing.category === "owned" ? "Owned" : "Wishlist"}</div>`
+    : `<div class="search-card-price">${subtitle}</div>`;
+
+  card.innerHTML = `
+    <img src="${thumbUrl}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_GAME_THUMB}'">
+    <div class="search-card-info">
+      <div class="search-card-title" title="${safeTitle}">${safeTitle}</div>
+      ${subHtml}
+    </div>
+    ${actionsHtml}
+  `;
+
+  if (existing) {
+    card.addEventListener("click", () => {
+      document.getElementById("searchResults").classList.add("hidden");
+      openDealsModal(existing, false);
+    });
+  } else {
+    card.querySelector('[data-add-cat="wishlist"]').addEventListener("click", (e) => {
+      e.stopPropagation();
+      onAddWishlist();
+    });
+    card.querySelector('[data-add-cat="owned"]').addEventListener("click", (e) => {
+      e.stopPropagation();
+      onAddOwned();
+    });
+  }
+
+  return card;
+}
+
+// --- RICERCA LIVE E AGGIUNTA GIOCHI (PULSANTI DIRETTI + WISHLIST / + OWNED) ---
 async function searchGames(isLive = false) {
   const query = document.getElementById("searchInput").value.trim();
   const container = document.getElementById("searchResults");
@@ -910,52 +1090,34 @@ async function searchGames(isLive = false) {
       renderedPrimary = true;
       const thumbUrl = (csMatches[0] && csMatches[0].thumb) || steamHeaderThumb;
       const existing = findDuplicateGame({ itadId: itadFound.id, steamAppId: steamAppIdQuery, title: itadFound.title });
-      const card = document.createElement("div");
-      card.className = "search-card";
-      card.innerHTML = `
-        <img src="${thumbUrl}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_GAME_THUMB}'">
-        <div class="search-card-info">
-          <div class="search-card-title" title="${itadFound.title}">${itadFound.title} (Steam #${steamAppIdQuery})</div>
-          <div class="search-card-price" style="color: ${existing ? "var(--amber-text)" : "var(--blue-text)"}; font-weight: 600;">
-            ${existing ? `Già in ${existing.category === "owned" ? "Owned" : "Wishlist"} (clicca per aprire)` : "Aggiungi (ITAD EUR € + Steam ID)"}
-          </div>
-        </div>
-      `;
-      card.addEventListener("click", () => {
-        if (existing) {
-          document.getElementById("searchResults").classList.add("hidden");
-          openDealsModal(existing, false);
-          return;
-        }
-        addGameFromItad(itadFound.id, itadFound.title, thumbUrl, steamAppIdQuery);
-      });
-      container.appendChild(card);
+
+      container.appendChild(
+        buildSearchCardElement({
+          title: `${itadFound.title} (Steam #${steamAppIdQuery})`,
+          subtitle: `<span style="color: var(--blue-text);">ITAD EUR € + Steam ID</span>`,
+          thumbUrl,
+          existing,
+          onAddWishlist: () => addGameFromItad(itadFound.id, itadFound.title, thumbUrl, steamAppIdQuery, "wishlist"),
+          onAddOwned: () => addGameFromItad(itadFound.id, itadFound.title, thumbUrl, steamAppIdQuery, "owned")
+        })
+      );
     } else if (csMatches.length > 0) {
       container.innerHTML = "";
       renderedPrimary = true;
       csMatches.forEach((item) => {
         const thumbUrl = item.thumb || steamHeaderThumb;
         const existing = findDuplicateGame({ cheapsharkId: item.gameID, steamAppId: steamAppIdQuery, title: item.external });
-        const card = document.createElement("div");
-        card.className = "search-card";
-        card.innerHTML = `
-          <img src="${thumbUrl}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_GAME_THUMB}'">
-          <div class="search-card-info">
-            <div class="search-card-title" title="${item.external}">${item.external} (Steam #${steamAppIdQuery})</div>
-            <div class="search-card-price" style="color: ${existing ? "var(--amber-text)" : "var(--blue-text)"}; font-weight: 600;">
-              ${existing ? `Già in ${existing.category === "owned" ? "Owned" : "Wishlist"} (clicca per aprire)` : "Aggiungi con Steam ID (sync EUR via GitHub Action)"}
-            </div>
-          </div>
-        `;
-        card.addEventListener("click", () => {
-          if (existing) {
-            document.getElementById("searchResults").classList.add("hidden");
-            openDealsModal(existing, false);
-            return;
-          }
-          addGameFromCheapShark(item.gameID, steamAppIdQuery);
-        });
-        container.appendChild(card);
+
+        container.appendChild(
+          buildSearchCardElement({
+            title: `${item.external} (Steam #${steamAppIdQuery})`,
+            subtitle: `<span style="color: var(--blue-text);">Steam ID #${steamAppIdQuery}</span>`,
+            thumbUrl,
+            existing,
+            onAddWishlist: () => addGameFromCheapShark(item.gameID, steamAppIdQuery, "wishlist"),
+            onAddOwned: () => addGameFromCheapShark(item.gameID, steamAppIdQuery, "owned")
+          })
+        );
       });
     }
   }
@@ -978,64 +1140,40 @@ async function searchGames(isLive = false) {
       renderedPrimary = true;
 
       itadItems.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "search-card";
         const typeLabel = item.type && item.type !== "game" ? ` (${item.type.toUpperCase()})` : "";
         const thumbUrl = resolveSearchThumb(item, thumbMap);
         const realThumb = thumbUrl !== FALLBACK_GAME_THUMB ? thumbUrl : null;
         const existing = findDuplicateGame({ itadId: item.id, title: item.title });
 
-        const subHtml = existing
-          ? `<div class="search-card-price" style="color: var(--amber-text); font-weight: 600;">Già in ${existing.category === "owned" ? "Owned" : "Wishlist"} (clicca per aprire)</div>`
-          : `<div class="search-card-price" style="color: var(--blue-text);">Aggiungi (ITAD EUR € + data rilascio)</div>`;
-
-        card.innerHTML = `
-          <img src="${thumbUrl}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_GAME_THUMB}'">
-          <div class="search-card-info">
-            <div class="search-card-title" title="${item.title}">${item.title}${typeLabel}</div>
-            ${subHtml}
-          </div>
-        `;
-        card.addEventListener("click", () => {
-          if (existing) {
-            document.getElementById("searchResults").classList.add("hidden");
-            openDealsModal(existing, false);
-            return;
-          }
-          addGameFromItad(item.id, item.title, realThumb);
-        });
-        container.appendChild(card);
+        container.appendChild(
+          buildSearchCardElement({
+            title: `${item.title}${typeLabel}`,
+            subtitle: `<span style="color: var(--blue-text);">ITAD EUR € + data rilascio</span>`,
+            thumbUrl,
+            existing,
+            onAddWishlist: () => addGameFromItad(item.id, item.title, realThumb, null, "wishlist"),
+            onAddOwned: () => addGameFromItad(item.id, item.title, realThumb, null, "owned")
+          })
+        );
       });
     } else if (csItems.length > 0) {
       container.innerHTML = "";
       renderedPrimary = true;
 
       csItems.slice(0, 10).forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "search-card";
         const thumbUrl = item.thumb || FALLBACK_GAME_THUMB;
         const existing = findDuplicateGame({ cheapsharkId: item.gameID, steamAppId: item.steamAppID, title: item.external });
 
-        const subHtml = existing
-          ? `<div class="search-card-price" style="color: var(--amber-text); font-weight: 600;">Già in ${existing.category === "owned" ? "Owned" : "Wishlist"} (clicca per aprire)</div>`
-          : `<div class="search-card-price">Aggiungi (verrà convertito in EUR € via GitHub Action)</div>`;
-
-        card.innerHTML = `
-          <img src="${thumbUrl}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_GAME_THUMB}'">
-          <div class="search-card-info">
-            <div class="search-card-title" title="${item.external}">${item.external}</div>
-            ${subHtml}
-          </div>
-        `;
-        card.addEventListener("click", () => {
-          if (existing) {
-            document.getElementById("searchResults").classList.add("hidden");
-            openDealsModal(existing, false);
-            return;
-          }
-          addGameFromCheapShark(item.gameID, item.steamAppID || null);
-        });
-        container.appendChild(card);
+        container.appendChild(
+          buildSearchCardElement({
+            title: item.external,
+            subtitle: `Sync EUR € via GitHub Action`,
+            thumbUrl,
+            existing,
+            onAddWishlist: () => addGameFromCheapShark(item.gameID, item.steamAppID || null, "wishlist"),
+            onAddOwned: () => addGameFromCheapShark(item.gameID, item.steamAppID || null, "owned")
+          })
+        );
       });
     } else {
       container.innerHTML = "";
@@ -1047,16 +1185,8 @@ async function searchGames(isLive = false) {
   if (seq !== latestSearchSeq) return;
 
   // Opzione diretta per giochi non su storefront PC / manuali / TBA
-  const tbaCard = document.createElement("div");
-  tbaCard.className = "search-card search-card-tba";
-  tbaCard.innerHTML = `
-    <img src="${FALLBACK_GAME_THUMB}" alt="">
-    <div class="search-card-info">
-      <div class="search-card-title">+ Aggiungi "${query}" (Altro Storefront / Manuale)</div>
-      <div class="search-card-price" style="color: var(--amber-text);">Non su store PC: compilabile a mano</div>
-    </div>
-  `;
-  tbaCard.addEventListener("click", async () => {
+  const existingManual = findDuplicateGame({ title: query });
+  const addManualDirect = async (targetCategory) => {
     const existing = findDuplicateGame({ title: query });
     if (existing) {
       document.getElementById("searchResults").classList.add("hidden");
@@ -1064,7 +1194,6 @@ async function searchGames(isLive = false) {
       return;
     }
 
-    const targetCategory = document.getElementById("addTargetCategory").value;
     document.getElementById("searchResults").classList.add("hidden");
     document.getElementById("searchInput").value = "";
     const newGame = normalizeBacklogItem({
@@ -1074,20 +1203,31 @@ async function searchGames(isLive = false) {
       category: targetCategory,
       hype: false,
       steamAppId: steamAppIdQuery,
+      ownedPlatform: targetCategory === "owned" && steamAppIdQuery ? "Steam" : "",
       released: false,
       releaseDate: "TBA",
       releaseNote: "TBA",
       currency: "EUR"
     });
-    await enqueueBacklogMutation(`Add ${query}`, (list) => {
+    await enqueueBacklogMutation(`Add ${query} to ${targetCategory}`, (list) => {
       if (findDuplicateGame(newGame, list)) return list;
       return [...list, newGame];
     });
-  });
-  container.appendChild(tbaCard);
+  };
+
+  container.appendChild(
+    buildSearchCardElement({
+      title: `Altro Storefront: "${query}"`,
+      subtitle: `<span style="color: var(--amber-text);">Manuale / Console / TBA</span>`,
+      thumbUrl: FALLBACK_GAME_THUMB,
+      existing: existingManual,
+      onAddWishlist: () => addManualDirect("wishlist"),
+      onAddOwned: () => addManualDirect("owned")
+    })
+  );
 }
 
-async function addGameFromItad(itadId, fallbackTitle, preloadedThumb = null, steamAppId = null) {
+async function addGameFromItad(itadId, fallbackTitle, preloadedThumb = null, steamAppId = null, targetCategory = "wishlist") {
   const preCheck = findDuplicateGame({ itadId, steamAppId, title: fallbackTitle });
   if (preCheck) {
     document.getElementById("searchResults").classList.add("hidden");
@@ -1095,7 +1235,6 @@ async function addGameFromItad(itadId, fallbackTitle, preloadedThumb = null, ste
     return;
   }
 
-  const targetCategory = document.getElementById("addTargetCategory").value;
   document.getElementById("searchResults").classList.add("hidden");
   document.getElementById("searchInput").value = "";
 
@@ -1132,6 +1271,7 @@ async function addGameFromItad(itadId, fallbackTitle, preloadedThumb = null, ste
     hype: false,
     steamAppId: steamAppId || null,
     itadId,
+    ownedPlatform: targetCategory === "owned" && steamAppId ? "Steam" : "",
     released: releaseInfo.released,
     releaseDate: releaseInfo.releaseDate,
     releaseDateISO: releaseInfo.releaseDateISO,
@@ -1154,9 +1294,12 @@ async function addGameFromItad(itadId, fallbackTitle, preloadedThumb = null, ste
   const allDeals = getAllDeals(newGame);
   if (allDeals.length > 0) {
     applyDealToGame(newGame, allDeals[0]);
+    if (targetCategory === "owned" && !newGame.ownedPlatform && allDeals[0].storeName) {
+      newGame.ownedPlatform = mapStoreToPlatformPreset(allDeals[0].storeName);
+    }
   }
 
-  await enqueueBacklogMutation(`Add ${newGame.title}`, (list) => {
+  await enqueueBacklogMutation(`Add ${newGame.title} to ${targetCategory}`, (list) => {
     if (findDuplicateGame(newGame, list)) return list;
     return [...list, newGame];
   });
@@ -1166,7 +1309,7 @@ async function addGameFromItad(itadId, fallbackTitle, preloadedThumb = null, ste
   }
 }
 
-async function addGameFromCheapShark(cheapsharkId, steamAppId = null) {
+async function addGameFromCheapShark(cheapsharkId, steamAppId = null, targetCategory = "wishlist") {
   const preCheck = findDuplicateGame({ cheapsharkId: String(cheapsharkId), steamAppId });
   if (preCheck) {
     document.getElementById("searchResults").classList.add("hidden");
@@ -1174,7 +1317,6 @@ async function addGameFromCheapShark(cheapsharkId, steamAppId = null) {
     return;
   }
 
-  const targetCategory = document.getElementById("addTargetCategory").value;
   document.getElementById("searchResults").classList.add("hidden");
   document.getElementById("searchInput").value = "";
 
@@ -1197,6 +1339,7 @@ async function addGameFromCheapShark(cheapsharkId, steamAppId = null) {
       hype: false,
       steamAppId: resolvedSteamId,
       cheapsharkId: cheapsharkId.toString(),
+      ownedPlatform: targetCategory === "owned" && resolvedSteamId ? "Steam" : "",
       released: true,
       currency: "USD",
       deals: data.deals || []
@@ -1205,9 +1348,12 @@ async function addGameFromCheapShark(cheapsharkId, steamAppId = null) {
     const allDeals = getAllDeals(newGame);
     if (allDeals.length > 0) {
       applyDealToGame(newGame, allDeals[0]);
+      if (targetCategory === "owned" && !newGame.ownedPlatform && allDeals[0].storeName) {
+        newGame.ownedPlatform = mapStoreToPlatformPreset(allDeals[0].storeName);
+      }
     }
 
-    await enqueueBacklogMutation(`Add ${newGame.title}`, (list) => {
+    await enqueueBacklogMutation(`Add ${newGame.title} to ${targetCategory}`, (list) => {
       if (findDuplicateGame(newGame, list)) return list;
       return [...list, newGame];
     });
@@ -1222,8 +1368,9 @@ async function addManualGame(e) {
   const title = document.getElementById("manualTitle").value.trim();
   const releaseState = document.getElementById("manualReleaseState").value;
   const releaseDate = document.getElementById("manualNote").value.trim();
-  const category = document.getElementById("manualCategory").value;
-  const hype = document.getElementById("manualHype").checked;
+  const ownedPlatform = document.getElementById("manualPlatform").value.trim();
+  const hype = document.getElementById("manualHypeSelect").value === "true";
+  const category = e.submitter && e.submitter.dataset.targetCategory === "owned" ? "owned" : "wishlist";
 
   if (!title) return;
 
@@ -1240,6 +1387,7 @@ async function addManualGame(e) {
     thumb: null,
     category,
     hype,
+    ownedPlatform: category === "owned" ? ownedPlatform : "",
     released: isRel,
     releaseDate: releaseDate || (isRel ? "" : "TBA"),
     releaseDateISO: null,
@@ -1250,7 +1398,7 @@ async function addManualGame(e) {
 
   document.getElementById("manualForm").reset();
   document.getElementById("manualForm").classList.add("hidden");
-  await enqueueBacklogMutation(`Add manual ${title}`, (list) => {
+  await enqueueBacklogMutation(`Add manual ${title} to ${category}`, (list) => {
     if (findDuplicateGame(newGame, list)) return list;
     return [...list, newGame];
   });
@@ -1442,6 +1590,9 @@ function updateDealsModalHero(game) {
   }
 
   const hypeBadgeHtml = game.hype ? `<span class="badge badge-purple">★ In Hype</span>` : "";
+  const platformBadgeHtml = game.ownedPlatform
+    ? `<span class="badge ${getPlatformBadgeClass(game.ownedPlatform)}">Launcher: ${escapeHtml(game.ownedPlatform)}</span>`
+    : "";
   const sourceBadgeHtml = isNonStorefrontGame(game)
     ? `<span class="badge badge-non-storefront">Altro Storefront · Compilabile a mano</span>`
     : (game.steamAppId ? `<span class="badge badge-blue">Steam ID: ${game.steamAppId}</span>` : "");
@@ -1450,6 +1601,7 @@ function updateDealsModalHero(game) {
     <span class="badge ${releaseInfo.badgeClass}">${releaseInfo.text}</span>
     ${priceBadgeHtml}
     ${hypeBadgeHtml}
+    ${platformBadgeHtml}
     ${sourceBadgeHtml}
   `;
 
@@ -1520,7 +1672,7 @@ function renderDealsModalContent(game) {
     row.innerHTML = `
       <div>
         <div class="deal-store-title">
-          <strong>${d.storeName}</strong>
+          <strong>${escapeHtml(d.storeName)}</strong>
           ${typeBadge}
         </div>
         <div class="hint">Prezzo di listino: ${formatMoney(d.retailPrice, d.currency)}</div>
@@ -1587,6 +1739,7 @@ async function openDealsModal(game, focusRelease = false) {
   document.getElementById("modalReleaseState").value = isGameReleased(game) ? "released" : "unreleased";
   document.getElementById("modalReleaseDate").value = getReleaseDateText(game);
   document.getElementById("modalSteamAppId").value = game.steamAppId || "";
+  document.getElementById("modalOwnedPlatform").value = game.ownedPlatform || "";
 
   linksEl.innerHTML = "";
   getKeyshopSearchLinks(game.title).forEach((site) => {
@@ -1630,7 +1783,7 @@ function getOwnedStatusSelectClass(status) {
   }
 }
 
-// --- MOTORE STATISTICHE, GRAFICI & FUN FACTS ---
+// --- MOTORE STATISTICHE PER CATEGORIE, GRAFICI & STRUMENTI ---
 function getGameEffectiveFinancials(game) {
   const allDeals = getAllDeals(game);
   const activeDeal = findSelectedDeal(game, allDeals);
@@ -1644,14 +1797,25 @@ function getGameEffectiveFinancials(game) {
   const retailEur = rawRetail !== null && rawRetail !== undefined
     ? toEurAmount(rawRetail, currency)
     : saleEur;
+  const savedEur = saleEur !== null && retailEur !== null ? Math.max(0, retailEur - saleEur) : 0;
 
   return {
     saleEur,
     retailEur,
+    savedEur,
     savings,
     storeName,
     allDeals
   };
+}
+
+function computeMedian(numbers) {
+  if (!numbers.length) return 0;
+  const sorted = [...numbers].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 !== 0
+    ? sorted[mid]
+    : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
 function extractReleaseYear(game) {
@@ -1707,11 +1871,12 @@ function renderDistributionBarsHtml(items, barColor = "var(--blue-solid)") {
       const widthPct = Math.round((item.count / maxVal) * 100);
       const sharePct = total > 0 ? Math.round((item.count / total) * 100) : 0;
       const fill = item.color || barColor;
+      const suffix = item.extraText ? ` · ${item.extraText}` : "";
       return `
         <div class="dist-bar-item">
           <div class="dist-bar-meta">
-            <span class="dist-bar-name">${item.label}</span>
-            <span class="dist-bar-val">${item.count} (${sharePct}%)</span>
+            <span class="dist-bar-name">${escapeHtml(item.label)}</span>
+            <span class="dist-bar-val">${item.count} (${sharePct}%)${suffix}</span>
           </div>
           <div class="dist-bar-track">
             <div class="dist-bar-fill" style="width: ${widthPct}%; background: ${fill};"></div>
@@ -1764,6 +1929,8 @@ function spinDestinyRoulette() {
   let pool = [];
   if (mode === "OWNED_UNPLAYED") {
     pool = backlog.filter((g) => g.category === "owned" && (!g.status || g.status === "Not Played"));
+  } else if (mode === "OWNED_HYPE_UNPLAYED") {
+    pool = backlog.filter((g) => g.category === "owned" && g.hype && (!g.status || g.status === "Not Played"));
   } else if (mode === "WISHLIST_DISCOUNT") {
     pool = backlog.filter((g) => {
       if (g.category !== "wishlist") return false;
@@ -1787,14 +1954,18 @@ function spinDestinyRoulette() {
     ? `<span class="badge badge-green">Owned · ${picked.status || "Not Played"}</span>`
     : `<span class="badge badge-blue">Wishlist · ${fin.saleEur !== null ? formatMoney(fin.saleEur, "EUR") : "TBA"}</span>`;
   const hypeBadge = picked.hype ? `<span class="badge badge-purple">★ Hype</span>` : "";
+  const platBadge = picked.category === "owned" && picked.ownedPlatform
+    ? `<span class="badge ${getPlatformBadgeClass(picked.ownedPlatform)}">${escapeHtml(picked.ownedPlatform)}</span>`
+    : "";
 
   resultBox.innerHTML = `
     <div class="roulette-picked">
       <img src="${picked.thumb || FALLBACK_GAME_THUMB}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_GAME_THUMB}'" />
       <div class="roulette-picked-info">
-        <strong style="font-size: 1rem;">${picked.title}</strong>
+        <strong style="font-size: 1rem;">${escapeHtml(picked.title)}</strong>
         <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
           ${catBadge}
+          ${platBadge}
           ${hypeBadge}
         </div>
         <div>
@@ -1814,17 +1985,25 @@ function renderStats() {
   const allOwned = backlog.filter((g) => g.category === "owned");
   const totalGames = backlog.length;
 
+  // --- RACCOLTA METRICHE WISHLIST ---
   let wishRetailTotal = 0;
   let wishSaleTotal = 0;
   let wishReleasedSaleTotal = 0;
+  let wishUnreleasedSaleTotal = 0;
   let wishPricedCount = 0;
   let wishDiscountedCount = 0;
   let wishDiscountSum = 0;
+  let wishSavedEurSum = 0;
   let totalTrackedOffers = 0;
+  const wishPricesList = [];
 
-  let bestDiscountGame = null;
-  let bestDiscountPct = 0;
-  let bestDiscountFin = null;
+  let bestPctGame = null;
+  let bestPctVal = 0;
+  let bestPctFin = null;
+
+  let bestEurGame = null;
+  let bestEurVal = 0;
+  let bestEurFin = null;
 
   let mostExpensiveWish = null;
   let mostExpensivePrice = -1;
@@ -1864,12 +2043,15 @@ function renderStats() {
 
     if (fin.saleEur !== null) {
       wishPricedCount++;
+      wishPricesList.push(fin.saleEur);
       wishSaleTotal += fin.saleEur;
       const retail = fin.retailEur !== null ? fin.retailEur : fin.saleEur;
       wishRetailTotal += retail;
 
       if (released) {
         wishReleasedSaleTotal += fin.saleEur;
+      } else {
+        wishUnreleasedSaleTotal += fin.saleEur;
       }
 
       if (fin.saleEur > mostExpensivePrice) {
@@ -1885,21 +2067,37 @@ function renderStats() {
     if (fin.savings > 0) {
       wishDiscountedCount++;
       wishDiscountSum += fin.savings;
-      if (fin.savings > bestDiscountPct) {
-        bestDiscountPct = fin.savings;
-        bestDiscountGame = g;
-        bestDiscountFin = fin;
+      wishSavedEurSum += fin.savedEur;
+
+      if (fin.savings > bestPctVal) {
+        bestPctVal = fin.savings;
+        bestPctGame = g;
+        bestPctFin = fin;
+      }
+      if (fin.savedEur > bestEurVal) {
+        bestEurVal = fin.savedEur;
+        bestEurGame = g;
+        bestEurFin = fin;
       }
     }
   });
 
   const wishPotentialSavings = Math.max(0, wishRetailTotal - wishSaleTotal);
+  const wishGlobalDiscountPct = wishRetailTotal > 0 ? Math.round((wishPotentialSavings / wishRetailTotal) * 100) : 0;
   const avgDiscountActive = wishDiscountedCount > 0 ? Math.round(wishDiscountSum / wishDiscountedCount) : 0;
+  const avgSavedEurActive = wishDiscountedCount > 0 ? (wishSavedEurSum / wishDiscountedCount) : 0;
+  const wishMeanPrice = wishPricedCount > 0 ? (wishSaleTotal / wishPricedCount) : 0;
+  const wishMedianPrice = computeMedian(wishPricesList);
 
+  // --- RACCOLTA METRICHE OWNED ---
   let ownedRetailValue = 0;
   let ownedFreeValue = 0;
   let ownedFreeCount = 0;
+  let topFreeGame = null;
+  let topFreeValue = -1;
+
   let pileOfShameCount = 0;
+  let pileOfShameHypeCount = 0;
   let pileOfShameValue = 0;
 
   const statusCounts = {
@@ -1910,6 +2108,9 @@ function renderStats() {
     Dropped: 0
   };
 
+  const platformCounts = new Map();
+  let ownedUnassignedPlatformCount = 0;
+
   allOwned.forEach((g) => {
     const fin = getGameEffectiveFinancials(g);
     const val = fin.retailEur !== null ? fin.retailEur : (fin.saleEur || 0);
@@ -1918,6 +2119,10 @@ function renderStats() {
     if (g.free) {
       ownedFreeCount++;
       ownedFreeValue += val;
+      if (val > topFreeValue) {
+        topFreeValue = val;
+        topFreeGame = g;
+      }
     }
 
     const st = g.status === "Playing" ? "Ongoing" : (g.status || "Not Played");
@@ -1930,144 +2135,98 @@ function renderStats() {
     if (st === "Not Played") {
       pileOfShameCount++;
       pileOfShameValue += val;
+      if (g.hype) pileOfShameHypeCount++;
+    }
+
+    const plat = (g.ownedPlatform || "").trim();
+    if (plat) {
+      platformCounts.set(plat, (platformCounts.get(plat) || 0) + 1);
+    } else {
+      ownedUnassignedPlatformCount++;
     }
   });
 
+  const ownedPaidCount = allOwned.length - ownedFreeCount;
+  const ownedPaidValue = Math.max(0, ownedRetailValue - ownedFreeValue);
   const ownedRatioPct = totalGames > 0 ? Math.round((allOwned.length / totalGames) * 100) : 0;
-  const activeOwnedDenominator = allOwned.length - statusCounts["Not Played"];
-  const completionPct = activeOwnedDenominator > 0
-    ? Math.round((statusCounts.Completed / activeOwnedDenominator) * 100)
-    : (allOwned.length > 0 ? Math.round((statusCounts.Completed / allOwned.length) * 100) : 0);
+  const freeRatioPct = allOwned.length > 0 ? Math.round((ownedFreeCount / allOwned.length) * 100) : 0;
 
-  const hypeWishlist = allWishlist.filter((g) => g.hype);
-  const hypeOwned = allOwned.filter((g) => g.hype);
-  const hypeWishCost = hypeWishlist.reduce((sum, g) => {
-    const fin = getGameEffectiveFinancials(g);
-    return sum + (fin.saleEur !== null ? fin.saleEur : 0);
-  }, 0);
-  const hypeOwnedCompleted = hypeOwned.filter((g) => g.status === "Completed").length;
-  const hypeOwnedUnplayed = hypeOwned.filter((g) => !g.status || g.status === "Not Played").length;
+  const startedOwnedCount = allOwned.length - statusCounts["Not Played"];
+  const realCompletionPct = startedOwnedCount > 0 ? Math.round((statusCounts.Completed / startedOwnedCount) * 100) : 0;
+  const globalCompletionPct = allOwned.length > 0 ? Math.round((statusCounts.Completed / allOwned.length) * 100) : 0;
 
-  const bestDealCardHtml = bestDiscountGame
-    ? `
-      <article id="kpiBestDealCard" class="kpi-card kpi-card-clickable" title="Clicca per aprire i dettagli">
-        <div class="kpi-header">
-          <span class="stats-eyebrow">Gioco Più in Sconto</span>
-          <span class="badge badge-green">-${bestDiscountPct}%</span>
+  // --- CATEGORIA 1: FINANZA, PREZZI & SCONTI WISHLIST ---
+  const recordCompareCardHtml = `
+    <article class="kpi-card">
+      <div class="kpi-header">
+        <span class="stats-eyebrow">Sconto % Record vs. Risparmio € Record</span>
+        <span class="badge badge-green">Confronto Top Saldi</span>
+      </div>
+      <div class="kpi-versus-split">
+        <div id="boxBestPctRecord" class="kpi-versus-box ${bestPctGame ? "is-clickable" : ""}" title="${bestPctGame ? "Clicca per aprire la scheda" : ""}">
+          <span class="kpi-versus-label" style="color: var(--green-text);">Taglio % Maggiore</span>
+          <span class="kpi-versus-num">${bestPctGame ? `-${bestPctVal}%` : "N/D"}</span>
+          <span class="kpi-versus-game">${bestPctGame ? `${escapeHtml(bestPctGame.title)} (${formatMoney(bestPctFin.saleEur, "EUR")})` : "Nessun saldo"}</span>
         </div>
-        <div class="kpi-best-deal-body">
-          <img src="${bestDiscountGame.thumb || FALLBACK_GAME_THUMB}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_GAME_THUMB}'" />
-          <div>
-            <div class="kpi-best-deal-title">${bestDiscountGame.title}</div>
-            <div class="kpi-sub">
-              <strong style="color: var(--green-text);">${formatMoney(bestDiscountFin.saleEur, "EUR")}</strong>
-              <span style="text-decoration: line-through; opacity: 0.7;">${formatMoney(bestDiscountFin.retailEur, "EUR")}</span>
-              · ${bestDiscountFin.storeName}
-            </div>
-          </div>
+        <div id="boxBestEurRecord" class="kpi-versus-box ${bestEurGame ? "is-clickable" : ""}" title="${bestEurGame ? "Clicca per aprire la scheda" : ""}">
+          <span class="kpi-versus-label" style="color: var(--cyan-text);">Risparmio € Maggiore</span>
+          <span class="kpi-versus-num">${bestEurGame ? `-${formatMoney(bestEurVal, "EUR")}` : "N/D"}</span>
+          <span class="kpi-versus-game">${bestEurGame ? `${escapeHtml(bestEurGame.title)} (-${bestEurFin.savings}%)` : "Nessun saldo"}</span>
         </div>
-      </article>
-    `
-    : `
-      <article class="kpi-card">
-        <div class="kpi-header">
-          <span class="stats-eyebrow">Gioco Più in Sconto</span>
-          <span class="badge badge-warn">0%</span>
-        </div>
-        <div class="kpi-value">Nessun saldo</div>
-        <div class="kpi-sub">Nessun gioco in wishlist risulta attualmente scontato.</div>
-      </article>
-    `;
-
-  document.getElementById("statsKpiGrid").innerHTML = `
-    <article class="kpi-card">
-      <div class="kpi-header">
-        <span class="stats-eyebrow">Totale Giochi Tracciati</span>
-        <span class="badge badge-blue">${ownedRatioPct}% Posseduti</span>
       </div>
-      <div class="kpi-value">${totalGames} titoli</div>
-      <div class="kpi-progress-track">
-        <div class="kpi-progress-fill" style="width: ${ownedRatioPct}%; background: var(--green-solid);"></div>
-      </div>
-      <div class="kpi-sub"><strong>${allOwned.length}</strong> Owned · <strong>${allWishlist.length}</strong> Wishlist</div>
-    </article>
-
-    <article class="kpi-card">
-      <div class="kpi-header">
-        <span class="stats-eyebrow">Valore Giochi Posseduti</span>
-        <span class="badge badge-green">${ownedFreeCount} Gratis</span>
-      </div>
-      <div class="kpi-value">${formatMoney(ownedRetailValue, "EUR")}</div>
-      <div class="kpi-sub">Valore riscattato gratis: <strong style="color: var(--green-text);">${formatMoney(ownedFreeValue, "EUR")}</strong> · Spesa netta stimata: <strong>${formatMoney(Math.max(0, ownedRetailValue - ownedFreeValue), "EUR")}</strong></div>
-    </article>
-
-    <article class="kpi-card">
-      <div class="kpi-header">
-        <span class="stats-eyebrow">Valore Giochi Desiderati</span>
-        <span class="badge badge-green">-${formatMoney(wishPotentialSavings, "EUR")} di sconti</span>
-      </div>
-      <div class="kpi-value">${formatMoney(wishSaleTotal, "EUR")}</div>
-      <div class="kpi-sub">Listino pieno: <strong>${formatMoney(wishRetailTotal, "EUR")}</strong> (${wishPricedCount}/${allWishlist.length} prezzati) · Già usciti: <strong>${formatMoney(wishReleasedSaleTotal, "EUR")}</strong></div>
-    </article>
-
-    ${bestDealCardHtml}
-
-    <article class="kpi-card">
-      <div class="kpi-header">
-        <span class="stats-eyebrow">Radar Hype</span>
-        <span class="badge badge-purple">★ ${hypeWishlist.length + hypeOwned.length} totali</span>
-      </div>
-      <div class="kpi-value">${formatMoney(hypeWishCost, "EUR")}</div>
-      <div class="kpi-sub">Costo per prendere i <strong>${hypeWishlist.length}</strong> giochi Hype in wishlist · Hype Owned finiti: <strong>${hypeOwnedCompleted}/${hypeOwned.length}</strong></div>
-    </article>
-
-    <article class="kpi-card">
-      <div class="kpi-header">
-        <span class="stats-eyebrow">Offerte & Sconto Medio</span>
-        <span class="badge badge-blue">${wishDiscountedCount} in saldo</span>
-      </div>
-      <div class="kpi-value">-${avgDiscountActive}% medio</div>
-      <div class="kpi-sub"><strong>${totalTrackedOffers}</strong> offerte store confrontate · Prezzo medio wishlist: <strong>${formatMoney(wishPricedCount > 0 ? wishSaleTotal / wishPricedCount : 0, "EUR")}</strong></div>
     </article>
   `;
 
-  if (bestDiscountGame) {
-    document.getElementById("kpiBestDealCard").addEventListener("click", () => {
-      openDealsModal(bestDiscountGame, false);
-    });
-  }
-
-  const donutSegments = [
-    { label: "Completed", count: statusCounts.Completed, color: "#22c55e" },
-    { label: "Ongoing", count: statusCounts.Ongoing, color: "#3b82f6" },
-    { label: "Not Played", count: statusCounts["Not Played"], color: "#64748b" },
-    { label: "Hold", count: statusCounts.Hold, color: "#f59e0b" },
-    { label: "Dropped", count: statusCounts.Dropped, color: "#ef4444" }
-  ];
-
-  const donutLegendHtml = donutSegments
-    .map((seg) => {
-      const pct = allOwned.length > 0 ? Math.round((seg.count / allOwned.length) * 100) : 0;
-      return `
-        <div class="donut-legend-row">
-          <div class="donut-legend-left">
-            <span class="legend-dot" style="background: ${seg.color};"></span>
-            <span>${seg.label}</span>
-          </div>
-          <strong>${seg.count} <span style="color: var(--text-muted); font-weight: 400;">(${pct}%)</span></strong>
+  const meanVsMedianCardHtml = `
+    <article class="kpi-card">
+      <div class="kpi-header">
+        <span class="stats-eyebrow">Prezzo Medio vs. Mediano</span>
+        <span class="badge badge-blue">${wishPricedCount} prezzati</span>
+      </div>
+      <div class="kpi-versus-split">
+        <div class="kpi-versus-box">
+          <span class="kpi-versus-label">Prezzo Medio</span>
+          <span class="kpi-versus-num">${formatMoney(wishMeanPrice, "EUR")}</span>
+          <span class="kpi-versus-game">Più caro: ${mostExpensiveWish ? formatMoney(mostExpensivePrice, "EUR") : "N/D"}</span>
         </div>
-      `;
-    })
-    .join("");
+        <div class="kpi-versus-box">
+          <span class="kpi-versus-label">Prezzo Mediano</span>
+          <span class="kpi-versus-num">${formatMoney(wishMedianPrice, "EUR")}</span>
+          <span class="kpi-versus-game">Più economico: ${cheapestWish ? formatMoney(cheapestPrice, "EUR") : "N/D"}</span>
+        </div>
+      </div>
+    </article>
+  `;
 
-  const storeDistItems = [...storeCounts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 6)
-    .map(([store, count]) => ({
-      label: store,
-      count,
-      color: getPreferredStoreRank(store) < 3 ? "var(--green-solid)" : "var(--blue-solid)"
-    }));
+  document.getElementById("statsFinanceKpis").innerHTML = `
+    <article class="kpi-card">
+      <div class="kpi-header">
+        <span class="stats-eyebrow">Totale Wishlist Scontato</span>
+        <span class="badge badge-green">-${formatMoney(wishPotentialSavings, "EUR")} (-${wishGlobalDiscountPct}%)</span>
+      </div>
+      <div class="kpi-value">${formatMoney(wishSaleTotal, "EUR")}</div>
+      <div class="kpi-sub">Listino pieno: <strong>${formatMoney(wishRetailTotal, "EUR")}</strong> · Già usciti: <strong>${formatMoney(wishReleasedSaleTotal, "EUR")}</strong> · Futuri: <strong>${formatMoney(wishUnreleasedSaleTotal, "EUR")}</strong></div>
+    </article>
+
+    ${recordCompareCardHtml}
+    ${meanVsMedianCardHtml}
+
+    <article class="kpi-card">
+      <div class="kpi-header">
+        <span class="stats-eyebrow">Densità Saldi & Risparmio Medio</span>
+        <span class="badge badge-green">${wishDiscountedCount}/${allWishlist.length} in saldo</span>
+      </div>
+      <div class="kpi-value">-${avgDiscountActive}% <span style="font-size: 1rem; font-weight: 600; color: var(--text-muted);">(${formatMoney(avgSavedEurActive, "EUR")}/gioco)</span></div>
+      <div class="kpi-sub"><strong>${totalTrackedOffers}</strong> offerte store monitorate · Quota wishlist scontata: <strong>${allWishlist.length > 0 ? Math.round((wishDiscountedCount / allWishlist.length) * 100) : 0}%</strong></div>
+    </article>
+  `;
+
+  if (bestPctGame) {
+    document.getElementById("boxBestPctRecord").addEventListener("click", () => openDealsModal(bestPctGame, false));
+  }
+  if (bestEurGame) {
+    document.getElementById("boxBestEurRecord").addEventListener("click", () => openDealsModal(bestEurGame, false));
+  }
 
   const priceBuckets = [
     { label: "Sotto i 5€ (Affari lampo)", count: 0, color: "#22c55e" },
@@ -2080,19 +2239,12 @@ function renderStats() {
 
   allWishlist.forEach((g) => {
     const fin = getGameEffectiveFinancials(g);
-    if (fin.saleEur === null) {
-      priceBuckets[5].count++;
-    } else if (fin.saleEur < 5) {
-      priceBuckets[0].count++;
-    } else if (fin.saleEur < 15) {
-      priceBuckets[1].count++;
-    } else if (fin.saleEur < 30) {
-      priceBuckets[2].count++;
-    } else if (fin.saleEur <= 50) {
-      priceBuckets[3].count++;
-    } else {
-      priceBuckets[4].count++;
-    }
+    if (fin.saleEur === null) priceBuckets[5].count++;
+    else if (fin.saleEur < 5) priceBuckets[0].count++;
+    else if (fin.saleEur < 15) priceBuckets[1].count++;
+    else if (fin.saleEur < 30) priceBuckets[2].count++;
+    else if (fin.saleEur <= 50) priceBuckets[3].count++;
+    else priceBuckets[4].count++;
   });
 
   const discountBuckets = [
@@ -2112,60 +2264,28 @@ function renderStats() {
     else discountBuckets[4].count++;
   });
 
-  const yearMap = new Map();
-  let tbaYearCount = 0;
-  backlog.forEach((g) => {
-    const yr = extractReleaseYear(g);
-    if (!yr) {
-      tbaYearCount++;
-    } else {
-      yearMap.set(yr, (yearMap.get(yr) || 0) + 1);
-    }
-  });
+  const paidSharePct = wishRetailTotal > 0 ? Math.round((wishSaleTotal / wishRetailTotal) * 100) : 100;
+  const savedSharePct = Math.max(0, 100 - paidSharePct);
 
-  const yearItems = [...yearMap.entries()]
-    .sort((a, b) => b[0] - a[0])
-    .slice(0, 6)
-    .map(([yr, count]) => ({
-      label: `Anno ${yr}`,
-      count,
-      color: yr >= 2026 ? "var(--amber-text)" : "var(--blue-solid)"
-    }));
-  if (tbaYearCount > 0) {
-    yearItems.push({ label: "Data TBA / Non nota", count: tbaYearCount, color: "#64748b" });
-  }
-
-  document.getElementById("statsChartsGrid").innerHTML = `
+  document.getElementById("statsFinanceCharts").innerHTML = `
     <article class="card stats-chart-card">
       <div class="stats-card-header">
         <div>
-          <span class="stats-eyebrow">Libreria Owned</span>
-          <h3>Distribuzione Stati di Gioco</h3>
+          <span class="stats-eyebrow">Impatto Sconti</span>
+          <h3>Listino Pieno vs. Spesa Scontata</h3>
         </div>
-        <span class="badge badge-green">${statusCounts.Completed} completati</span>
+        <span class="badge badge-green">Risparmio ${savedSharePct}%</span>
       </div>
-      <div class="donut-layout">
-        <div class="donut-svg-wrap">
-          ${buildDonutSvg(donutSegments)}
-          <div class="donut-center-label">
-            <span class="donut-center-pct">${completionPct}%</span>
-            <span class="donut-center-sub">Completion</span>
-          </div>
-        </div>
-        <div class="donut-legend">${donutLegendHtml}</div>
+      <div class="stacked-compare-bar">
+        <div class="stacked-compare-seg" style="width: ${paidSharePct}%; background: var(--blue-solid);" title="Spesa attuale: ${formatMoney(wishSaleTotal, "EUR")}"></div>
+        <div class="stacked-compare-seg" style="width: ${savedSharePct}%; background: var(--green-solid);" title="Risparmio attivo: ${formatMoney(wishPotentialSavings, "EUR")}"></div>
       </div>
-    </article>
-
-    <article class="card stats-chart-card">
-      <div class="stats-card-header">
-        <div>
-          <span class="stats-eyebrow">Confronto Piattaforme</span>
-          <h3>Store Migliori nella Wishlist</h3>
-        </div>
-        <span class="badge badge-blue">${storeCounts.size} store attivi</span>
+      <div class="stacked-compare-legend">
+        <span><span class="legend-dot" style="display:inline-block; background: var(--blue-solid); margin-right: 6px;"></span>Da pagare ora: <strong>${formatMoney(wishSaleTotal, "EUR")}</strong> (${paidSharePct}%)</span>
+        <span><span class="legend-dot" style="display:inline-block; background: var(--green-solid); margin-right: 6px;"></span>Scontato: <strong>-${formatMoney(wishPotentialSavings, "EUR")}</strong> (${savedSharePct}%)</span>
       </div>
-      <div class="dist-bars">
-        ${storeDistItems.length ? renderDistributionBarsHtml(storeDistItems) : "<p class='hint'>Nessuno store ancora associato ai giochi in wishlist.</p>"}
+      <div class="kpi-sub">
+        Estremi wishlist: <strong>${mostExpensiveWish ? escapeHtml(mostExpensiveWish.title) : "N/D"}</strong> (${mostExpensiveWish ? formatMoney(mostExpensivePrice, "EUR") : "N/D"}) vs. <strong>${cheapestWish ? escapeHtml(cheapestWish.title) : "N/D"}</strong> (${cheapestWish ? formatMoney(cheapestPrice, "EUR") : "N/D"}).
       </div>
     </article>
 
@@ -2177,9 +2297,7 @@ function renderStats() {
         </div>
         <span class="badge badge-purple">EUR €</span>
       </div>
-      <div class="dist-bars">
-        ${renderDistributionBarsHtml(priceBuckets)}
-      </div>
+      <div class="dist-bars">${renderDistributionBarsHtml(priceBuckets)}</div>
     </article>
 
     <article class="card stats-chart-card">
@@ -2190,11 +2308,371 @@ function renderStats() {
         </div>
         <span class="badge badge-green">${wishDiscountedCount}/${allWishlist.length} scontati</span>
       </div>
-      <div class="dist-bars">
-        ${renderDistributionBarsHtml(discountBuckets)}
+      <div class="dist-bars">${renderDistributionBarsHtml(discountBuckets)}</div>
+    </article>
+  `;
+
+  // --- CATEGORIA 2: STOREFRONT, PIATTAFORME & LAUNCHER ---
+  const sortedWishlistStores = [...storeCounts.entries()].sort((a, b) => b[1] - a[1]);
+  const topWishStore = sortedWishlistStores[0] || null;
+  const secondWishStore = sortedWishlistStores[1] || null;
+
+  const sortedOwnedPlatforms = [...platformCounts.entries()].sort((a, b) => b[1] - a[1]);
+  const topOwnedPlatform = sortedOwnedPlatforms[0] || null;
+
+  document.getElementById("statsStoreKpis").innerHTML = `
+    <article class="kpi-card">
+      <div class="kpi-header">
+        <span class="stats-eyebrow">Store Dominante (Wishlist)</span>
+        <span class="badge badge-blue">${storeCounts.size} store attivi</span>
+      </div>
+      <div class="kpi-value">${topWishStore ? escapeHtml(topWishStore[0]) : "N/D"}</div>
+      <div class="kpi-sub">
+        ${topWishStore
+          ? `Miglior prezzo su <strong>${topWishStore[1]}</strong> titoli${secondWishStore ? ` · Secondo: <strong>${escapeHtml(secondWishStore[0])}</strong> (${secondWishStore[1]})` : ""}`
+          : "Nessuno store attivo rilevato in wishlist."}
       </div>
     </article>
 
+    <article id="kpiSpreadCard" class="kpi-card ${widestSpreadGame && widestSpreadVal > 0.05 ? "kpi-card-clickable" : ""}">
+      <div class="kpi-header">
+        <span class="stats-eyebrow">Spread Massimo tra Store</span>
+        <span class="badge badge-green">${widestSpreadGame && widestSpreadVal > 0.05 ? `+${formatMoney(widestSpreadVal, "EUR")}` : "€0.00"}</span>
+      </div>
+      <div class="kpi-value">${widestSpreadGame && widestSpreadVal > 0.05 ? escapeHtml(widestSpreadGame.title) : "Nessun divario"}</div>
+      <div class="kpi-sub">
+        ${widestSpreadGame && widestSpreadVal > 0.05
+          ? `Da <strong>${formatMoney(widestSpreadInfo.minPrice, "EUR")}</strong> (${escapeHtml(widestSpreadInfo.minStore)}) fino a <strong>${formatMoney(widestSpreadInfo.maxPrice, "EUR")}</strong> (${escapeHtml(widestSpreadInfo.maxStore)})`
+          : "Nessuna differenza rilevante tra gli store monitorati."}
+      </div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-header">
+        <span class="stats-eyebrow">Launcher Principale (Owned)</span>
+        <span class="badge badge-cyan">${platformCounts.size} piattaforme</span>
+      </div>
+      <div class="kpi-value">${topOwnedPlatform ? escapeHtml(topOwnedPlatform[0]) : "Non assegnato"}</div>
+      <div class="kpi-sub">
+        ${topOwnedPlatform
+          ? `<strong>${topOwnedPlatform[1]}</strong> giochi assegnati (${Math.round((topOwnedPlatform[1] / Math.max(1, allOwned.length)) * 100)}%) · Da assegnare: <strong>${ownedUnassignedPlatformCount}</strong>`
+          : `Tutti i <strong>${ownedUnassignedPlatformCount}</strong> giochi Owned sono ancora senza piattaforma assegnata.`}
+      </div>
+    </article>
+  `;
+
+  if (widestSpreadGame && widestSpreadVal > 0.05) {
+    document.getElementById("kpiSpreadCard").addEventListener("click", () => openDealsModal(widestSpreadGame, false));
+  }
+
+  const storeDistItems = sortedWishlistStores.slice(0, 7).map(([store, count]) => ({
+    label: store,
+    count,
+    color: getPreferredStoreRank(store) < 3 ? "var(--green-solid)" : "var(--blue-solid)"
+  }));
+
+  const platformDistItems = sortedOwnedPlatforms.slice(0, 8).map(([plat, count]) => ({
+    label: plat,
+    count,
+    color: plat.toLowerCase().includes("steam")
+      ? "#3b82f6"
+      : plat.toLowerCase().includes("gog")
+        ? "#a855f7"
+        : plat.toLowerCase().includes("amazon")
+          ? "#06b6d4"
+          : plat.toLowerCase().includes("emul")
+            ? "#f59e0b"
+            : "#22c55e"
+  }));
+  if (ownedUnassignedPlatformCount > 0) {
+    platformDistItems.push({
+      label: "Non assegnata",
+      count: ownedUnassignedPlatformCount,
+      color: "#64748b"
+    });
+  }
+
+  document.getElementById("statsStoreCharts").innerHTML = `
+    <article class="card stats-chart-card">
+      <div class="stats-card-header">
+        <div>
+          <span class="stats-eyebrow">Confronto Piattaforme</span>
+          <h3>Store Migliori nella Wishlist</h3>
+        </div>
+        <span class="badge badge-blue">${storeCounts.size} store</span>
+      </div>
+      <div class="dist-bars">
+        ${storeDistItems.length ? renderDistributionBarsHtml(storeDistItems) : "<p class='hint'>Nessuno store ancora associato ai giochi in wishlist.</p>"}
+      </div>
+    </article>
+
+    <article class="card stats-chart-card">
+      <div class="stats-card-header">
+        <div>
+          <span class="stats-eyebrow">Libreria Posseduta</span>
+          <h3>Giochi Owned per Piattaforma / Launcher</h3>
+        </div>
+        <span class="badge badge-cyan">${allOwned.length} giochi</span>
+      </div>
+      <div class="dist-bars">
+        ${platformDistItems.length ? renderDistributionBarsHtml(platformDistItems) : "<p class='hint'>Nessun gioco nella sezione Owned.</p>"}
+      </div>
+    </article>
+  `;
+
+  // --- CATEGORIA 3: LIBRERIA OWNED, VALORE & COMPLETAMENTO ---
+  const topFreeCardHtml = topFreeGame
+    ? `
+      <article id="kpiTopFreeCard" class="kpi-card kpi-card-clickable" title="Clicca per aprire la scheda">
+        <div class="kpi-header">
+          <span class="stats-eyebrow">Top Gioco Riscattato Gratis</span>
+          <span class="badge badge-green">${formatMoney(topFreeValue, "EUR")}</span>
+        </div>
+        <div class="kpi-best-deal-body">
+          <img src="${topFreeGame.thumb || FALLBACK_GAME_THUMB}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_GAME_THUMB}'" />
+          <div>
+            <div class="kpi-best-deal-title">${escapeHtml(topFreeGame.title)}</div>
+            <div class="kpi-sub">
+              ${topFreeGame.ownedPlatform ? `Launcher: <strong>${escapeHtml(topFreeGame.ownedPlatform)}</strong> · ` : ""}Media giochi gratis: <strong>${formatMoney(ownedFreeCount > 0 ? ownedFreeValue / ownedFreeCount : 0, "EUR")}</strong>
+            </div>
+          </div>
+        </div>
+      </article>
+    `
+    : `
+      <article class="kpi-card">
+        <div class="kpi-header">
+          <span class="stats-eyebrow">Top Gioco Riscattato Gratis</span>
+          <span class="badge badge-neutral">0 Free</span>
+        </div>
+        <div class="kpi-value">Nessun gioco Free</div>
+        <div class="kpi-sub">Segna <strong>Free = Yes</strong> sui titoli riscattati gratuitamente per tracciarli qui.</div>
+      </article>
+    `;
+
+  document.getElementById("statsOwnedKpis").innerHTML = `
+    <article class="kpi-card">
+      <div class="kpi-header">
+        <span class="stats-eyebrow">Patrimonio Libreria Owned</span>
+        <span class="badge badge-blue">${ownedRatioPct}% del Backlog</span>
+      </div>
+      <div class="kpi-value">${formatMoney(ownedRetailValue, "EUR")}</div>
+      <div class="kpi-progress-track">
+        <div class="kpi-progress-fill" style="width: ${ownedRatioPct}%; background: var(--green-solid);"></div>
+      </div>
+      <div class="kpi-sub"><strong>${allOwned.length}</strong> Owned vs. <strong>${allWishlist.length}</strong> Wishlist · Riscattati gratis: <strong style="color: var(--green-text);">${formatMoney(ownedFreeValue, "EUR")}</strong></div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-header">
+        <span class="stats-eyebrow">Completion Rate Reale vs. Globale</span>
+        <span class="badge badge-green">${statusCounts.Completed} completati</span>
+      </div>
+      <div class="kpi-versus-split">
+        <div class="kpi-versus-box">
+          <span class="kpi-versus-label" style="color: var(--green-text);">Sui Giochi Iniziati</span>
+          <span class="kpi-versus-num">${realCompletionPct}%</span>
+          <span class="kpi-versus-game">${statusCounts.Completed} su ${startedOwnedCount} avviati</span>
+        </div>
+        <div class="kpi-versus-box">
+          <span class="kpi-versus-label">Sul Totale Libreria</span>
+          <span class="kpi-versus-num">${globalCompletionPct}%</span>
+          <span class="kpi-versus-game">${statusCounts.Completed} su ${allOwned.length} totali</span>
+        </div>
+      </div>
+    </article>
+
+    ${topFreeCardHtml}
+
+    <article class="kpi-card">
+      <div class="kpi-header">
+        <span class="stats-eyebrow">Pile of Shame & Sospesi</span>
+        <span class="badge badge-red">${pileOfShameCount} Not Played</span>
+      </div>
+      <div class="kpi-value">${formatMoney(pileOfShameValue, "EUR")}</div>
+      <div class="kpi-sub">Mai avviati: <strong>${pileOfShameCount}</strong> (di cui <strong>${pileOfShameHypeCount}</strong> ★ Hype) · Hold: <strong>${statusCounts.Hold}</strong> · Dropped: <strong>${statusCounts.Dropped}</strong></div>
+    </article>
+  `;
+
+  if (topFreeGame) {
+    document.getElementById("kpiTopFreeCard").addEventListener("click", () => openDealsModal(topFreeGame, false));
+  }
+
+  const donutStatusSegments = [
+    { label: "Completed", count: statusCounts.Completed, color: "#22c55e" },
+    { label: "Ongoing", count: statusCounts.Ongoing, color: "#3b82f6" },
+    { label: "Not Played", count: statusCounts["Not Played"], color: "#64748b" },
+    { label: "Hold", count: statusCounts.Hold, color: "#f59e0b" },
+    { label: "Dropped", count: statusCounts.Dropped, color: "#ef4444" }
+  ];
+
+  const donutStatusLegendHtml = donutStatusSegments
+    .map((seg) => {
+      const pct = allOwned.length > 0 ? Math.round((seg.count / allOwned.length) * 100) : 0;
+      return `
+        <div class="donut-legend-row">
+          <div class="donut-legend-left">
+            <span class="legend-dot" style="background: ${seg.color};"></span>
+            <span>${seg.label}</span>
+          </div>
+          <strong>${seg.count} <span style="color: var(--text-muted); font-weight: 400;">(${pct}%)</span></strong>
+        </div>
+      `;
+    })
+    .join("");
+
+  const donutFreeSegments = [
+    { label: `Gratis (${formatMoney(ownedFreeValue, "EUR")})`, count: ownedFreeCount, color: "#22c55e" },
+    { label: `Acquistati (${formatMoney(ownedPaidValue, "EUR")})`, count: ownedPaidCount, color: "#3b82f6" }
+  ];
+
+  const donutFreeLegendHtml = donutFreeSegments
+    .map((seg) => {
+      const pct = allOwned.length > 0 ? Math.round((seg.count / allOwned.length) * 100) : 0;
+      return `
+        <div class="donut-legend-row">
+          <div class="donut-legend-left">
+            <span class="legend-dot" style="background: ${seg.color};"></span>
+            <span>${seg.label}</span>
+          </div>
+          <strong>${seg.count} <span style="color: var(--text-muted); font-weight: 400;">(${pct}%)</span></strong>
+        </div>
+      `;
+    })
+    .join("");
+
+  document.getElementById("statsOwnedCharts").innerHTML = `
+    <article class="card stats-chart-card">
+      <div class="stats-card-header">
+        <div>
+          <span class="stats-eyebrow">Avanzamento</span>
+          <h3>Distribuzione Stati di Gioco</h3>
+        </div>
+        <span class="badge badge-green">${statusCounts.Ongoing} in corso</span>
+      </div>
+      <div class="donut-layout">
+        <div class="donut-svg-wrap">
+          ${buildDonutSvg(donutStatusSegments)}
+          <div class="donut-center-label">
+            <span class="donut-center-pct">${realCompletionPct}%</span>
+            <span class="donut-center-sub">Reale</span>
+          </div>
+        </div>
+        <div class="donut-legend">${donutStatusLegendHtml}</div>
+      </div>
+    </article>
+
+    <article class="card stats-chart-card">
+      <div class="stats-card-header">
+        <div>
+          <span class="stats-eyebrow">Origine Libreria</span>
+          <h3>Giochi Gratis vs. Acquistati</h3>
+        </div>
+        <span class="badge badge-blue">${freeRatioPct}% gratis</span>
+      </div>
+      <div class="donut-layout">
+        <div class="donut-svg-wrap">
+          ${buildDonutSvg(donutFreeSegments)}
+          <div class="donut-center-label">
+            <span class="donut-center-pct">${freeRatioPct}%</span>
+            <span class="donut-center-sub">Free</span>
+          </div>
+        </div>
+        <div class="donut-legend">${donutFreeLegendHtml}</div>
+      </div>
+    </article>
+  `;
+
+  // --- CATEGORIA 4: HYPE, CRONOLOGIA & STRUMENTI INTERATTIVI ---
+  const hypeWishlist = allWishlist.filter((g) => g.hype);
+  const hypeOwned = allOwned.filter((g) => g.hype);
+  const hypeWishCost = hypeWishlist.reduce((sum, g) => {
+    const fin = getGameEffectiveFinancials(g);
+    return sum + (fin.saleEur !== null ? fin.saleEur : 0);
+  }, 0);
+  const hypeOwnedCompleted = hypeOwned.filter((g) => g.status === "Completed").length;
+  const hypeOwnedUnplayed = hypeOwned.filter((g) => !g.status || g.status === "Not Played").length;
+
+  const yearMap = new Map();
+  let tbaYearCount = 0;
+  let upcomingYearCount = 0;
+  backlog.forEach((g) => {
+    const yr = extractReleaseYear(g);
+    if (!yr) {
+      tbaYearCount++;
+    } else {
+      yearMap.set(yr, (yearMap.get(yr) || 0) + 1);
+      if (yr >= 2026) upcomingYearCount++;
+    }
+  });
+
+  const sortedYearsByCount = [...yearMap.entries()].sort((a, b) => b[1] - a[1]);
+  const peakYearEntry = sortedYearsByCount[0] || null;
+
+  document.getElementById("statsMetaKpis").innerHTML = `
+    <article class="kpi-card">
+      <div class="kpi-header">
+        <span class="stats-eyebrow">Radar Hype (Wishlist vs. Owned)</span>
+        <span class="badge badge-purple">★ ${hypeWishlist.length + hypeOwned.length} totali</span>
+      </div>
+      <div class="kpi-value">${formatMoney(hypeWishCost, "EUR")}</div>
+      <div class="kpi-sub">Costo per i <strong>${hypeWishlist.length}</strong> Hype in wishlist · Hype Owned: <strong>${hypeOwnedCompleted}</strong> completati, <strong>${hypeOwnedUnplayed}</strong> mai avviati su <strong>${hypeOwned.length}</strong></div>
+    </article>
+
+    <article class="kpi-card">
+      <div class="kpi-header">
+        <span class="stats-eyebrow">Anno d'Oro & Prossime Uscite</span>
+        <span class="badge badge-warn">${upcomingYearCount + tbaYearCount} dal 2026/TBA</span>
+      </div>
+      <div class="kpi-value">${peakYearEntry ? `Anno ${peakYearEntry[0]}` : "N/D"}</div>
+      <div class="kpi-sub">
+        ${peakYearEntry
+          ? `Picco di <strong>${peakYearEntry[1]}</strong> titoli nel ${peakYearEntry[0]} · <strong>${upcomingYearCount}</strong> titoli 2026+ e <strong>${tbaYearCount}</strong> TBA`
+          : "Nessuna data di rilascio ancora registrata."}
+      </div>
+    </article>
+  `;
+
+  const yearItems = [...yearMap.entries()]
+    .sort((a, b) => b[0] - a[0])
+    .slice(0, 7)
+    .map(([yr, count]) => ({
+      label: `Anno ${yr}`,
+      count,
+      color: yr >= 2026 ? "var(--amber-text)" : "var(--blue-solid)"
+    }));
+  if (tbaYearCount > 0) {
+    yearItems.push({ label: "Data TBA / Non nota", count: tbaYearCount, color: "#64748b" });
+  }
+
+  const hypeCompareItems = [
+    {
+      label: "Wishlist · Titoli ★ Hype",
+      count: hypeWishlist.length,
+      color: "#c084fc",
+      extraText: `su ${allWishlist.length}`
+    },
+    {
+      label: "Wishlist · Titoli Standard",
+      count: allWishlist.length - hypeWishlist.length,
+      color: "#3b82f6",
+      extraText: `su ${allWishlist.length}`
+    },
+    {
+      label: "Owned · Titoli ★ Hype",
+      count: hypeOwned.length,
+      color: "#a855f7",
+      extraText: `su ${allOwned.length}`
+    },
+    {
+      label: "Owned · Titoli Standard",
+      count: allOwned.length - hypeOwned.length,
+      color: "#22c55e",
+      extraText: `su ${allOwned.length}`
+    }
+  ];
+
+  document.getElementById("statsMetaCharts").innerHTML = `
     <article class="card stats-chart-card">
       <div class="stats-card-header">
         <div>
@@ -2207,61 +2685,113 @@ function renderStats() {
         ${yearItems.length ? renderDistributionBarsHtml(yearItems) : "<p class='hint'>Nessun dato di uscita disponibile.</p>"}
       </div>
     </article>
-  `;
 
-  const extremesHtml = mostExpensiveWish && cheapestWish
-    ? `
-      <div class="fun-card-metric">${formatMoney(mostExpensivePrice, "EUR")} vs ${formatMoney(cheapestPrice, "EUR")}</div>
-      <div class="fun-card-desc">
-        Il più caro è <strong>${mostExpensiveWish.title}</strong> (${formatMoney(mostExpensivePrice, "EUR")}), mentre il più economico è <strong>${cheapestWish.title}</strong> (${formatMoney(cheapestPrice, "EUR")}).
+    <article class="card stats-chart-card">
+      <div class="stats-card-header">
+        <div>
+          <span class="stats-eyebrow">Densità Priorità</span>
+          <h3>Confronto Hype vs. Standard</h3>
+        </div>
+        <span class="badge badge-purple">${totalGames > 0 ? Math.round(((hypeWishlist.length + hypeOwned.length) / totalGames) * 100) : 0}% Hype globale</span>
       </div>
-    `
-    : `
-      <div class="fun-card-metric">N/D</div>
-      <div class="fun-card-desc">Aggiungi giochi prezzati in wishlist per confrontare gli estremi.</div>
-    `;
-
-  const spreadHtml = widestSpreadGame && widestSpreadInfo && widestSpreadVal > 0.05
-    ? `
-      <div class="fun-card-metric">+${formatMoney(widestSpreadVal, "EUR")} di divario</div>
-      <div class="fun-card-desc">
-        Su <strong>${widestSpreadGame.title}</strong> passi da <strong>${formatMoney(widestSpreadInfo.minPrice, "EUR")}</strong> (${widestSpreadInfo.minStore}) a <strong>${formatMoney(widestSpreadInfo.maxPrice, "EUR")}</strong> (${widestSpreadInfo.maxStore}).
+      <div class="dist-bars">
+        ${renderDistributionBarsHtml(hypeCompareItems)}
       </div>
-    `
-    : `
-      <div class="fun-card-metric">€0.00</div>
-      <div class="fun-card-desc">Nessuna differenza rilevante tra gli store monitorati al momento.</div>
-    `;
-
-  document.getElementById("statsFunCards").innerHTML = `
-    <article class="fun-card">
-      <span class="fun-card-tag" style="color: var(--red-text);">La "Pile of Shame"</span>
-      <div class="fun-card-title">Giochi Comprati Mai Avviati</div>
-      <div class="fun-card-metric">${pileOfShameCount} giochi (${formatMoney(pileOfShameValue, "EUR")})</div>
-      <div class="fun-card-desc">Titoli già in <strong>Owned</strong> ancora fermi su <em>Not Played</em> che aspettano il loro turno.</div>
-    </article>
-
-    <article class="fun-card">
-      <span class="fun-card-tag" style="color: var(--amber-text);">Estremi della Wishlist</span>
-      <div class="fun-card-title">Il Più Caro vs Il Più Economico</div>
-      ${extremesHtml}
-    </article>
-
-    <article class="fun-card">
-      <span class="fun-card-tag" style="color: var(--green-text);">Effetto Confronto Store</span>
-      <div class="fun-card-title">Spread Massimo su Singolo Gioco</div>
-      ${spreadHtml}
-    </article>
-
-    <article class="fun-card">
-      <span class="fun-card-tag" style="color: var(--purple-text);">L'Illusione dell'Hype</span>
-      <div class="fun-card-title">Desiderio vs Completamento</div>
-      <div class="fun-card-metric">${hypeOwnedUnplayed} Hype mai iniziati</div>
-      <div class="fun-card-desc">Hai <strong>${hypeWishlist.length}</strong> giochi Hype in wishlist e <strong>${hypeOwned.length}</strong> in Owned (di cui <strong>${hypeOwnedUnplayed}</strong> ancora <em>Not Played</em>).</div>
     </article>
   `;
 
   updateBacklogSimulator();
+}
+
+// --- ORDINAMENTO A PIRAMIDE PER WISHLIST ---
+function getWishlistSortMetrics(game) {
+  const allDeals = getAllDeals(game);
+  const activeDeal = findSelectedDeal(game, allDeals);
+  const currency = activeDeal ? activeDeal.currency : (game.currency || (game.itadId ? "EUR" : "USD"));
+  const rawSale = activeDeal ? activeDeal.price : game.salePrice;
+  const rawRetail = activeDeal ? activeDeal.retailPrice : game.retailPrice;
+  const discount = activeDeal ? activeDeal.savings : (game.discount || 0);
+
+  const saleEur = rawSale !== null && rawSale !== undefined ? toEurAmount(rawSale, currency) : null;
+  const retailEur = rawRetail !== null && rawRetail !== undefined ? toEurAmount(rawRetail, currency) : saleEur;
+  const savingsEur = saleEur !== null && retailEur !== null ? Math.max(0, retailEur - saleEur) : null;
+  const releaseTs = getReleaseSortTimestamp(game);
+
+  return { saleEur, retailEur, discount, savingsEur, releaseTs };
+}
+
+function compareNullableNumbers(valA, valB, dir) {
+  const aMissing = valA === null || valA === undefined || Number.isNaN(valA);
+  const bMissing = valB === null || valB === undefined || Number.isNaN(valB);
+  if (aMissing && bMissing) return 0;
+  if (aMissing) return 1; // I valori mancanti/TBA restano sempre in fondo
+  if (bMissing) return -1;
+  if (Math.abs(valA - valB) < 0.001) return 0;
+  return dir === "ASC" ? valA - valB : valB - valA;
+}
+
+function compareWishlistPyramid(a, b, primaryKey, primaryDir, secondaryKey) {
+  const mA = getWishlistSortMetrics(a);
+  const mB = getWishlistSortMetrics(b);
+
+  let primaryDiff = 0;
+  switch (primaryKey) {
+    case "PRICE":
+      primaryDiff = compareNullableNumbers(mA.saleEur, mB.saleEur, primaryDir);
+      break;
+    case "RETAIL":
+      primaryDiff = compareNullableNumbers(mA.retailEur, mB.retailEur, primaryDir);
+      break;
+    case "DISCOUNT":
+      primaryDiff = compareNullableNumbers(mA.discount, mB.discount, primaryDir);
+      break;
+    case "SAVINGS_EUR":
+      primaryDiff = compareNullableNumbers(mA.savingsEur, mB.savingsEur, primaryDir);
+      break;
+    case "RELEASE_DATE":
+      primaryDiff = compareNullableNumbers(mA.releaseTs, mB.releaseTs, primaryDir);
+      break;
+    case "HYPE":
+      if (a.hype !== b.hype) {
+        primaryDiff = primaryDir === "DESC" ? (a.hype ? -1 : 1) : (a.hype ? 1 : -1);
+      }
+      break;
+    case "TITLE":
+    default:
+      primaryDiff = primaryDir === "ASC"
+        ? a.title.localeCompare(b.title)
+        : b.title.localeCompare(a.title);
+      break;
+  }
+
+  if (primaryDiff !== 0) return primaryDiff;
+
+  // Livello 2 della piramide (spareggio)
+  let secondaryDiff = 0;
+  switch (secondaryKey) {
+    case "PRICE_ASC":
+      secondaryDiff = compareNullableNumbers(mA.saleEur, mB.saleEur, "ASC");
+      break;
+    case "PRICE_DESC":
+      secondaryDiff = compareNullableNumbers(mA.saleEur, mB.saleEur, "DESC");
+      break;
+    case "DISCOUNT_DESC":
+      secondaryDiff = compareNullableNumbers(mA.discount, mB.discount, "DESC");
+      break;
+    case "RELEASE_ASC":
+      secondaryDiff = compareNullableNumbers(mA.releaseTs, mB.releaseTs, "ASC");
+      break;
+    case "HYPE_DESC":
+      if (a.hype !== b.hype) secondaryDiff = a.hype ? -1 : 1;
+      break;
+    case "TITLE_ASC":
+    default:
+      secondaryDiff = a.title.localeCompare(b.title);
+      break;
+  }
+
+  if (secondaryDiff !== 0) return secondaryDiff;
+  return a.title.localeCompare(b.title);
 }
 
 // --- RENDERING TABELLE ---
@@ -2287,24 +2817,88 @@ function buildHypeToggleHtml(game) {
   `;
 }
 
-function buildGameTitleCellHtml(game) {
+function buildGameTitleCellHtml(game, showOwnedPlatformBadge = false) {
   const nonStoreBadge = isNonStorefrontGame(game)
     ? `<span class="badge badge-non-storefront" title="Non collegato a storefront digitali PC (Steam/ITAD): compilabile manualmente nei dettagli">Altro Storefront</span>`
     : "";
+  const platformBadge = showOwnedPlatformBadge && game.ownedPlatform
+    ? `<span class="badge badge-platform ${getPlatformBadgeClass(game.ownedPlatform)}" title="Piattaforma / Launcher su cui possiedi questo gioco">${escapeHtml(game.ownedPlatform)}</span>`
+    : "";
+
   return `
     <div class="game-title-cell">
-      <a class="game-link" data-action="deals">${game.title}</a>
+      <a class="game-link" data-action="deals">${escapeHtml(game.title)}</a>
+      ${platformBadge}
       ${nonStoreBadge}
     </div>
   `;
 }
 
+function populateOwnedPlatformFilterOptions(allOwned) {
+  const selectEl = document.getElementById("filterOwnedPlatform");
+  const currentVal = selectEl.value;
+
+  const usedPlatforms = new Set();
+  allOwned.forEach((g) => {
+    if (g.ownedPlatform && g.ownedPlatform.trim() !== "") {
+      usedPlatforms.add(g.ownedPlatform.trim());
+    }
+  });
+
+  const sortedPlatforms = [...usedPlatforms].sort((a, b) => a.localeCompare(b));
+
+  selectEl.innerHTML = `
+    <option value="ALL">Piattaforma: Tutte</option>
+    <option value="UNASSIGNED">Senza piattaforma</option>
+    ${sortedPlatforms.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("")}
+  `;
+
+  if ([...selectEl.options].some((o) => o.value === currentVal)) {
+    selectEl.value = currentVal;
+  } else {
+    selectEl.value = "ALL";
+  }
+}
+
+function updateFilterHighlightStates() {
+  const textVal = document.getElementById("filterText").value.trim();
+  const hypeMode = document.getElementById("filterHypeMode").value;
+  const wishState = document.getElementById("filterWishlistState").value;
+  const wishStore = document.getElementById("filterWishlistStore").value;
+  const statusVal = document.getElementById("filterStatus").value;
+  const freeVal = document.getElementById("filterOwnedFree").value;
+  const platVal = document.getElementById("filterOwnedPlatform").value;
+
+  document.getElementById("filterHypeMode").classList.toggle("filter-active", hypeMode !== "ALL");
+  document.getElementById("filterWishlistState").classList.toggle("filter-active", wishState !== "ALL");
+  document.getElementById("filterWishlistStore").classList.toggle("filter-active", wishStore !== "ALL");
+  document.getElementById("filterStatus").classList.toggle("filter-active", statusVal !== "ALL");
+  document.getElementById("filterOwnedFree").classList.toggle("filter-active", freeVal !== "ALL");
+  document.getElementById("filterOwnedPlatform").classList.toggle("filter-active", platVal !== "ALL");
+
+  const hasActiveFilter =
+    textVal !== "" ||
+    hypeMode !== "ALL" ||
+    (currentTab === "wishlist" && (wishState !== "ALL" || wishStore !== "ALL")) ||
+    (currentTab === "owned" && (statusVal !== "ALL" || freeVal !== "ALL" || platVal !== "ALL"));
+
+  document.getElementById("btnResetFilters").classList.toggle("hidden", !hasActiveFilter);
+}
+
 function render() {
+  syncToolbarVisibilityForTab();
+
   const textFilter = document.getElementById("filterText").value.toLowerCase();
-  const onlyHype = document.getElementById("filterHype").checked;
+  const hypeModeFilter = document.getElementById("filterHypeMode").value;
   const wishlistStateFilter = document.getElementById("filterWishlistState").value;
-  const wishlistSort = document.getElementById("sortWishlist").value;
+  const wishlistStoreFilter = document.getElementById("filterWishlistStore").value;
+  const sortPrimary = document.getElementById("sortWishlistPrimary").value;
+  const sortDir = document.getElementById("btnSortWishlistDir").dataset.dir || "ASC";
+  const sortSecondary = document.getElementById("sortWishlistSecondary").value;
+
   const statusFilter = document.getElementById("filterStatus").value;
+  const ownedFreeFilter = document.getElementById("filterOwnedFree").value;
+  const ownedPlatformFilter = document.getElementById("filterOwnedPlatform").value;
 
   const allWishlist = backlog.filter((g) => g.category === "wishlist");
   const allOwned = backlog.filter((g) => g.category === "owned").sort((a, b) => a.title.localeCompare(b.title));
@@ -2312,41 +2906,47 @@ function render() {
   document.getElementById("countWishlist").textContent = allWishlist.length;
   document.getElementById("countOwned").textContent = allOwned.length;
 
-  // Filtra e ordina Wishlist
+  populateOwnedPlatformFilterOptions(allOwned);
+  updateFilterHighlightStates();
+
+  // Filtra e ordina Wishlist (Ordinamento a Piramide)
   const filteredWishlist = allWishlist
     .filter((g) => g.title.toLowerCase().includes(textFilter))
-    .filter((g) => (!onlyHype ? true : g.hype))
+    .filter((g) => {
+      if (hypeModeFilter === "HYPE_ONLY") return g.hype;
+      if (hypeModeFilter === "NON_HYPE") return !g.hype;
+      return true;
+    })
     .filter((g) => {
       const released = isGameReleased(g);
       const allDeals = getAllDeals(g);
       const activeDeal = findSelectedDeal(g, allDeals);
       const discountVal = activeDeal ? activeDeal.savings : (g.discount || 0);
+      const saleVal = activeDeal ? activeDeal.price : g.salePrice;
 
       if (wishlistStateFilter === "DISCOUNTED") return discountVal > 0;
+      if (wishlistStateFilter === "DEEP_DISCOUNT") return discountVal >= 50;
+      if (wishlistStateFilter === "FULL_PRICE") return saleVal !== null && saleVal !== undefined && discountVal === 0;
       if (wishlistStateFilter === "RELEASED") return released;
       if (wishlistStateFilter === "UNRELEASED") return !released;
+      if (wishlistStateFilter === "NO_PRICE") return saleVal === null || saleVal === undefined;
       if (wishlistStateFilter === "NON_STOREFRONT") return isNonStorefrontGame(g);
       return true;
     })
-    .sort((a, b) => {
-      if (wishlistSort === "HYPE_FIRST") {
-        if (a.hype !== b.hype) return a.hype ? -1 : 1;
-        return a.title.localeCompare(b.title);
-      }
-      if (wishlistSort === "PRICE_ASC") {
-        const pA = a.salePrice !== null && a.salePrice !== undefined ? a.salePrice : Number.POSITIVE_INFINITY;
-        const pB = b.salePrice !== null && b.salePrice !== undefined ? b.salePrice : Number.POSITIVE_INFINITY;
-        if (Math.abs(pA - pB) > 0.001) return pA - pB;
-        return a.title.localeCompare(b.title);
-      }
-      if (wishlistSort === "DISCOUNT_DESC") {
-        const dA = a.discount || 0;
-        const dB = b.discount || 0;
-        if (dA !== dB) return dB - dA;
-        return a.title.localeCompare(b.title);
-      }
-      return a.title.localeCompare(b.title);
-    });
+    .filter((g) => {
+      if (wishlistStoreFilter === "ALL") return true;
+      const allDeals = getAllDeals(g);
+      const activeDeal = findSelectedDeal(g, allDeals);
+      const activeStoreName = (activeDeal ? activeDeal.storeName : (g.bestStore || "")).toLowerCase();
+
+      if (wishlistStoreFilter === "PREFERRED") return getPreferredStoreRank(activeStoreName) < 3;
+      if (wishlistStoreFilter === "STEAM") return activeStoreName === "steam";
+      if (wishlistStoreFilter === "EPIC") return activeStoreName.includes("epic");
+      if (wishlistStoreFilter === "GOG") return activeStoreName === "gog" || activeStoreName.startsWith("gog.");
+      if (wishlistStoreFilter === "CUSTOM") return Boolean(activeDeal && activeDeal.isCustom);
+      return true;
+    })
+    .sort((a, b) => compareWishlistPyramid(a, b, sortPrimary, sortDir, sortSecondary));
 
   const tbodyW = document.getElementById("tbodyWishlist");
   tbodyW.innerHTML = "";
@@ -2387,7 +2987,7 @@ function render() {
       ? `<span class="badge ${discountVal > 0 ? "badge-green" : "badge-blue"}">${discountVal}%</span>`
       : `<span class="badge badge-red">N/D</span>`;
 
-    let storeHtml = g.bestStore || "-";
+    let storeHtml = g.bestStore ? escapeHtml(g.bestStore) : "-";
     if (allDeals.length > 0) {
       const dropdownDeals = sortDealsForDropdown(allDeals);
       const preferredDeals = dropdownDeals.filter((d) => getPreferredStoreRank(d.storeName) < 3);
@@ -2395,7 +2995,7 @@ function render() {
 
       const renderOption = (d) => {
         const isSelected = activeDeal && d.uid === activeDeal.uid;
-        return `<option value="${d.uid}" ${isSelected ? "selected" : ""}>${d.storeName} (${formatMoney(d.price, d.currency)})</option>`;
+        return `<option value="${escapeHtml(d.uid)}" ${isSelected ? "selected" : ""}>${escapeHtml(d.storeName)} (${formatMoney(d.price, d.currency)})</option>`;
       };
 
       let optionsHtml = preferredDeals.map(renderOption).join("");
@@ -2410,7 +3010,7 @@ function render() {
     }
 
     tr.innerHTML = `
-      <td>${buildGameTitleCellHtml(g)}</td>
+      <td>${buildGameTitleCellHtml(g, false)}</td>
       <td class="center">${buildHypeToggleHtml(g)}</td>
       <td><span class="badge badge-clickable ${releaseInfo.badgeClass}" data-action="release" title="Clicca per modificare stato/data di rilascio">${releaseInfo.text}</span></td>
       <td>${basePriceHtml}</td>
@@ -2458,11 +3058,15 @@ function render() {
       tr.querySelector('[data-action="refresh"]').addEventListener("click", () => refreshSingleGame(g));
     }
     tr.querySelector('[data-action="own"]').addEventListener("click", () => {
+      const inheritedPlatform = g.ownedPlatform || mapStoreToPlatformPreset(activeDeal ? activeDeal.storeName : g.bestStore);
       enqueueBacklogMutation(`Move ${g.title} to Owned`, (list) => {
         const target = list.find((item) => item.id === g.id);
         if (target) {
           target.category = "owned";
           target.status = "Not Played";
+          if (inheritedPlatform && !target.ownedPlatform) {
+            target.ownedPlatform = inheritedPlatform;
+          }
         }
         return list;
       });
@@ -2476,15 +3080,32 @@ function render() {
     tbodyW.appendChild(tr);
   });
 
-  // Render Owned
+  // Render Owned (con Badge Piattaforma accanto al titolo + Selettore Piattaforma/Custom)
   const tbodyO = document.getElementById("tbodyOwned");
   tbodyO.innerHTML = "";
   allOwned
     .filter((g) => g.title.toLowerCase().includes(textFilter))
-    .filter((g) => (!onlyHype ? true : g.hype))
+    .filter((g) => {
+      if (hypeModeFilter === "HYPE_ONLY") return g.hype;
+      if (hypeModeFilter === "NON_HYPE") return !g.hype;
+      return true;
+    })
     .filter((g) => {
       const normalizedStatus = g.status === "Playing" ? "Ongoing" : (g.status || "Not Played");
-      return statusFilter === "ALL" ? true : normalizedStatus === statusFilter;
+      if (statusFilter === "ALL") return true;
+      if (statusFilter === "UNFINISHED") return normalizedStatus !== "Completed" && normalizedStatus !== "Dropped";
+      return normalizedStatus === statusFilter;
+    })
+    .filter((g) => {
+      if (ownedFreeFilter === "FREE") return Boolean(g.free);
+      if (ownedFreeFilter === "PAID") return !g.free;
+      return true;
+    })
+    .filter((g) => {
+      const plat = (g.ownedPlatform || "").trim();
+      if (ownedPlatformFilter === "ALL") return true;
+      if (ownedPlatformFilter === "UNASSIGNED") return plat === "";
+      return plat === ownedPlatformFilter;
     })
     .forEach((g) => {
       const tr = document.createElement("tr");
@@ -2496,9 +3117,24 @@ function render() {
       const statusClass = getOwnedStatusSelectClass(currentStatus);
       const freeClass = g.free ? "select-green" : "select-red";
 
+      const currentPlat = (g.ownedPlatform || "").trim();
+      const isCustomPlatform = currentPlat !== "" && !PLATFORM_PRESETS.includes(currentPlat);
+
+      const platformOptionsHtml = `
+        <option value="" ${currentPlat === "" ? "selected" : ""}>— Non assegnata —</option>
+        ${isCustomPlatform ? `<option value="${escapeHtml(currentPlat)}" selected>${escapeHtml(currentPlat)} (Custom)</option>` : ""}
+        ${PLATFORM_PRESETS.map((p) => `<option value="${escapeHtml(p)}" ${currentPlat === p ? "selected" : ""}>${escapeHtml(p)}</option>`).join("")}
+        <option value="__CUSTOM__">&#9998; Altro (Custom)...</option>
+      `;
+
       tr.innerHTML = `
-        <td>${buildGameTitleCellHtml(g)}</td>
+        <td>${buildGameTitleCellHtml(g, true)}</td>
         <td class="center">${buildHypeToggleHtml(g)}</td>
+        <td>
+          <select class="platform-select" data-action="platform" title="Seleziona storefront o inserisci launcher/emulatore custom">
+            ${platformOptionsHtml}
+          </select>
+        </td>
         <td>
           <select class="status-select ${freeClass}" data-action="free">
             <option value="false" ${!g.free ? "selected" : ""}>No</option>
@@ -2526,6 +3162,34 @@ function render() {
           return list;
         });
       });
+
+      tr.querySelector('[data-action="platform"]').addEventListener("change", (e) => {
+        const chosen = e.target.value;
+        if (chosen === "__CUSTOM__") {
+          const customInput = prompt(
+            `Inserisci piattaforma, launcher o emulatore per "${g.title}" (es. Amazon Games, Ryujinx, PCSX2, Disco):`,
+            currentPlat
+          );
+          if (customInput === null) {
+            e.target.value = currentPlat;
+            return;
+          }
+          const cleaned = customInput.trim();
+          enqueueBacklogMutation(`Set platform ${cleaned || "none"} for ${g.title}`, (list) => {
+            const target = list.find((item) => item.id === g.id);
+            if (target) target.ownedPlatform = cleaned;
+            return list;
+          });
+          return;
+        }
+
+        enqueueBacklogMutation(`Set platform ${chosen || "none"} for ${g.title}`, (list) => {
+          const target = list.find((item) => item.id === g.id);
+          if (target) target.ownedPlatform = chosen;
+          return list;
+        });
+      });
+
       tr.querySelector('[data-action="free"]').addEventListener("change", (e) => {
         const isFree = e.target.value === "true";
         enqueueBacklogMutation(`Update free status ${g.title}`, (list) => {
@@ -2534,6 +3198,7 @@ function render() {
           return list;
         });
       });
+
       tr.querySelector('[data-action="status"]').addEventListener("change", (e) => {
         const nextStatus = e.target.value;
         enqueueBacklogMutation(`Update status ${g.title} to ${nextStatus}`, (list) => {
@@ -2542,6 +3207,7 @@ function render() {
           return list;
         });
       });
+
       tr.querySelector('[data-action="delete"]').addEventListener("click", () => {
         if (confirm(`Eliminare "${g.title}"?`)) {
           enqueueBacklogMutation(`Delete ${g.title}`, (list) => list.filter((item) => item.id !== g.id));
