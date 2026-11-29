@@ -3954,44 +3954,6 @@
     "schemaVersion": 2
   },
   {
-    "id": "1795811628508_w_40",
-    "title": "Deep Sleep: Labyrinth of the Forsaken",
-    "thumb": "https://assets.isthereanydeal.com/018d937f-6f88-72bd-8ff7-14fea3c6fb30/banner400.jpg?t=1788399632",
-    "category": "wishlist",
-    "hype": true,
-    "steamAppId": "1868360",
-    "itadId": "018d937f-6f88-72bd-8ff7-14fea3c6fb30",
-    "cheapsharkId": null,
-    "selectedStoreId": "itad_61",
-    "ownedPlatform": "",
-    "released": true,
-    "releaseDate": "21 ago 2025",
-    "releaseDateISO": "2025-08-21",
-    "releaseNote": "",
-    "manualReleaseOverride": false,
-    "currency": "EUR",
-    "salePrice": 19.5,
-    "retailPrice": 19.5,
-    "discount": 0,
-    "bestStore": "Steam",
-    "deals": [
-      {
-        "uid": "itad_61",
-        "shopId": 61,
-        "shopName": "Steam",
-        "price": 19.5,
-        "retailPrice": 19.5,
-        "savings": 0,
-        "currency": "EUR",
-        "url": "https://itad.link/0198cd17-7551-73b7-a0b7-0964c9f91550/?app=1lmbp4"
-      }
-    ],
-    "customDeals": [],
-    "free": false,
-    "status": "Not Played",
-    "schemaVersion": 2
-  },
-  {
     "id": "1795811628702_w_41",
     "title": "Divinity",
     "thumb": "https://assets.isthereanydeal.com/018d937f-1b0a-715e-8022-4d0a6f824679/banner400.jpg?t=1786406740",
