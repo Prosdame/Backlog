@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Game Backlog & Price Tracker</title>
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <header class="topbar">
@@ -20,20 +20,34 @@
     </div>
   </header>
 
+  <!-- Preset piattaforme/launcher condivisi per autocomplete -->
+  <datalist id="platformPresetsList">
+    <option value="Steam"></option>
+    <option value="Epic Games Store"></option>
+    <option value="GOG"></option>
+    <option value="Amazon Games"></option>
+    <option value="EA App"></option>
+    <option value="Ubisoft Connect"></option>
+    <option value="Battle.net"></option>
+    <option value="Xbox / PC Game Pass"></option>
+    <option value="Rockstar Games Launcher"></option>
+    <option value="Itch.io"></option>
+    <option value="PlayStation"></option>
+    <option value="Nintendo Switch"></option>
+    <option value="Emulatore"></option>
+    <option value="DRM-Free / Standalone"></option>
+  </datalist>
+
   <main class="container">
     <!-- Barra Aggiunta Gioco -->
     <section class="card add-panel">
       <div class="search-row">
-        <input type="text" id="searchInput" placeholder="Cerca qualsiasi gioco (es. Persona 6, Stranger Than Heaven, Hades II...)" />
-        <select id="addTargetCategory">
-          <option value="wishlist">In: Wishlist</option>
-          <option value="owned">In: Owned</option>
-        </select>
+        <input type="text" id="searchInput" placeholder="Cerca gioco per titolo, Steam ID o URL Steam (es. Hades II, 774181...)" />
         <button id="btnSearch" class="btn btn-primary">Cerca</button>
         <button id="btnToggleManual" class="btn btn-secondary">+ Manuale / Altro Storefront</button>
       </div>
 
-      <!-- Risultati ricerca -->
+      <!-- Risultati ricerca con pulsanti diretti + Wishlist / + Owned -->
       <div id="searchResults" class="search-results hidden"></div>
 
       <!-- Form inserimento manuale -->
@@ -43,51 +57,102 @@
           <option value="unreleased">Non Rilasciato</option>
           <option value="released">Rilasciato</option>
         </select>
-        <input type="text" id="manualNote" placeholder="Data / Piattaforma (es. Switch 2, TBA, 2027)" />
-        <select id="manualCategory">
-          <option value="wishlist">Wishlist</option>
-          <option value="owned">Owned</option>
+        <input type="text" id="manualNote" placeholder="Data / Nota (es. Switch 2, TBA, 2027)" />
+        <input type="text" id="manualPlatform" list="platformPresetsList" placeholder="Piattaforma se Owned (es. Steam, Emulatore)" />
+        <select id="manualHypeSelect" title="Priorità Hype">
+          <option value="false">Priorità: Standard</option>
+          <option value="true">★ Hype</option>
         </select>
-        <label class="checkbox-label">
-          <input type="checkbox" id="manualHype" /> Hype
-        </label>
-        <button type="submit" class="btn btn-success">Aggiungi</button>
+        <div class="manual-submit-group">
+          <button type="submit" data-target-category="wishlist" class="btn btn-primary">+ Wishlist</button>
+          <button type="submit" data-target-category="owned" class="btn btn-success">+ Owned</button>
+        </div>
       </form>
     </section>
 
-    <!-- Navigazione Tab & Filtri -->
+    <!-- Navigazione Tab & Filtri Unificati -->
     <section class="toolbar">
       <div class="tabs">
         <button class="tab active" data-tab="wishlist">Wishlist (<span id="countWishlist">0</span>)</button>
         <button class="tab" data-tab="owned">Owned (<span id="countOwned">0</span>)</button>
         <button class="tab" data-tab="stats">Statistiche</button>
       </div>
+
       <div id="toolbarFilters" class="filters">
         <input type="text" id="filterText" placeholder="Filtra per titolo..." />
-        <label class="checkbox-label">
-          <input type="checkbox" id="filterHype" /> Solo Hype
-        </label>
+
+        <!-- Selettore Hype unificato (sostituisce la vecchia checkbox) -->
+        <select id="filterHypeMode" title="Filtra per Hype">
+          <option value="ALL">Priorità: Tutti</option>
+          <option value="HYPE_ONLY">★ Solo Hype</option>
+          <option value="NON_HYPE">☆ Senza Hype</option>
+        </select>
+
+        <!-- Filtri specifici Wishlist -->
         <select id="filterWishlistState">
-          <option value="ALL">Tutti i giochi</option>
-          <option value="DISCOUNTED">Solo in sconto</option>
-          <option value="RELEASED">Solo Rilasciati</option>
-          <option value="UNRELEASED">Solo Non Rilasciati / TBA</option>
-          <option value="NON_STOREFRONT">Solo Altro Storefront / Manuali</option>
+          <option value="ALL">Stato: Tutti i giochi</option>
+          <option value="DISCOUNTED">In sconto (&gt; 0%)</option>
+          <option value="DEEP_DISCOUNT">Sconto forte (&ge; 50%)</option>
+          <option value="FULL_PRICE">Prezzo pieno (0%)</option>
+          <option value="RELEASED">Già Rilasciati</option>
+          <option value="UNRELEASED">Non Rilasciati / TBA</option>
+          <option value="NO_PRICE">Prezzo N/D</option>
+          <option value="NON_STOREFRONT">Altro Storefront / Manuali</option>
         </select>
-        <select id="sortWishlist">
-          <option value="TITLE_ASC">Ordine: A &rarr; Z</option>
-          <option value="HYPE_FIRST">Hype in alto</option>
-          <option value="PRICE_ASC">Prezzo crescente</option>
-          <option value="DISCOUNT_DESC">Sconto maggiore</option>
+
+        <select id="filterWishlistStore">
+          <option value="ALL">Store: Tutti</option>
+          <option value="PREFERRED">Preferiti (Steam / Epic / GOG)</option>
+          <option value="STEAM">Steam</option>
+          <option value="EPIC">Epic Games Store</option>
+          <option value="GOG">GOG</option>
+          <option value="CUSTOM">Keyshop / Custom</option>
         </select>
+
+        <!-- Ordinamento a Piramide Wishlist -->
+        <div id="wishlistSortGroup" class="pyramid-sort-group" title="Ordinamento a piramide: 1° criterio, direzione e 2° criterio di spareggio">
+          <select id="sortWishlistPrimary">
+            <option value="TITLE">1° Titolo</option>
+            <option value="PRICE">1° Prezzo Attuale</option>
+            <option value="RETAIL">1° Prezzo Listino</option>
+            <option value="DISCOUNT">1° Sconto %</option>
+            <option value="SAVINGS_EUR">1° Risparmio €</option>
+            <option value="RELEASE_DATE">1° Data di Rilascio</option>
+            <option value="HYPE">1° Priorità Hype</option>
+          </select>
+          <button type="button" id="btnSortWishlistDir" class="btn btn-secondary btn-sort-dir" data-dir="ASC" title="Inverti direzione ordinamento principale">&uarr; Crescente</button>
+          <select id="sortWishlistSecondary" title="Spareggio a parità del primo criterio">
+            <option value="TITLE_ASC">2° Titolo (A &rarr; Z)</option>
+            <option value="PRICE_ASC">2° Prezzo &uarr;</option>
+            <option value="PRICE_DESC">2° Prezzo &darr;</option>
+            <option value="DISCOUNT_DESC">2° Sconto % &darr;</option>
+            <option value="RELEASE_ASC">2° Uscita &uarr;</option>
+            <option value="HYPE_DESC">2° Hype in alto</option>
+          </select>
+        </div>
+
+        <!-- Filtri specifici Owned -->
         <select id="filterStatus" class="hidden">
-          <option value="ALL">Tutti gli stati</option>
+          <option value="ALL">Stato: Tutti</option>
+          <option value="UNFINISHED">Da Finire (Attivi)</option>
           <option value="Not Played">Not Played</option>
           <option value="Ongoing">Ongoing</option>
           <option value="Hold">Hold</option>
           <option value="Dropped">Dropped</option>
           <option value="Completed">Completed</option>
         </select>
+
+        <select id="filterOwnedFree" class="hidden">
+          <option value="ALL">Acquisizione: Tutti</option>
+          <option value="FREE">Solo Gratis (Yes)</option>
+          <option value="PAID">Solo Acquistati (No)</option>
+        </select>
+
+        <select id="filterOwnedPlatform" class="hidden">
+          <option value="ALL">Piattaforma: Tutte</option>
+        </select>
+
+        <button type="button" id="btnResetFilters" class="btn btn-danger btn-sm hidden" title="Azzera tutti i filtri attivi">Reset Filtri</button>
       </div>
     </section>
 
@@ -117,6 +182,7 @@
           <tr>
             <th>GAME</th>
             <th class="center">HYPE</th>
+            <th>PIATTAFORMA / LAUNCHER</th>
             <th>FREE</th>
             <th>STATUS</th>
             <th class="right">AZIONI</th>
@@ -126,19 +192,60 @@
       </table>
     </section>
 
-    <!-- Sezione Statistiche & Analisi -->
+    <!-- Sezione Statistiche & Analisi (Ordinata per Categorie) -->
     <section id="sectionStats" class="stats-dashboard hidden">
-      <!-- KPI Principali -->
-      <div id="statsKpiGrid" class="stats-kpi-grid"></div>
+      <!-- Categoria 1: Finanza, Prezzi & Sconti Wishlist -->
+      <div class="stats-category-block">
+        <div class="stats-category-header">
+          <div>
+            <span class="stats-eyebrow">Categoria 01</span>
+            <h2>Finanza, Prezzi & Sconti Wishlist</h2>
+          </div>
+          <span class="badge badge-green">Analisi Economica EUR €</span>
+        </div>
+        <div id="statsFinanceKpis" class="stats-kpi-grid"></div>
+        <div id="statsFinanceCharts" class="stats-charts-grid"></div>
+      </div>
 
-      <!-- Grafici & Distribuzioni -->
-      <div id="statsChartsGrid" class="stats-charts-grid"></div>
+      <!-- Categoria 2: Storefront, Piattaforme & Launcher -->
+      <div class="stats-category-block">
+        <div class="stats-category-header">
+          <div>
+            <span class="stats-eyebrow">Categoria 02</span>
+            <h2>Storefront, Piattaforme & Launcher</h2>
+          </div>
+          <span class="badge badge-blue">Ecosistemi & Confronto Store</span>
+        </div>
+        <div id="statsStoreKpis" class="stats-kpi-grid"></div>
+        <div id="statsStoreCharts" class="stats-charts-grid"></div>
+      </div>
 
-      <!-- Fun Facts, Simulatore & Ruota del Destino -->
-      <div class="stats-fun-grid">
-        <div id="statsFunCards" class="stats-fun-cards"></div>
+      <!-- Categoria 3: Libreria Owned, Valore & Completamento -->
+      <div class="stats-category-block">
+        <div class="stats-category-header">
+          <div>
+            <span class="stats-eyebrow">Categoria 03</span>
+            <h2>Libreria Owned, Valore & Completamento</h2>
+          </div>
+          <span class="badge badge-purple">Collezione & Progressi</span>
+        </div>
+        <div id="statsOwnedKpis" class="stats-kpi-grid"></div>
+        <div id="statsOwnedCharts" class="stats-charts-grid"></div>
+      </div>
 
-        <div class="stats-interactive-col">
+      <!-- Categoria 4: Hype, Cronologia & Strumenti Interattivi -->
+      <div class="stats-category-block">
+        <div class="stats-category-header">
+          <div>
+            <span class="stats-eyebrow">Categoria 04</span>
+            <h2>Hype, Cronologia & Strumenti Interattivi</h2>
+          </div>
+          <span class="badge badge-warn">Trend, Simulazioni & Estrazioni</span>
+        </div>
+        <div id="statsMetaKpis" class="stats-kpi-grid"></div>
+        <div id="statsMetaCharts" class="stats-charts-grid"></div>
+
+        <div class="stats-interactive-row">
           <!-- Calcolatore Tempo di Smaltimento -->
           <article class="card stats-widget-card">
             <div class="stats-card-header">
@@ -177,8 +284,9 @@
               <div class="roulette-controls">
                 <select id="rouletteMode">
                   <option value="OWNED_UNPLAYED">Owned: Not Played</option>
+                  <option value="OWNED_HYPE_UNPLAYED">Owned: Hype Not Played</option>
                   <option value="WISHLIST_DISCOUNT">Wishlist: In Sconto</option>
-                  <option value="HYPE_ANY">Solo Hype</option>
+                  <option value="HYPE_ANY">Solo Hype (Ovunque)</option>
                   <option value="ALL">Tutto il Backlog</option>
                 </select>
                 <button id="btnSpinRoulette" class="btn btn-primary btn-sm">Estrai</button>
@@ -243,11 +351,11 @@
       </div>
 
       <div class="deals-modal-sections">
-        <!-- Sezione 1: Stato, Data di Rilascio & Steam ID -->
+        <!-- Sezione 1: Stato, Data di Rilascio, Steam ID & Piattaforma Owned -->
         <section class="modal-section-card">
           <div class="modal-section-header">
-            <h3>Stato, Data di Rilascio & Collegamento Steam</h3>
-            <p class="hint">Compila data/piattaforma manualmente o inserisci lo Steam App ID se il gioco arriva su Steam.</p>
+            <h3>Stato, Data di Rilascio, Steam ID & Launcher</h3>
+            <p class="hint">Compila data/piattaforma manualmente, collega lo Steam App ID o imposta il launcher su cui possiedi il gioco.</p>
           </div>
           <form id="releaseEditorForm" class="release-editor-form">
             <select id="modalReleaseState">
@@ -256,6 +364,7 @@
             </select>
             <input type="text" id="modalReleaseDate" placeholder="Data / Nota (es. 15 gen 2027, Switch 2, TBA)" />
             <input type="text" id="modalSteamAppId" placeholder="Steam ID (opz.)" />
+            <input type="text" id="modalOwnedPlatform" list="platformPresetsList" placeholder="Piattaforma Owned (es. Steam, Emulatore)" />
             <button type="submit" class="btn btn-primary">Salva</button>
           </form>
         </section>
@@ -299,6 +408,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
