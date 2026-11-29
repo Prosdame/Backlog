@@ -24260,5 +24260,31 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1795969086704",
+    "title": "Dead Space (2023)",
+    "thumb": "https://assets.isthereanydeal.com/018d937f-699e-7346-b27c-0b1b48f926c3/banner400.jpg?t=1786660811",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "018d937f-699e-7346-b27c-0b1b48f926c3",
+    "cheapsharkId": null,
+    "selectedStoreId": null,
+    "released": true,
+    "releaseDate": "27 gen 2023",
+    "releaseDateISO": "2023-01-27",
+    "releaseNote": "",
+    "manualReleaseOverride": false,
+    "currency": "EUR",
+    "salePrice": null,
+    "retailPrice": null,
+    "discount": 0,
+    "bestStore": "",
+    "deals": [],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
