@@ -35,6 +35,7 @@ function normalizeGameSchema(raw, index = 0) {
     itadId: item.itadId || null,
     cheapsharkId: item.cheapsharkId ? String(item.cheapsharkId) : null,
     selectedStoreId: item.selectedStoreId || null,
+    ownedPlatform: typeof item.ownedPlatform === "string" ? item.ownedPlatform.trim() : "",
     released,
     releaseDate: typeof item.releaseDate === "string"
       ? item.releaseDate
