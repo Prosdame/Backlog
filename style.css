@@ -1,4 +1,6 @@
 :root {
+  color-scheme: dark;
+
   --bg-main: #0b0f17;
   --bg-card: #131a26;
   --bg-elevated: #1a2333;
@@ -102,6 +104,7 @@ body {
   border-radius: 12px;
   padding: 1.15rem;
   margin-bottom: 1.25rem;
+  min-width: 0;
 }
 
 /* --- INPUTS & BUTTONS --- */
@@ -110,7 +113,7 @@ input[type="password"],
 input[type="number"],
 input[type="url"],
 select {
-  background: var(--bg-input);
+  background-color: var(--bg-input);
   color: var(--text-main);
   border: 1px solid var(--border-light);
   border-radius: 8px;
@@ -118,6 +121,16 @@ select {
   font-size: 0.88rem;
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+select option,
+select optgroup {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+}
+
+select option:disabled {
+  color: var(--text-dim);
 }
 
 input:focus,
@@ -490,13 +503,14 @@ select:focus {
 
 .filters select.filter-active {
   border-color: var(--blue-text);
-  background: rgba(37, 99, 235, 0.12);
+  background-color: #13223d;
+  color: var(--text-main);
 }
 
 .pyramid-sort-group {
   display: inline-flex;
   align-items: center;
-  background: var(--bg-card);
+  background-color: var(--bg-card);
   border: 1px solid var(--border-light);
   border-radius: 9px;
   padding: 0.2rem;
@@ -506,7 +520,8 @@ select:focus {
 
 .pyramid-sort-group select {
   border: none;
-  background: transparent;
+  background-color: var(--bg-card);
+  color: var(--text-main);
   padding: 0.36rem 0.55rem;
   font-size: 0.83rem;
 }
@@ -684,6 +699,7 @@ tbody tr.row-hype-non-storefront td:first-child {
   flex-direction: column;
   gap: 1rem;
   padding-top: 0.25rem;
+  min-width: 0;
 }
 
 .stats-category-header {
@@ -705,7 +721,7 @@ tbody tr.row-hype-non-storefront td:first-child {
 
 .stats-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1rem;
 }
 
@@ -717,7 +733,9 @@ tbody tr.row-hype-non-storefront td:first-child {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.55rem;
+  gap: 0.6rem;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .kpi-card-clickable {
@@ -736,6 +754,7 @@ tbody tr.row-hype-non-storefront td:first-child {
   justify-content: space-between;
   gap: 0.5rem;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .stats-eyebrow {
@@ -747,16 +766,20 @@ tbody tr.row-hype-non-storefront td:first-child {
 }
 
 .kpi-value {
-  font-size: 1.62rem;
+  font-size: clamp(1.28rem, 2vw, 1.58rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text-main);
+  line-height: 1.22;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .kpi-sub {
   font-size: 0.81rem;
   color: var(--text-muted);
   line-height: 1.42;
+  overflow-wrap: break-word;
 }
 
 .kpi-progress-track {
@@ -778,6 +801,12 @@ tbody tr.row-hype-non-storefront td:first-child {
   display: flex;
   align-items: center;
   gap: 0.85rem;
+  min-width: 0;
+}
+
+.kpi-best-deal-body > div {
+  min-width: 0;
+  flex: 1;
 }
 
 .kpi-best-deal-body img {
@@ -794,12 +823,16 @@ tbody tr.row-hype-non-storefront td:first-child {
   font-weight: 700;
   color: var(--text-main);
   margin-bottom: 0.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .kpi-versus-split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
+  min-width: 0;
 }
 
 .kpi-versus-box {
@@ -809,7 +842,9 @@ tbody tr.row-hype-non-storefront td:first-child {
   padding: 0.65rem 0.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.22rem;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .kpi-versus-box.is-clickable {
@@ -822,17 +857,23 @@ tbody tr.row-hype-non-storefront td:first-child {
 }
 
 .kpi-versus-label {
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-weight: 700;
   color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .kpi-versus-num {
   font-size: 1.15rem;
   font-weight: 800;
   color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .kpi-versus-game {
@@ -845,13 +886,13 @@ tbody tr.row-hype-non-storefront td:first-child {
 
 .stats-charts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: 1rem;
 }
 
 .stats-interactive-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
   gap: 1rem;
 }
 
@@ -861,6 +902,8 @@ tbody tr.row-hype-non-storefront td:first-child {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .stats-card-header {
@@ -869,6 +912,12 @@ tbody tr.row-hype-non-storefront td:first-child {
   justify-content: space-between;
   gap: 0.75rem;
   flex-wrap: wrap;
+  min-width: 0;
+}
+
+.stats-card-header > div {
+  min-width: 0;
+  flex: 1;
 }
 
 .stats-card-header h3 {
@@ -934,6 +983,7 @@ tbody tr.row-hype-non-storefront td:first-child {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .legend-dot {
@@ -953,22 +1003,29 @@ tbody tr.row-hype-non-storefront td:first-child {
   display: flex;
   flex-direction: column;
   gap: 0.28rem;
+  min-width: 0;
 }
 
 .dist-bar-meta {
   display: flex;
   justify-content: space-between;
+  gap: 0.5rem;
   font-size: 0.83rem;
 }
 
 .dist-bar-name {
   color: var(--text-main);
   font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dist-bar-val {
   color: var(--text-muted);
   font-weight: 600;
+  flex-shrink: 0;
 }
 
 .dist-bar-track {
@@ -1073,6 +1130,7 @@ tbody tr.row-hype-non-storefront td:first-child {
   display: flex;
   align-items: center;
   gap: 0.9rem;
+  min-width: 0;
 }
 
 .roulette-picked img {
@@ -1088,6 +1146,8 @@ tbody tr.row-hype-non-storefront td:first-child {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  min-width: 0;
+  flex: 1;
 }
 
 /* --- MODALS BASE --- */
