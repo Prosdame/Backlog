@@ -2124,8 +2124,8 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 13.64,
-    "retailPrice": 29.99,
+    "salePrice": 13.61,
+    "retailPrice": 29.92,
     "discount": 55,
     "bestStore": "Zapagames",
     "deals": [
@@ -2133,8 +2133,8 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 13.64,
-        "retailPrice": 29.99,
+        "price": 13.61,
+        "retailPrice": 29.92,
         "savings": 55,
         "currency": "EUR",
         "url": "https://itad.link/01a08df7-d9b2-71bb-b0af-cd9e0612a61d/?app=1lmbp4"
@@ -2912,16 +2912,6 @@
         "url": "https://itad.link/019c0ace-8f03-7123-983e-2bbbb3d986ad/?app=1lmbp4"
       },
       {
-        "uid": "itad_70",
-        "shopId": 70,
-        "shopName": "Playsum",
-        "price": 17.4,
-        "retailPrice": 29.99,
-        "savings": 42,
-        "currency": "EUR",
-        "url": "https://itad.link/019c0af6-d40b-739c-853b-a51516e8ff20/?app=1lmbp4"
-      },
-      {
         "uid": "itad_74",
         "shopId": 74,
         "shopName": "PlayerLand",
@@ -3050,6 +3040,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/01a1ce6e-4279-7203-bef8-cbeafff26f52/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_70",
+        "shopId": 70,
+        "shopName": "Playsum",
+        "price": 29.99,
+        "retailPrice": 29.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/019c0af6-d40b-739c-853b-a51516e8ff20/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -3536,8 +3536,8 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 39.91,
-    "retailPrice": 59.99,
+    "salePrice": 39.83,
+    "retailPrice": 59.86,
     "discount": 33,
     "bestStore": "Zapagames",
     "deals": [
@@ -3545,8 +3545,8 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 39.91,
-        "retailPrice": 59.99,
+        "price": 39.83,
+        "retailPrice": 59.86,
         "savings": 33,
         "currency": "EUR",
         "url": "https://itad.link/01a08df7-e9d7-732e-a88a-815232f9f8d7/?app=1lmbp4"
@@ -4170,8 +4170,8 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 4.49,
-        "retailPrice": 29.99,
+        "price": 4.48,
+        "retailPrice": 29.92,
         "savings": 85,
         "currency": "EUR",
         "url": "https://itad.link/01a08df7-d1ce-73f2-9bc4-acce6be149ed/?app=1lmbp4"
@@ -4388,8 +4388,8 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 23.59,
-    "retailPrice": 39.99,
+    "salePrice": 23.54,
+    "retailPrice": 39.9,
     "discount": 41,
     "bestStore": "Zapagames",
     "deals": [
@@ -4397,8 +4397,8 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 23.59,
-        "retailPrice": 39.99,
+        "price": 23.54,
+        "retailPrice": 39.9,
         "savings": 41,
         "currency": "EUR",
         "url": "https://itad.link/01a08df7-cce4-73d5-b0c8-81b72986c2cc/?app=1lmbp4"
@@ -4575,8 +4575,8 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 22.52,
-    "retailPrice": 59.99,
+    "salePrice": 22.47,
+    "retailPrice": 59.86,
     "discount": 62,
     "bestStore": "Zapagames",
     "deals": [
@@ -4584,8 +4584,8 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 22.52,
-        "retailPrice": 59.99,
+        "price": 22.47,
+        "retailPrice": 59.86,
         "savings": 62,
         "currency": "EUR",
         "url": "https://itad.link/01a1e59a-3710-7119-a54b-3c04fe5326c9/?app=1lmbp4"
@@ -4599,16 +4599,6 @@
         "savings": 54,
         "currency": "EUR",
         "url": "https://itad.link/01a1e4cd-b724-7191-bb41-5ae768a577c4/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_2",
-        "shopId": 2,
-        "shopName": "AllYouPlay",
-        "price": 25.99,
-        "retailPrice": 59.99,
-        "savings": 57,
-        "currency": "EUR",
-        "url": "https://itad.link/01a0a00f-8ba3-70fa-8b1d-0914452331eb/?app=1lmbp4"
       },
       {
         "uid": "itad_27",
@@ -4729,6 +4719,16 @@
         "savings": 50,
         "currency": "EUR",
         "url": "https://itad.link/01a01677-3a2c-73ae-b26f-1b4cb4cf2fb9/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_2",
+        "shopId": 2,
+        "shopName": "AllYouPlay",
+        "price": 30,
+        "retailPrice": 59.99,
+        "savings": 50,
+        "currency": "EUR",
+        "url": "https://itad.link/01a0a00f-8ba3-70fa-8b1d-0914452331eb/?app=1lmbp4"
       },
       {
         "uid": "itad_61",
@@ -5964,8 +5964,8 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 7.5,
-        "retailPrice": 14.99,
+        "price": 7.51,
+        "retailPrice": 15.01,
         "savings": 50,
         "currency": "EUR",
         "url": "https://itad.link/01a08df7-c6ac-72f9-a979-0dbcc4e264fb/?app=1lmbp4"
@@ -7979,8 +7979,8 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 32.83,
-    "retailPrice": 59.99,
+    "salePrice": 32.76,
+    "retailPrice": 59.86,
     "discount": 45,
     "bestStore": "Zapagames",
     "deals": [
@@ -7988,8 +7988,8 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 32.83,
-        "retailPrice": 59.99,
+        "price": 32.76,
+        "retailPrice": 59.86,
         "savings": 45,
         "currency": "EUR",
         "url": "https://itad.link/01a08df7-df27-7256-b401-4320e4d9d36c/?app=1lmbp4"
@@ -8043,16 +8043,6 @@
         "savings": 30,
         "currency": "EUR",
         "url": "https://itad.link/019a0780-8a7b-71e1-a96b-8962f55a4d6a/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_2",
-        "shopId": 2,
-        "shopName": "AllYouPlay",
-        "price": 38.69,
-        "retailPrice": 59.99,
-        "savings": 36,
-        "currency": "EUR",
-        "url": "https://itad.link/019a0717-f293-73a4-8542-e13e8b31302a/?app=1lmbp4"
       },
       {
         "uid": "itad_27",
@@ -8173,6 +8163,16 @@
         "savings": 30,
         "currency": "EUR",
         "url": "https://itad.link/019a0976-8dd2-71b7-858b-c57aad391bb9/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_2",
+        "shopId": 2,
+        "shopName": "AllYouPlay",
+        "price": 41.99,
+        "retailPrice": 59.99,
+        "savings": 30,
+        "currency": "EUR",
+        "url": "https://itad.link/019a0717-f293-73a4-8542-e13e8b31302a/?app=1lmbp4"
       },
       {
         "uid": "itad_77",
@@ -8642,6 +8642,16 @@
         "url": "https://itad.link/019d1591-36f6-71c8-820d-a38be5007e82/?app=1lmbp4"
       },
       {
+        "uid": "itad_78",
+        "shopId": 78,
+        "shopName": "Zapagames",
+        "price": 48.89,
+        "retailPrice": 69.84,
+        "savings": 30,
+        "currency": "EUR",
+        "url": "https://itad.link/01a08df7-e2b8-72be-99e6-89a67495a3a6/?app=1lmbp4"
+      },
+      {
         "uid": "itad_2",
         "shopId": 2,
         "shopName": "AllYouPlay",
@@ -8700,16 +8710,6 @@
         "savings": 30,
         "currency": "EUR",
         "url": "https://itad.link/01a1f922-ea44-70f3-9979-c787d1c6ceec/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_78",
-        "shopId": 78,
-        "shopName": "Zapagames",
-        "price": 48.99,
-        "retailPrice": 69.99,
-        "savings": 30,
-        "currency": "EUR",
-        "url": "https://itad.link/01a08df7-e2b8-72be-99e6-89a67495a3a6/?app=1lmbp4"
       },
       {
         "uid": "itad_61",
@@ -10538,16 +10538,6 @@
         "url": "https://itad.link/01a139b7-8048-7167-afb6-2a79463cccb9/?app=1lmbp4"
       },
       {
-        "uid": "itad_78",
-        "shopId": 78,
-        "shopName": "Zapagames",
-        "price": 62.57,
-        "retailPrice": 62.57,
-        "savings": 0,
-        "currency": "EUR",
-        "url": "https://itad.link/01a13ed0-4e1b-70a3-becd-2b66105bc39d/?app=1lmbp4"
-      },
-      {
         "uid": "itad_27",
         "shopId": 27,
         "shopName": "GamesPlanet DE",
@@ -10596,6 +10586,16 @@
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/01a18354-1246-72b1-9a93-6b00dd5711b6/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_78",
+        "shopId": 78,
+        "shopName": "Zapagames",
+        "price": 63.95,
+        "retailPrice": 63.95,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01a13ed0-4e1b-70a3-becd-2b66105bc39d/?app=1lmbp4"
       },
       {
         "uid": "itad_26",
@@ -11451,28 +11451,18 @@
     "steamAppId": "3681010",
     "itadId": "01973dc5-7692-728a-b675-5bb399bb6801",
     "cheapsharkId": null,
-    "selectedStoreId": "itad_6",
+    "selectedStoreId": "itad_61",
     "released": true,
     "releaseDate": "6 feb 2026",
     "releaseDateISO": "2026-02-06",
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 34.39,
+    "salePrice": 39.99,
     "retailPrice": 79.99,
-    "discount": 57,
-    "bestStore": "Fanatical",
+    "discount": 50,
+    "bestStore": "Steam",
     "deals": [
-      {
-        "uid": "itad_6",
-        "shopId": 6,
-        "shopName": "Fanatical",
-        "price": 34.39,
-        "retailPrice": 79.99,
-        "savings": 57,
-        "currency": "EUR",
-        "url": "https://itad.link/019c316e-8b03-7348-aa72-d8d655797c6b/?app=1lmbp4"
-      },
       {
         "uid": "itad_61",
         "shopId": 61,
@@ -11615,8 +11605,8 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 55.52,
-    "retailPrice": 69.99,
+    "salePrice": 55.4,
+    "retailPrice": 69.84,
     "discount": 21,
     "bestStore": "Zapagames",
     "deals": [
@@ -11624,8 +11614,8 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 55.52,
-        "retailPrice": 69.99,
+        "price": 55.4,
+        "retailPrice": 69.84,
         "savings": 21,
         "currency": "EUR",
         "url": "https://itad.link/01a08df7-e763-728c-b935-60d54ad5a9ff/?app=1lmbp4"
@@ -12162,8 +12152,8 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 47.79,
-    "retailPrice": 47.79,
+    "salePrice": 49.06,
+    "retailPrice": 49.06,
     "discount": 0,
     "bestStore": "Zapagames",
     "deals": [
@@ -12171,8 +12161,8 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 47.79,
-        "retailPrice": 47.79,
+        "price": 49.06,
+        "retailPrice": 49.06,
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/01a16498-2679-72f4-a6c6-156ff27f0d66/?app=1lmbp4"
@@ -12268,8 +12258,8 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 9.98,
-        "retailPrice": 24.99,
+        "price": 9.96,
+        "retailPrice": 24.93,
         "savings": 60,
         "currency": "EUR",
         "url": "https://itad.link/01a20ed0-f133-73f5-97d3-0f1923dab814/?app=1lmbp4"
@@ -13003,8 +12993,8 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 12.49,
-    "retailPrice": 24.99,
+    "salePrice": 12.46,
+    "retailPrice": 24.93,
     "discount": 50,
     "bestStore": "Zapagames",
     "deals": [
@@ -13012,8 +13002,8 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 12.49,
-        "retailPrice": 24.99,
+        "price": 12.46,
+        "retailPrice": 24.93,
         "savings": 50,
         "currency": "EUR",
         "url": "https://itad.link/01a08df7-e1eb-713c-a4ba-c2606b91fbdb/?app=1lmbp4"
@@ -14258,16 +14248,6 @@
         "url": "https://itad.link/018d9386-cfed-709f-b218-dbda6a6795fc/?app=1lmbp4"
       },
       {
-        "uid": "itad_70",
-        "shopId": 70,
-        "shopName": "Playsum",
-        "price": 3.89,
-        "retailPrice": 30.49,
-        "savings": 87,
-        "currency": "EUR",
-        "url": "https://itad.link/01980d36-6e64-728d-aa03-363f600bcdde/?app=1lmbp4"
-      },
-      {
         "uid": "itad_28",
         "shopId": 28,
         "shopName": "GamesPlanet FR",
@@ -14416,6 +14396,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-cfed-709f-b218-dbda6ad6121d/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_70",
+        "shopId": 70,
+        "shopName": "Playsum",
+        "price": 30.49,
+        "retailPrice": 30.49,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01980d36-6e64-728d-aa03-363f600bcdde/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -15125,16 +15115,6 @@
         "savings": 28,
         "currency": "EUR",
         "url": "https://itad.link/019ddeef-77e9-7031-ae09-5bf9a5aa64fd/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_74",
-        "shopId": 74,
-        "shopName": "PlayerLand",
-        "price": 50.49,
-        "retailPrice": 69.99,
-        "savings": 28,
-        "currency": "EUR",
-        "url": "https://itad.link/019eb6e4-9a1a-7397-b865-7c38b5bbba62/?app=1lmbp4"
       },
       {
         "uid": "itad_28",
@@ -16593,8 +16573,8 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 33.45,
-        "retailPrice": 39.99,
+        "price": 33.38,
+        "retailPrice": 39.9,
         "savings": 16,
         "currency": "EUR",
         "url": "https://itad.link/01a13683-301a-721e-868f-018498ca864d/?app=1lmbp4"
@@ -16859,7 +16839,7 @@
   {
     "id": "1795811653669_w_171",
     "title": "Warhammer 40,000: Dark Heresy",
-    "thumb": "https://assets.isthereanydeal.com/0196f8ae-2c43-723d-9966-e05978d18469/banner400.jpg?t=1795610111",
+    "thumb": "https://assets.isthereanydeal.com/0196f8ae-2c43-723d-9966-e05978d18469/banner400.jpg?t=1795907710",
     "category": "wishlist",
     "hype": false,
     "steamAppId": "3710600",
@@ -17404,8 +17384,8 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 34.87,
-        "retailPrice": 49.82,
+        "price": 34.92,
+        "retailPrice": 49.88,
         "savings": 30,
         "currency": "EUR",
         "url": "https://itad.link/01a08df7-dabd-71bd-8d37-7c93350af069/?app=1lmbp4"
@@ -23357,16 +23337,6 @@
         "url": "https://itad.link/018d9386-e03c-739e-be41-4489ace07d99/?app=1lmbp4"
       },
       {
-        "uid": "itad_70",
-        "shopId": 70,
-        "shopName": "Playsum",
-        "price": 3,
-        "retailPrice": 19.99,
-        "savings": 85,
-        "currency": "EUR",
-        "url": "https://itad.link/019a5152-263f-7337-bce4-3f058876b94f/?app=1lmbp4"
-      },
-      {
         "uid": "itad_76",
         "shopId": 76,
         "shopName": "Gamesporium",
@@ -23465,6 +23435,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/01a0497b-d331-73bc-a20a-b1b06c87efde/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_70",
+        "shopId": 70,
+        "shopName": "Playsum",
+        "price": 19.99,
+        "retailPrice": 19.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/019a5152-263f-7337-bce4-3f058876b94f/?app=1lmbp4"
       }
     ],
     "customDeals": [],
