@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Game Backlog & Price Tracker</title>
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
-<body>
+<body class="is-readonly">
   <header class="topbar">
     <div class="brand">
       <h1>Game Backlog & Deals</h1>
-      <span id="syncStatus" class="badge badge-warn">Non connesso</span>
+      <span id="syncStatus" class="badge badge-neutral">Sola Lettura</span>
       <span id="apiEngineBadge" class="badge badge-blue">Store: ITAD (EUR €)</span>
     </div>
     <div class="header-actions">
-      <button id="btnReloadBacklog" class="btn btn-secondary" title="Ricarica i dati aggiornati da GitHub">Ricarica</button>
-      <button id="btnRefreshAll" class="btn btn-secondary" title="Aggiorna prezzi store">Aggiorna Prezzi</button>
-      <button id="btnOpenConfig" class="btn btn-primary">Configura</button>
+      <button id="btnReloadBacklog" class="btn btn-secondary" title="Ricarica i dati aggiornati">Ricarica</button>
+      <button id="btnRefreshAll" class="btn btn-secondary admin-only hidden" title="Aggiorna prezzi store">Aggiorna Prezzi</button>
+      <button id="btnOpenConfig" class="btn btn-secondary">Admin Login</button>
     </div>
   </header>
 
@@ -40,7 +40,7 @@
 
   <main class="container">
     <!-- Barra Aggiunta Gioco -->
-    <section class="card add-panel">
+    <section class="card add-panel admin-only hidden">
       <div class="search-row">
         <input type="text" id="searchInput" placeholder="Cerca gioco per titolo, Steam ID o URL Steam (es. Hades II, 774181...)" />
         <button id="btnSearch" class="btn btn-primary">Cerca</button>
@@ -77,6 +77,11 @@
         <button class="tab" data-tab="owned">Owned (<span id="countOwned">0</span>)</button>
         <button class="tab" data-tab="stats">Statistiche</button>
       </div>
+
+      <button type="button" id="btnToggleMobileFilters" class="btn btn-secondary mobile-filters-toggle" aria-expanded="false">
+        <span>Filtri &amp; Ordinamento</span>
+        <span id="mobileActiveFiltersBadge" class="badge badge-blue hidden">0</span>
+      </button>
 
       <div id="toolbarFilters" class="filters">
         <input type="text" id="filterText" placeholder="Filtra per titolo..." />
@@ -301,12 +306,16 @@
     </section>
   </main>
 
-  <!-- Modal Configurazione -->
+  <!-- Modal Accesso Admin & Sicurezza GitHub -->
   <div id="configModal" class="modal hidden">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>Configurazione GitHub & Store API</h2>
+        <h2>Accesso Admin &amp; Sicurezza</h2>
         <button class="btn-close" data-close="configModal">&times;</button>
+      </div>
+      <div id="adminAuthStatusBox" class="admin-auth-status-box">
+        <span class="badge badge-neutral">Modalità Sola Lettura</span>
+        <p class="hint">I visitatori senza token possono consultare Wishlist, Owned e Statistiche ma non possono apportare modifiche.</p>
       </div>
       <form id="configForm">
         <label>GitHub Username / Owner
@@ -315,15 +324,16 @@
         <label>Nome Repository
           <input type="text" id="cfgRepo" placeholder="es. Backlog" required />
         </label>
-        <label>GitHub Personal Access Token (Fine-grained: Contents Read & Write)
+        <label>GitHub Personal Access Token (Fine-grained: Contents Read &amp; Write)
           <input type="password" id="cfgToken" placeholder="github_pat_..." required />
         </label>
         <label>IsThereAnyDeal API Key (opzionale per ricerca)
           <input type="password" id="cfgItadKey" placeholder="Incolla la tua ITAD API Key..." />
         </label>
-        <p class="hint">Le credenziali vengono salvate solo nel <code>localStorage</code> di questo browser.</p>
-        <div class="modal-footer">
-          <button type="submit" class="btn btn-primary">Salva Configurazione</button>
+        <p class="hint">L'app verifica via GitHub API che il token possieda effettivamente i permessi di scrittura (<code>push</code>) su questo repository prima di sbloccare i comandi Admin. Le credenziali restano solo nel <code>localStorage</code> di questo dispositivo.</p>
+        <div class="modal-footer modal-footer-between">
+          <button type="button" id="btnAdminLogout" class="btn btn-danger hidden">Esci (Cancella Token)</button>
+          <button type="submit" class="btn btn-primary">Verifica e Attiva Admin</button>
         </div>
       </form>
     </div>
@@ -352,7 +362,7 @@
 
       <div class="deals-modal-sections">
         <!-- Sezione 1: Stato, Data di Rilascio, Steam ID & Piattaforma Owned -->
-        <section class="modal-section-card">
+        <section id="dealsReleaseSection" class="modal-section-card admin-only hidden">
           <div class="modal-section-header">
             <h3>Stato, Data di Rilascio, Steam ID & Launcher</h3>
             <p class="hint">Compila data/piattaforma manualmente, collega lo Steam App ID o imposta il launcher su cui possiedi il gioco.</p>
@@ -378,19 +388,21 @@
 
           <div id="quickSearchLinks" class="quick-links"></div>
 
-          <div class="modal-subsection-divider"></div>
+          <div id="customDealAdminBlock" class="admin-only hidden">
+            <div class="modal-subsection-divider"></div>
 
-          <form id="customDealForm" class="custom-deal-form">
-            <div class="custom-deal-row-top">
-              <input type="text" id="customStoreName" placeholder="Store / Piattaforma (es. Nintendo eShop, Instant Gaming)" required />
-              <input type="number" id="customSalePrice" step="0.01" min="0" placeholder="Prezzo € (es. 59.99)" required />
-              <input type="number" id="customRetailPrice" step="0.01" min="0" placeholder="Listino € (opz.)" />
-            </div>
-            <div class="custom-deal-row-bottom">
-              <input type="url" id="customDealUrl" placeholder="Link diretto all'offerta o pagina store (opzionale)" />
-              <button type="submit" class="btn btn-success">+ Aggiungi Store</button>
-            </div>
-          </form>
+            <form id="customDealForm" class="custom-deal-form">
+              <div class="custom-deal-row-top">
+                <input type="text" id="customStoreName" placeholder="Store / Piattaforma (es. Nintendo eShop, Instant Gaming)" required />
+                <input type="number" id="customSalePrice" step="0.01" min="0" placeholder="Prezzo € (es. 59.99)" required />
+                <input type="number" id="customRetailPrice" step="0.01" min="0" placeholder="Listino € (opz.)" />
+              </div>
+              <div class="custom-deal-row-bottom">
+                <input type="url" id="customDealUrl" placeholder="Link diretto all'offerta o pagina store (opzionale)" />
+                <button type="submit" class="btn btn-success">+ Aggiungi Store</button>
+              </div>
+            </form>
+          </div>
         </section>
 
         <!-- Sezione 3: Elenco Store Disponibili -->
@@ -408,6 +420,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

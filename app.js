@@ -12,6 +12,10 @@ let latestSearchSeq = 0;
 let saveChain = Promise.resolve();
 let isSavingBacklog = false;
 
+// Stato sicurezza Admin (sbloccato solo previa verifica permessi di scrittura sul repo GitHub)
+let isAdminVerified = false;
+let verifiedAdminUser = "";
+
 const PLATFORM_PRESETS = [
   "Steam",
   "Epic Games Store",
@@ -63,6 +67,109 @@ function detectRepoFromUrl() {
     return { owner: host.split(".")[0], repo: pathParts[0] || "" };
   }
   return { owner: "", repo: "" };
+}
+
+function updateAdminAuthModalBanner() {
+  const statusBox = document.getElementById("adminAuthStatusBox");
+  const logoutBtn = document.getElementById("btnAdminLogout");
+  if (!statusBox) return;
+
+  if (isAdminVerified) {
+    const userLabel = verifiedAdminUser ? ` (${escapeHtml(verifiedAdminUser)})` : "";
+    statusBox.innerHTML = `
+      <span class="badge badge-green">Admin Verificato${userLabel}</span>
+      <p class="hint">Permessi di scrittura confermati su <strong>${escapeHtml(appConfig.owner)}/${escapeHtml(appConfig.repo)}</strong>. Tutte le modifiche sono sbloccate.</p>
+    `;
+  } else {
+    statusBox.innerHTML = `
+      <span class="badge badge-neutral">Modalità Sola Lettura</span>
+      <p class="hint">I visitatori senza token possono consultare Wishlist, Owned e Statistiche ma non possono apportare modifiche.</p>
+    `;
+  }
+
+  if (logoutBtn) {
+    logoutBtn.classList.toggle("hidden", !isAdminVerified && !appConfig.token);
+  }
+}
+
+function setAdminMode(verified, userLogin = "") {
+  isAdminVerified = Boolean(verified);
+  verifiedAdminUser = isAdminVerified ? (userLogin || "") : "";
+
+  document.body.classList.toggle("is-admin", isAdminVerified);
+  document.body.classList.toggle("is-readonly", !isAdminVerified);
+
+  const openBtn = document.getElementById("btnOpenConfig");
+  if (openBtn) {
+    openBtn.textContent = isAdminVerified ? "Admin Attivo" : "Admin Login";
+    openBtn.className = isAdminVerified ? "btn btn-primary" : "btn btn-secondary";
+  }
+
+  updateAdminAuthModalBanner();
+}
+
+function requireAdmin(silent = false) {
+  if (isAdminVerified && appConfig.owner && appConfig.repo && appConfig.token) {
+    return true;
+  }
+  if (!silent) {
+    alert("Azione bloccata: modalità Sola Lettura attiva. Effettua il login Admin con un token GitHub dotato di permessi di scrittura.");
+  }
+  return false;
+}
+
+async function verifyGitHubWriteAccess(owner, repo, token) {
+  const repoUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+  const repoRes = await fetch(repoUrl, {
+    cache: "no-store",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json"
+    }
+  });
+
+  if (!repoRes.ok) {
+    if (repoRes.status === 401) {
+      throw new Error("Token GitHub non valido o scaduto (HTTP 401).");
+    }
+    if (repoRes.status === 403) {
+      throw new Error("Accesso negato dal token GitHub (HTTP 403).");
+    }
+    if (repoRes.status === 404) {
+      throw new Error("Repository non trovato o non accessibile con questo token (HTTP 404).");
+    }
+    throw new Error(`Verifica GitHub fallita (HTTP ${repoRes.status}).`);
+  }
+
+  const repoData = await repoRes.json();
+  const canPush = Boolean(
+    repoData &&
+    repoData.permissions &&
+    (repoData.permissions.push === true || repoData.permissions.admin === true)
+  );
+
+  if (!canPush) {
+    throw new Error("Token di sola lettura: mancano i permessi di scrittura (Contents: Read & Write) su questo repository.");
+  }
+
+  let login = owner;
+  try {
+    const userRes = await fetch("https://api.github.com/user", {
+      cache: "no-store",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json"
+      }
+    });
+    if (userRes.ok) {
+      const userData = await userRes.json();
+      if (userData && userData.login) login = userData.login;
+    }
+  } catch (_) {
+    // Alcuni Fine-grained PAT non espongono /user; permissions.push sul repo è già verificato
+  }
+
+  return { login, fullName: repoData.full_name };
 }
 
 // Utility Base64 compatibili con caratteri UTF-8
@@ -451,6 +558,7 @@ function getKeyshopSearchLinks(title) {
 
 // --- INIZIALIZZAZIONE ---
 document.addEventListener("DOMContentLoaded", async () => {
+  setAdminMode(false);
   updateEngineBadge();
   bindEvents();
   await Promise.all([loadCheapSharkStoresMap(), loadBacklog()]);
@@ -476,6 +584,10 @@ function syncToolbarVisibilityForTab() {
   document.getElementById("sectionOwned").classList.toggle("hidden", !isOwned);
   document.getElementById("sectionStats").classList.toggle("hidden", !isStats);
   document.getElementById("toolbarFilters").classList.toggle("hidden", isStats);
+  const mobileToggleBtn = document.getElementById("btnToggleMobileFilters");
+  if (mobileToggleBtn) {
+    mobileToggleBtn.classList.toggle("hidden", isStats);
+  }
 
   document.getElementById("filterWishlistState").classList.toggle("hidden", !isWishlist);
   document.getElementById("filterWishlistStore").classList.toggle("hidden", !isWishlist);
@@ -528,6 +640,16 @@ function bindEvents() {
   });
 
   secondarySortEl.addEventListener("change", render);
+
+  // Toggle Drawer Filtri su Smartphone
+  const mobileFiltersBtn = document.getElementById("btnToggleMobileFilters");
+  if (mobileFiltersBtn) {
+    mobileFiltersBtn.addEventListener("click", () => {
+      const filtersEl = document.getElementById("toolbarFilters");
+      const isOpen = filtersEl.classList.toggle("is-open");
+      mobileFiltersBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+  }
 
   // Reset Filtri
   document.getElementById("btnResetFilters").addEventListener("click", () => {
@@ -601,6 +723,7 @@ function bindEvents() {
   // Salvataggio stato/data rilascio, Steam ID e Piattaforma Owned nel modal
   document.getElementById("releaseEditorForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (!requireAdmin()) return;
     const targetId = currentModalGameId;
     if (!targetId) return;
 
@@ -634,6 +757,7 @@ function bindEvents() {
   // Form aggiunta Keyshop / Store custom nel modal
   document.getElementById("customDealForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (!requireAdmin()) return;
     const targetId = currentModalGameId;
     if (!targetId) return;
 
@@ -687,7 +811,20 @@ function bindEvents() {
     document.getElementById("cfgRepo").value = appConfig.repo;
     document.getElementById("cfgToken").value = appConfig.token;
     document.getElementById("cfgItadKey").value = appConfig.itadKey;
+    updateAdminAuthModalBanner();
     document.getElementById("configModal").classList.remove("hidden");
+  });
+
+  document.getElementById("btnAdminLogout").addEventListener("click", async () => {
+    localStorage.removeItem("gh_token");
+    localStorage.removeItem("itad_api_key");
+    appConfig.token = "";
+    appConfig.itadKey = "";
+    currentSha = null;
+    setAdminMode(false);
+    updateEngineBadge();
+    document.getElementById("configModal").classList.add("hidden");
+    await loadBacklog(false);
   });
 
   document.querySelectorAll(".btn-close").forEach((btn) => {
@@ -739,23 +876,40 @@ async function loadBacklog(silent = false) {
   const statusEl = document.getElementById("syncStatus");
   try {
     if (appConfig.owner && appConfig.repo && appConfig.token) {
+      statusEl.textContent = "Verifica Admin...";
+      statusEl.className = "badge badge-blue";
+
+      const authInfo = await verifyGitHubWriteAccess(appConfig.owner, appConfig.repo, appConfig.token);
       const remote = await fetchRemoteBacklogFromGitHub();
       if (isSavingBacklog && silent) return;
+
       currentSha = remote.sha;
       backlog = remote.list;
-      statusEl.textContent = "Sincronizzato";
+      setAdminMode(true, authInfo.login);
+      statusEl.textContent = "Admin · Sincronizzato";
       statusEl.className = "badge badge-green";
     } else {
+      setAdminMode(false);
       const res = await fetch(`./backlog.json?t=${Date.now()}`);
       backlog = normalizeBacklogList(await res.json());
-      statusEl.textContent = "Solo Lettura (Configura Token)";
-      statusEl.className = "badge badge-warn";
+      statusEl.textContent = "Sola Lettura";
+      statusEl.className = "badge badge-neutral";
     }
   } catch (err) {
     console.error(err);
+    setAdminMode(false);
+    try {
+      const fallbackRes = await fetch(`./backlog.json?t=${Date.now()}`);
+      if (fallbackRes.ok) {
+        backlog = normalizeBacklogList(await fallbackRes.json());
+      }
+    } catch (_) {
+      // Ignora eventuale fallimento fallback locale
+    }
     if (!silent) {
-      statusEl.textContent = "Errore Sync";
+      statusEl.textContent = "Sola Lettura (Auth fallita)";
       statusEl.className = "badge badge-red";
+      alert(`Accesso Admin non riuscito: ${err.message}\nL'app resta bloccata in modalità Sola Lettura.`);
     }
   }
   render();
@@ -769,14 +923,13 @@ async function loadBacklog(silent = false) {
 }
 
 function enqueueBacklogMutation(commitMessage, mutatorFn) {
+  if (!requireAdmin()) {
+    return Promise.resolve();
+  }
+
   const localCopy = normalizeBacklogList(JSON.parse(JSON.stringify(backlog)));
   backlog = normalizeBacklogList(mutatorFn(localCopy) || localCopy);
   render();
-
-  if (!appConfig.owner || !appConfig.repo || !appConfig.token) {
-    alert("Modifica salvata solo in memoria temporanea. Configura il Token GitHub per salvare in modo permanente.");
-    return Promise.resolve();
-  }
 
   saveChain = saveChain.then(async () => {
     isSavingBacklog = true;
@@ -1228,6 +1381,7 @@ async function searchGames(isLive = false) {
 }
 
 async function addGameFromItad(itadId, fallbackTitle, preloadedThumb = null, steamAppId = null, targetCategory = "wishlist") {
+  if (!requireAdmin()) return;
   const preCheck = findDuplicateGame({ itadId, steamAppId, title: fallbackTitle });
   if (preCheck) {
     document.getElementById("searchResults").classList.add("hidden");
@@ -1310,6 +1464,7 @@ async function addGameFromItad(itadId, fallbackTitle, preloadedThumb = null, ste
 }
 
 async function addGameFromCheapShark(cheapsharkId, steamAppId = null, targetCategory = "wishlist") {
+  if (!requireAdmin()) return;
   const preCheck = findDuplicateGame({ cheapsharkId: String(cheapsharkId), steamAppId });
   if (preCheck) {
     document.getElementById("searchResults").classList.add("hidden");
@@ -1365,6 +1520,7 @@ async function addGameFromCheapShark(cheapsharkId, steamAppId = null, targetCate
 
 async function addManualGame(e) {
   e.preventDefault();
+  if (!requireAdmin()) return;
   const title = document.getElementById("manualTitle").value.trim();
   const releaseState = document.getElementById("manualReleaseState").value;
   const releaseDate = document.getElementById("manualNote").value.trim();
@@ -1495,6 +1651,7 @@ async function fetchUpdatedFieldsForGame(game) {
 }
 
 async function refreshSingleGame(game) {
+  if (!requireAdmin()) return;
   try {
     const patch = await fetchUpdatedFieldsForGame(game);
     await enqueueBacklogMutation(`Refresh ${game.title}`, (list) => {
@@ -1520,6 +1677,7 @@ async function refreshSingleGame(game) {
 }
 
 async function refreshAllPrices() {
+  if (!requireAdmin()) return;
   const wishlistGames = backlog.filter((g) => g.category === "wishlist" && !isNonStorefrontGame(g));
   if (!wishlistGames.length) return;
 
@@ -1625,11 +1783,13 @@ async function resolveAndCacheMissingThumb(game) {
         const coverEl = document.getElementById("dealsModalCover");
         if (coverEl) coverEl.src = resolved;
       }
-      await enqueueBacklogMutation(`Cache cover art for ${game.title}`, (list) => {
-        const target = list.find((item) => item.id === game.id);
-        if (target) target.thumb = resolved;
-        return list;
-      });
+      if (isAdminVerified) {
+        await enqueueBacklogMutation(`Cache cover art for ${game.title}`, (list) => {
+          const target = list.find((item) => item.id === game.id);
+          if (target) target.thumb = resolved;
+          return list;
+        });
+      }
     }
   } catch (err) {
     console.warn("Copertina non trovata per:", game.title, err);
@@ -1669,6 +1829,16 @@ function renderDealsModalContent(game) {
         ? `<span class="badge badge-green">Preferito</span>`
         : `<span class="badge badge-blue">Ufficiale</span>`;
 
+    const selectControlHtml = isAdminVerified
+      ? `<button class="btn btn-sm ${isActive ? "btn-success" : "btn-secondary"}" data-action="select">
+          ${isActive ? "Attivo" : "Seleziona"}
+        </button>`
+      : (isActive ? `<span class="badge badge-green">Attivo</span>` : "");
+
+    const removeControlHtml = isAdminVerified && d.isCustom
+      ? `<button class="btn btn-sm btn-danger" data-action="remove" title="Rimuovi">&times;</button>`
+      : "";
+
     row.innerHTML = `
       <div>
         <div class="deal-store-title">
@@ -1679,29 +1849,33 @@ function renderDealsModalContent(game) {
       </div>
       <div class="deal-actions-right">
         <span class="badge ${d.savings > 0 ? "badge-green" : "badge-blue"}">${formatMoney(d.price, d.currency)} (-${d.savings}%)</span>
-        <button class="btn btn-sm ${isActive ? "btn-success" : "btn-secondary"}" data-action="select">
-          ${isActive ? "Attivo" : "Seleziona"}
-        </button>
+        ${selectControlHtml}
         ${d.url ? `<a href="${d.url}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Apri</a>` : ""}
-        ${d.isCustom ? `<button class="btn btn-sm btn-danger" data-action="remove" title="Rimuovi">&times;</button>` : ""}
+        ${removeControlHtml}
       </div>
     `;
 
-    row.querySelector('[data-action="select"]').addEventListener("click", async () => {
-      await enqueueBacklogMutation(`Select ${d.storeName} for ${game.title}`, (list) => {
-        const target = list.find((item) => item.id === game.id);
-        if (target) applyDealToGame(target, d);
-        return list;
+    const selectBtn = row.querySelector('[data-action="select"]');
+    if (selectBtn) {
+      selectBtn.addEventListener("click", async () => {
+        if (!requireAdmin()) return;
+        await enqueueBacklogMutation(`Select ${d.storeName} for ${game.title}`, (list) => {
+          const target = list.find((item) => item.id === game.id);
+          if (target) applyDealToGame(target, d);
+          return list;
+        });
+        const updated = backlog.find((item) => item.id === game.id);
+        if (updated) {
+          updateDealsModalHero(updated);
+          renderDealsModalContent(updated);
+        }
       });
-      const updated = backlog.find((item) => item.id === game.id);
-      if (updated) {
-        updateDealsModalHero(updated);
-        renderDealsModalContent(updated);
-      }
-    });
+    }
 
-    if (d.isCustom) {
-      row.querySelector('[data-action="remove"]').addEventListener("click", async () => {
+    const removeBtn = row.querySelector('[data-action="remove"]');
+    if (removeBtn) {
+      removeBtn.addEventListener("click", async () => {
+        if (!requireAdmin()) return;
         await enqueueBacklogMutation(`Remove ${d.storeName} from ${game.title}`, (list) => {
           const target = list.find((item) => item.id === game.id);
           if (!target) return list;
@@ -2804,6 +2978,11 @@ function buildRowHighlightClass(game) {
 }
 
 function buildHypeToggleHtml(game) {
+  if (!isAdminVerified) {
+    return game.hype
+      ? `<span class="badge badge-purple" title="In Hype">★ HYPE</span>`
+      : `<span class="badge badge-neutral" title="Priorità standard">—</span>`;
+  }
   return `
     <button
       type="button"
@@ -2876,13 +3055,30 @@ function updateFilterHighlightStates() {
   document.getElementById("filterOwnedFree").classList.toggle("filter-active", freeVal !== "ALL");
   document.getElementById("filterOwnedPlatform").classList.toggle("filter-active", platVal !== "ALL");
 
-  const hasActiveFilter =
-    textVal !== "" ||
-    hypeMode !== "ALL" ||
-    (currentTab === "wishlist" && (wishState !== "ALL" || wishStore !== "ALL")) ||
-    (currentTab === "owned" && (statusVal !== "ALL" || freeVal !== "ALL" || platVal !== "ALL"));
+  let activeCount = 0;
+  if (textVal !== "") activeCount++;
+  if (hypeMode !== "ALL") activeCount++;
+  if (currentTab === "wishlist") {
+    if (wishState !== "ALL") activeCount++;
+    if (wishStore !== "ALL") activeCount++;
+  } else if (currentTab === "owned") {
+    if (statusVal !== "ALL") activeCount++;
+    if (freeVal !== "ALL") activeCount++;
+    if (platVal !== "ALL") activeCount++;
+  }
 
+  const hasActiveFilter = activeCount > 0;
   document.getElementById("btnResetFilters").classList.toggle("hidden", !hasActiveFilter);
+
+  const mobileToggleBtn = document.getElementById("btnToggleMobileFilters");
+  const mobileBadge = document.getElementById("mobileActiveFiltersBadge");
+  if (mobileToggleBtn) {
+    mobileToggleBtn.classList.toggle("has-active-filters", hasActiveFilter);
+  }
+  if (mobileBadge) {
+    mobileBadge.textContent = String(activeCount);
+    mobileBadge.classList.toggle("hidden", !hasActiveFilter);
+  }
 }
 
 function render() {
@@ -2987,41 +3183,57 @@ function render() {
       ? `<span class="badge ${discountVal > 0 ? "badge-green" : "badge-blue"}">${discountVal}%</span>`
       : `<span class="badge badge-red">N/D</span>`;
 
-    let storeHtml = g.bestStore ? escapeHtml(g.bestStore) : "-";
-    if (allDeals.length > 0) {
-      const dropdownDeals = sortDealsForDropdown(allDeals);
-      const preferredDeals = dropdownDeals.filter((d) => getPreferredStoreRank(d.storeName) < 3);
-      const otherDeals = dropdownDeals.filter((d) => getPreferredStoreRank(d.storeName) >= 3);
+    let storeHtml = g.bestStore ? `<span class="badge badge-neutral">${escapeHtml(g.bestStore)}</span>` : `<span class="hint">—</span>`;
+    if (isAdminVerified) {
+      if (allDeals.length > 0) {
+        const dropdownDeals = sortDealsForDropdown(allDeals);
+        const preferredDeals = dropdownDeals.filter((d) => getPreferredStoreRank(d.storeName) < 3);
+        const otherDeals = dropdownDeals.filter((d) => getPreferredStoreRank(d.storeName) >= 3);
 
-      const renderOption = (d) => {
-        const isSelected = activeDeal && d.uid === activeDeal.uid;
-        return `<option value="${escapeHtml(d.uid)}" ${isSelected ? "selected" : ""}>${escapeHtml(d.storeName)} (${formatMoney(d.price, d.currency)})</option>`;
-      };
+        const renderOption = (d) => {
+          const isSelected = activeDeal && d.uid === activeDeal.uid;
+          return `<option value="${escapeHtml(d.uid)}" ${isSelected ? "selected" : ""}>${escapeHtml(d.storeName)} (${formatMoney(d.price, d.currency)})</option>`;
+        };
 
-      let optionsHtml = preferredDeals.map(renderOption).join("");
-      if (preferredDeals.length > 0 && otherDeals.length > 0) {
-        optionsHtml += `<option disabled>──────────────</option>`;
+        let optionsHtml = preferredDeals.map(renderOption).join("");
+        if (preferredDeals.length > 0 && otherDeals.length > 0) {
+          optionsHtml += `<option disabled>──────────────</option>`;
+        }
+        optionsHtml += otherDeals.map(renderOption).join("");
+
+        storeHtml = `<select class="store-select" data-action="store">${optionsHtml}</select>`;
+      } else if (isNonStorefrontGame(g)) {
+        storeHtml = `<button type="button" class="btn btn-sm btn-secondary" data-action="deals" title="Inserisci manualmente store/console e prezzo">+ Compila Store</button>`;
       }
-      optionsHtml += otherDeals.map(renderOption).join("");
-
-      storeHtml = `<select class="store-select" data-action="store">${optionsHtml}</select>`;
-    } else if (isNonStorefrontGame(g)) {
-      storeHtml = `<button type="button" class="btn btn-sm btn-secondary" data-action="deals" title="Inserisci manualmente store/console e prezzo">+ Compila Store</button>`;
+    } else if (activeDeal) {
+      storeHtml = activeDeal.url
+        ? `<a href="${escapeHtml(activeDeal.url)}" target="_blank" rel="noopener" class="badge badge-clickable badge-blue" title="Apri offerta sullo store">${escapeHtml(activeDeal.storeName)} &#8599;</a>`
+        : `<span class="badge badge-blue">${escapeHtml(activeDeal.storeName)}</span>`;
     }
 
+    const releaseCellHtml = isAdminVerified
+      ? `<span class="badge badge-clickable ${releaseInfo.badgeClass}" data-action="release" title="Clicca per modificare stato/data di rilascio">${releaseInfo.text}</span>`
+      : `<span class="badge ${releaseInfo.badgeClass}">${releaseInfo.text}</span>`;
+
+    const wishlistActionsHtml = isAdminVerified
+      ? `
+        ${(g.itadId || g.cheapsharkId || g.steamAppId) ? `<button class="btn btn-sm btn-secondary" data-action="refresh" title="Aggiorna prezzo">&#8635;</button>` : ""}
+        <button class="btn btn-sm btn-success" data-action="own">Acquistato</button>
+        <button class="btn btn-sm btn-danger" data-action="delete" title="Elimina">&times;</button>
+      `
+      : `<button class="btn btn-sm btn-secondary" data-action="deals">Dettagli</button>`;
+
     tr.innerHTML = `
-      <td>${buildGameTitleCellHtml(g, false)}</td>
-      <td class="center">${buildHypeToggleHtml(g)}</td>
-      <td><span class="badge badge-clickable ${releaseInfo.badgeClass}" data-action="release" title="Clicca per modificare stato/data di rilascio">${releaseInfo.text}</span></td>
-      <td>${basePriceHtml}</td>
-      <td>${priceHtml}</td>
-      <td>${discountHtml}</td>
-      <td>${storeHtml}</td>
+      <td class="col-game">${buildGameTitleCellHtml(g, false)}</td>
+      <td class="center col-hype">${buildHypeToggleHtml(g)}</td>
+      <td class="col-meta" data-label="Rilascio">${releaseCellHtml}</td>
+      <td class="col-meta" data-label="Listino">${basePriceHtml}</td>
+      <td class="col-meta" data-label="Prezzo">${priceHtml}</td>
+      <td class="col-meta" data-label="Sconto">${discountHtml}</td>
+      <td class="col-wide" data-label="Store">${storeHtml}</td>
       <td class="actions-cell">
         <div class="actions-group">
-          ${(g.itadId || g.cheapsharkId || g.steamAppId) ? `<button class="btn btn-sm btn-secondary" data-action="refresh" title="Aggiorna prezzo">&#8635;</button>` : ""}
-          <button class="btn btn-sm btn-success" data-action="own">Acquistato</button>
-          <button class="btn btn-sm btn-danger" data-action="delete">&times;</button>
+          ${wishlistActionsHtml}
         </div>
       </td>
     `;
@@ -3029,18 +3241,26 @@ function render() {
     tr.querySelectorAll('[data-action="deals"]').forEach((el) => {
       el.addEventListener("click", () => openDealsModal(g, false));
     });
-    tr.querySelector('[data-action="release"]').addEventListener("click", () => openDealsModal(g, true));
-    tr.querySelector('[data-action="hype"]').addEventListener("click", () => {
-      const nextHype = !g.hype;
-      enqueueBacklogMutation(`Toggle hype ${g.title}`, (list) => {
-        const target = list.find((item) => item.id === g.id);
-        if (target) target.hype = nextHype;
-        return list;
+
+    const releaseEl = tr.querySelector('[data-action="release"]');
+    if (releaseEl && isAdminVerified) {
+      releaseEl.addEventListener("click", () => openDealsModal(g, true));
+    }
+
+    const hypeBtn = tr.querySelector('[data-action="hype"]');
+    if (hypeBtn && isAdminVerified) {
+      hypeBtn.addEventListener("click", () => {
+        const nextHype = !g.hype;
+        enqueueBacklogMutation(`Toggle hype ${g.title}`, (list) => {
+          const target = list.find((item) => item.id === g.id);
+          if (target) target.hype = nextHype;
+          return list;
+        });
       });
-    });
+    }
 
     const storeSelect = tr.querySelector('[data-action="store"]');
-    if (storeSelect) {
+    if (storeSelect && isAdminVerified) {
       storeSelect.addEventListener("change", (e) => {
         const chosenUid = e.target.value;
         const chosenDeal = allDeals.find((d) => d.uid === chosenUid);
@@ -3054,28 +3274,37 @@ function render() {
       });
     }
 
-    if (g.itadId || g.cheapsharkId || g.steamAppId) {
-      tr.querySelector('[data-action="refresh"]').addEventListener("click", () => refreshSingleGame(g));
+    const refreshBtn = tr.querySelector('[data-action="refresh"]');
+    if (refreshBtn && isAdminVerified) {
+      refreshBtn.addEventListener("click", () => refreshSingleGame(g));
     }
-    tr.querySelector('[data-action="own"]').addEventListener("click", () => {
-      const inheritedPlatform = g.ownedPlatform || mapStoreToPlatformPreset(activeDeal ? activeDeal.storeName : g.bestStore);
-      enqueueBacklogMutation(`Move ${g.title} to Owned`, (list) => {
-        const target = list.find((item) => item.id === g.id);
-        if (target) {
-          target.category = "owned";
-          target.status = "Not Played";
-          if (inheritedPlatform && !target.ownedPlatform) {
-            target.ownedPlatform = inheritedPlatform;
+
+    const ownBtn = tr.querySelector('[data-action="own"]');
+    if (ownBtn && isAdminVerified) {
+      ownBtn.addEventListener("click", () => {
+        const inheritedPlatform = g.ownedPlatform || mapStoreToPlatformPreset(activeDeal ? activeDeal.storeName : g.bestStore);
+        enqueueBacklogMutation(`Move ${g.title} to Owned`, (list) => {
+          const target = list.find((item) => item.id === g.id);
+          if (target) {
+            target.category = "owned";
+            target.status = "Not Played";
+            if (inheritedPlatform && !target.ownedPlatform) {
+              target.ownedPlatform = inheritedPlatform;
+            }
           }
-        }
-        return list;
+          return list;
+        });
       });
-    });
-    tr.querySelector('[data-action="delete"]').addEventListener("click", () => {
-      if (confirm(`Eliminare "${g.title}"?`)) {
-        enqueueBacklogMutation(`Delete ${g.title}`, (list) => list.filter((item) => item.id !== g.id));
-      }
-    });
+    }
+
+    const deleteBtn = tr.querySelector('[data-action="delete"]');
+    if (deleteBtn && isAdminVerified) {
+      deleteBtn.addEventListener("click", () => {
+        if (confirm(`Eliminare "${g.title}"?`)) {
+          enqueueBacklogMutation(`Delete ${g.title}`, (list) => list.filter((item) => item.id !== g.id));
+        }
+      });
+    }
 
     tbodyW.appendChild(tr);
   });
@@ -3127,92 +3356,128 @@ function render() {
         <option value="__CUSTOM__">&#9998; Altro (Custom)...</option>
       `;
 
-      tr.innerHTML = `
-        <td>${buildGameTitleCellHtml(g, true)}</td>
-        <td class="center">${buildHypeToggleHtml(g)}</td>
-        <td>
-          <select class="platform-select" data-action="platform" title="Seleziona storefront o inserisci launcher/emulatore custom">
+      const statusBadgeMap = {
+        Completed: "badge-green",
+        Ongoing: "badge-blue",
+        Hold: "badge-warn",
+        Dropped: "badge-red",
+        "Not Played": "badge-neutral"
+      };
+
+      const platformCellHtml = isAdminVerified
+        ? `<select class="platform-select" data-action="platform" title="Seleziona storefront o inserisci launcher/emulatore custom">
             ${platformOptionsHtml}
-          </select>
-        </td>
-        <td>
-          <select class="status-select ${freeClass}" data-action="free">
+          </select>`
+        : `<span class="badge ${currentPlat ? getPlatformBadgeClass(currentPlat) : "badge-neutral"}">${escapeHtml(currentPlat || "Non assegnata")}</span>`;
+
+      const freeCellHtml = isAdminVerified
+        ? `<select class="status-select ${freeClass}" data-action="free">
             <option value="false" ${!g.free ? "selected" : ""}>No</option>
             <option value="true" ${g.free ? "selected" : ""}>Yes</option>
-          </select>
-        </td>
-        <td>
-          <select class="status-select ${statusClass}" data-action="status">
+          </select>`
+        : `<span class="badge ${g.free ? "badge-green" : "badge-neutral"}">${g.free ? "Yes" : "No"}</span>`;
+
+      const statusCellHtml = isAdminVerified
+        ? `<select class="status-select ${statusClass}" data-action="status">
             ${statuses.map((s) => `<option value="${s}" ${currentStatus === s ? "selected" : ""}>${s}</option>`).join("")}
-          </select>
-        </td>
+          </select>`
+        : `<span class="badge ${statusBadgeMap[currentStatus] || "badge-neutral"}">${escapeHtml(currentStatus)}</span>`;
+
+      const ownedActionsHtml = isAdminVerified
+        ? `<button class="btn btn-sm btn-danger" data-action="delete" title="Elimina">&times;</button>`
+        : `<button class="btn btn-sm btn-secondary" data-action="deals">Dettagli</button>`;
+
+      tr.innerHTML = `
+        <td class="col-game">${buildGameTitleCellHtml(g, true)}</td>
+        <td class="center col-hype">${buildHypeToggleHtml(g)}</td>
+        <td class="col-wide" data-label="Piattaforma">${platformCellHtml}</td>
+        <td class="col-meta" data-label="Gratis">${freeCellHtml}</td>
+        <td class="col-meta" data-label="Stato">${statusCellHtml}</td>
         <td class="actions-cell">
           <div class="actions-group">
-            <button class="btn btn-sm btn-danger" data-action="delete">&times;</button>
+            ${ownedActionsHtml}
           </div>
         </td>
       `;
 
-      tr.querySelector('[data-action="deals"]').addEventListener("click", () => openDealsModal(g, false));
-      tr.querySelector('[data-action="hype"]').addEventListener("click", () => {
-        const nextHype = !g.hype;
-        enqueueBacklogMutation(`Toggle hype ${g.title}`, (list) => {
-          const target = list.find((item) => item.id === g.id);
-          if (target) target.hype = nextHype;
-          return list;
-        });
+      tr.querySelectorAll('[data-action="deals"]').forEach((el) => {
+        el.addEventListener("click", () => openDealsModal(g, false));
       });
 
-      tr.querySelector('[data-action="platform"]').addEventListener("change", (e) => {
-        const chosen = e.target.value;
-        if (chosen === "__CUSTOM__") {
-          const customInput = prompt(
-            `Inserisci piattaforma, launcher o emulatore per "${g.title}" (es. Amazon Games, Ryujinx, PCSX2, Disco):`,
-            currentPlat
-          );
-          if (customInput === null) {
-            e.target.value = currentPlat;
-            return;
-          }
-          const cleaned = customInput.trim();
-          enqueueBacklogMutation(`Set platform ${cleaned || "none"} for ${g.title}`, (list) => {
+      const ownedHypeBtn = tr.querySelector('[data-action="hype"]');
+      if (ownedHypeBtn && isAdminVerified) {
+        ownedHypeBtn.addEventListener("click", () => {
+          const nextHype = !g.hype;
+          enqueueBacklogMutation(`Toggle hype ${g.title}`, (list) => {
             const target = list.find((item) => item.id === g.id);
-            if (target) target.ownedPlatform = cleaned;
+            if (target) target.hype = nextHype;
             return list;
           });
-          return;
-        }
-
-        enqueueBacklogMutation(`Set platform ${chosen || "none"} for ${g.title}`, (list) => {
-          const target = list.find((item) => item.id === g.id);
-          if (target) target.ownedPlatform = chosen;
-          return list;
         });
-      });
+      }
 
-      tr.querySelector('[data-action="free"]').addEventListener("change", (e) => {
-        const isFree = e.target.value === "true";
-        enqueueBacklogMutation(`Update free status ${g.title}`, (list) => {
-          const target = list.find((item) => item.id === g.id);
-          if (target) target.free = isFree;
-          return list;
+      const platformSelect = tr.querySelector('[data-action="platform"]');
+      if (platformSelect && isAdminVerified) {
+        platformSelect.addEventListener("change", (e) => {
+          const chosen = e.target.value;
+          if (chosen === "__CUSTOM__") {
+            const customInput = prompt(
+              `Inserisci piattaforma, launcher o emulatore per "${g.title}" (es. Amazon Games, Ryujinx, PCSX2, Disco):`,
+              currentPlat
+            );
+            if (customInput === null) {
+              e.target.value = currentPlat;
+              return;
+            }
+            const cleaned = customInput.trim();
+            enqueueBacklogMutation(`Set platform ${cleaned || "none"} for ${g.title}`, (list) => {
+              const target = list.find((item) => item.id === g.id);
+              if (target) target.ownedPlatform = cleaned;
+              return list;
+            });
+            return;
+          }
+
+          enqueueBacklogMutation(`Set platform ${chosen || "none"} for ${g.title}`, (list) => {
+            const target = list.find((item) => item.id === g.id);
+            if (target) target.ownedPlatform = chosen;
+            return list;
+          });
         });
-      });
+      }
 
-      tr.querySelector('[data-action="status"]').addEventListener("change", (e) => {
-        const nextStatus = e.target.value;
-        enqueueBacklogMutation(`Update status ${g.title} to ${nextStatus}`, (list) => {
-          const target = list.find((item) => item.id === g.id);
-          if (target) target.status = nextStatus;
-          return list;
+      const freeSelect = tr.querySelector('[data-action="free"]');
+      if (freeSelect && isAdminVerified) {
+        freeSelect.addEventListener("change", (e) => {
+          const isFree = e.target.value === "true";
+          enqueueBacklogMutation(`Update free status ${g.title}`, (list) => {
+            const target = list.find((item) => item.id === g.id);
+            if (target) target.free = isFree;
+            return list;
+          });
         });
-      });
+      }
 
-      tr.querySelector('[data-action="delete"]').addEventListener("click", () => {
-        if (confirm(`Eliminare "${g.title}"?`)) {
-          enqueueBacklogMutation(`Delete ${g.title}`, (list) => list.filter((item) => item.id !== g.id));
-        }
-      });
+      const statusSelect = tr.querySelector('[data-action="status"]');
+      if (statusSelect && isAdminVerified) {
+        statusSelect.addEventListener("change", (e) => {
+          const nextStatus = e.target.value;
+          enqueueBacklogMutation(`Update status ${g.title} to ${nextStatus}`, (list) => {
+            const target = list.find((item) => item.id === g.id);
+            if (target) target.status = nextStatus;
+            return list;
+          });
+        });
+      }
+
+      const ownedDeleteBtn = tr.querySelector('[data-action="delete"]');
+      if (ownedDeleteBtn && isAdminVerified) {
+        ownedDeleteBtn.addEventListener("click", () => {
+          if (confirm(`Eliminare "${g.title}"?`)) {
+            enqueueBacklogMutation(`Delete ${g.title}`, (list) => list.filter((item) => item.id !== g.id));
+          }
+        });
+      }
 
       tbodyO.appendChild(tr);
     });

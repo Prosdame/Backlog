@@ -59,6 +59,32 @@ body {
   display: none !important;
 }
 
+body.is-readonly .admin-only {
+  display: none !important;
+}
+
+.mobile-filters-toggle {
+  display: none;
+}
+
+.admin-auth-status-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.modal-footer-between {
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
 /* --- TOPBAR --- */
 .topbar {
   background: var(--bg-card);
@@ -1445,5 +1471,412 @@ tbody tr.row-hype-non-storefront td:first-child {
 
   .kpi-versus-split {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* --- LAYOUT SMARTPHONE & TABLET COMPACT (<= 768px) --- */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0.75rem 0.9rem;
+    gap: 0.65rem;
+  }
+
+  .brand {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  .brand h1 {
+    font-size: 1.05rem;
+    width: 100%;
+  }
+
+  .header-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .header-actions .btn {
+    width: 100%;
+    min-height: 38px;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  .container {
+    margin: 0.85rem auto;
+    padding: 0 0.75rem 2.5rem;
+  }
+
+  .card {
+    padding: 0.9rem;
+    border-radius: 11px;
+    margin-bottom: 0.9rem;
+  }
+
+  /* Evita auto-zoom di iOS Safari sugli input */
+  input[type="text"],
+  input[type="password"],
+  input[type="number"],
+  input[type="url"],
+  select {
+    font-size: 16px;
+    min-height: 42px;
+  }
+
+  /* Barra ricerca e form manuale */
+  .search-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .search-row input[type="text"] {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .search-row .btn {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .search-results {
+    grid-template-columns: 1fr;
+    max-height: 60vh;
+  }
+
+  .search-card {
+    flex-wrap: wrap;
+  }
+
+  .search-card img {
+    width: 76px;
+    height: 36px;
+  }
+
+  .search-card-actions {
+    width: 100%;
+    flex-direction: row;
+  }
+
+  .search-card-actions .btn {
+    flex: 1;
+    min-height: 38px;
+  }
+
+  .manual-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .manual-form input[type="text"],
+  .manual-form select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .manual-submit-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .manual-submit-group .btn {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  /* Toolbar, Tabs & Drawer Filtri Collassabile */
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .tab {
+    width: 100%;
+    padding: 0.55rem 0.35rem;
+    font-size: 0.83rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-filters-toggle {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 42px;
+    padding: 0.5rem 0.85rem;
+    background: var(--bg-card);
+    border-color: var(--border-light);
+  }
+
+  .mobile-filters-toggle.has-active-filters {
+    border-color: var(--blue-text);
+    background: #13223d;
+  }
+
+  .filters {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 0.8rem;
+  }
+
+  .filters.is-open {
+    display: flex;
+  }
+
+  .filters.hidden {
+    display: none !important;
+  }
+
+  .filters input[type="text"],
+  .filters select,
+  .filters .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .pyramid-sort-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem;
+    padding: 0.4rem;
+  }
+
+  .pyramid-sort-group select:first-child {
+    grid-column: 1 / 2;
+  }
+
+  .pyramid-sort-group .btn-sort-dir {
+    grid-column: 2 / 3;
+    min-height: 40px;
+  }
+
+  .pyramid-sort-group select:last-child {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    padding-top: 0.45rem;
+  }
+
+  /* Trasformazione Tabelle Desktop -> Card Mobile (Zero Scroll Orizzontale) */
+  .table-wrapper {
+    background: transparent;
+    border: none;
+    padding: 0;
+    overflow-x: visible;
+  }
+
+  .table-wrapper table,
+  .table-wrapper tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .table-wrapper thead {
+    display: none;
+  }
+
+  .table-wrapper tbody tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 0.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 0.9rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  }
+
+  .table-wrapper tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .table-wrapper tbody tr.row-hype {
+    background: linear-gradient(180deg, rgba(168, 85, 247, 0.12), var(--bg-card) 55%);
+    border-color: rgba(192, 132, 252, 0.45);
+  }
+
+  .table-wrapper tbody tr.row-non-storefront {
+    border-color: rgba(251, 191, 36, 0.45);
+  }
+
+  .table-wrapper tbody tr.row-hype-non-storefront {
+    background: linear-gradient(180deg, rgba(168, 85, 247, 0.13), var(--bg-card) 55%);
+    border-color: rgba(192, 132, 252, 0.5);
+  }
+
+  .table-wrapper td {
+    display: block;
+    padding: 0;
+    border-bottom: none;
+    text-align: left;
+    min-width: 0;
+  }
+
+  /* Titolo Gioco in alto a sinistra */
+  .table-wrapper td.col-game {
+    grid-column: 1 / -1;
+    padding-right: 92px;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table-wrapper td.col-game .game-link {
+    font-size: 0.98rem;
+    line-height: 1.32;
+    display: inline-block;
+  }
+
+  /* Badge / Toggle Hype ancorato in alto a destra nella card */
+  .table-wrapper td.col-hype {
+    position: absolute;
+    top: 0.78rem;
+    right: 0.85rem;
+    text-align: right;
+  }
+
+  .table-wrapper td.col-hype .hype-toggle-btn {
+    min-width: 72px;
+    padding: 0.3rem 0.55rem;
+    font-size: 0.73rem;
+  }
+
+  /* Celle dati con etichetta automatica sopra */
+  .table-wrapper td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 0.22rem;
+  }
+
+  .table-wrapper td.col-wide {
+    grid-column: 1 / -1;
+  }
+
+  .table-wrapper td.col-wide .store-select,
+  .table-wrapper td.col-wide .platform-select,
+  .table-wrapper td.col-meta .status-select {
+    width: 100%;
+    max-width: 100%;
+    min-height: 40px;
+    font-size: 0.86rem;
+  }
+
+  /* Barra Azioni in basso nella card */
+  .table-wrapper td.actions-cell {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    padding-top: 0.65rem;
+    margin-top: 0.1rem;
+    text-align: left;
+  }
+
+  .table-wrapper td.actions-cell .actions-group {
+    display: flex;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .table-wrapper td.actions-cell .actions-group .btn {
+    flex: 1;
+    min-height: 40px;
+    font-size: 0.84rem;
+    justify-content: center;
+  }
+
+  /* Statistiche su Smartphone */
+  .stats-dashboard {
+    gap: 1.4rem;
+  }
+
+  .stats-kpi-grid,
+  .stats-charts-grid,
+  .stats-interactive-row {
+    grid-template-columns: 1fr;
+  }
+
+  .donut-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .donut-legend {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .roulette-controls {
+    width: 100%;
+  }
+
+  .roulette-controls select {
+    flex: 1;
+    min-height: 40px;
+  }
+
+  .roulette-controls .btn {
+    min-height: 40px;
+  }
+
+  .roulette-picked {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .roulette-picked img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 460 / 215;
+  }
+
+  /* Modals su Smartphone */
+  .modal {
+    padding: 0.6rem;
+    align-items: flex-end;
+  }
+
+  .modal-content,
+  .modal-content.modal-lg {
+    padding: 1.1rem;
+    max-height: 92vh;
+    border-radius: 14px;
+  }
+
+  .deals-hero-title {
+    font-size: 1.18rem;
+  }
+
+  .quick-links .btn {
+    flex: 1 1 calc(50% - 0.55rem);
+    min-height: 40px;
   }
 }
