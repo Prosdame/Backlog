@@ -98,6 +98,9 @@ function setAdminMode(verified, userLogin = "") {
 
   document.body.classList.toggle("is-admin", isAdminVerified);
   document.body.classList.toggle("is-readonly", !isAdminVerified);
+  document.querySelectorAll(".admin-only").forEach((el) => {
+    el.classList.toggle("hidden", !isAdminVerified);
+  });
 
   const openBtn = document.getElementById("btnOpenConfig");
   if (openBtn) {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Game Backlog & Price Tracker</title>
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body class="is-readonly">
   <header class="topbar">
@@ -15,7 +15,7 @@
     </div>
     <div class="header-actions">
       <button id="btnReloadBacklog" class="btn btn-secondary" title="Ricarica i dati aggiornati">Ricarica</button>
-      <button id="btnRefreshAll" class="btn btn-secondary admin-only hidden" title="Aggiorna prezzi store">Aggiorna Prezzi</button>
+      <button id="btnRefreshAll" class="btn btn-secondary admin-only" title="Aggiorna prezzi store">Aggiorna Prezzi</button>
       <button id="btnOpenConfig" class="btn btn-secondary">Admin Login</button>
     </div>
   </header>
@@ -40,7 +40,7 @@
 
   <main class="container">
     <!-- Barra Aggiunta Gioco -->
-    <section class="card add-panel admin-only hidden">
+    <section class="card add-panel admin-only">
       <div class="search-row">
         <input type="text" id="searchInput" placeholder="Cerca gioco per titolo, Steam ID o URL Steam (es. Hades II, 774181...)" />
         <button id="btnSearch" class="btn btn-primary">Cerca</button>
@@ -362,7 +362,7 @@
 
       <div class="deals-modal-sections">
         <!-- Sezione 1: Stato, Data di Rilascio, Steam ID & Piattaforma Owned -->
-        <section id="dealsReleaseSection" class="modal-section-card admin-only hidden">
+        <section id="dealsReleaseSection" class="modal-section-card admin-only">
           <div class="modal-section-header">
             <h3>Stato, Data di Rilascio, Steam ID & Launcher</h3>
             <p class="hint">Compila data/piattaforma manualmente, collega lo Steam App ID o imposta il launcher su cui possiedi il gioco.</p>
@@ -388,7 +388,7 @@
 
           <div id="quickSearchLinks" class="quick-links"></div>
 
-          <div id="customDealAdminBlock" class="admin-only hidden">
+          <div id="customDealAdminBlock" class="admin-only">
             <div class="modal-subsection-divider"></div>
 
             <form id="customDealForm" class="custom-deal-form">
@@ -420,6 +420,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

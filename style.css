@@ -63,7 +63,7 @@ body.is-readonly .admin-only {
   display: none !important;
 }
 
-.mobile-filters-toggle {
+.btn.mobile-filters-toggle {
   display: none;
 }
 
@@ -1615,7 +1615,7 @@ tbody tr.row-hype-non-storefront td:first-child {
     text-overflow: ellipsis;
   }
 
-  .mobile-filters-toggle {
+  .btn.mobile-filters-toggle {
     display: flex;
     width: 100%;
     justify-content: space-between;
