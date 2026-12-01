@@ -7052,8 +7052,8 @@
         "uid": "itad_15",
         "shopId": 15,
         "shopName": "Dreamgame",
-        "price": 55.23,
-        "retailPrice": 55.23,
+        "price": 55.25,
+        "retailPrice": 55.25,
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/019e3b73-3ec9-7349-95d7-4c2be2109c8c/?app=1lmbp4"
@@ -10231,7 +10231,7 @@
         "shopId": 15,
         "shopName": "Dreamgame",
         "price": 8.29,
-        "retailPrice": 27.61,
+        "retailPrice": 27.62,
         "savings": 70,
         "currency": "EUR",
         "url": "https://itad.link/019f1da0-a0a6-70d1-b53e-16c9abda0da2/?app=1lmbp4"
