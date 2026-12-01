@@ -24396,5 +24396,32 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1796169501515",
+    "title": "GHOSTPUNCH",
+    "thumb": "https://assets.isthereanydeal.com/01a17da9-9e31-7176-84bf-41bd2587308a/banner400.jpg?t=1795318211",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "01a17da9-9e31-7176-84bf-41bd2587308a",
+    "cheapsharkId": null,
+    "selectedStoreId": null,
+    "ownedPlatform": "",
+    "released": false,
+    "releaseDate": "30 giu 2027",
+    "releaseDateISO": "2027-06-30",
+    "releaseNote": "30 giu 2027",
+    "manualReleaseOverride": false,
+    "currency": "EUR",
+    "salePrice": null,
+    "retailPrice": null,
+    "discount": 0,
+    "bestStore": "",
+    "deals": [],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
