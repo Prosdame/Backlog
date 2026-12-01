@@ -24369,5 +24369,32 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1796156858885",
+    "title": "PUKEY GODDES SHOT TRICK",
+    "thumb": "https://assets.isthereanydeal.com/019dc490-dd0b-72d3-a0b3-9e563320ef94/banner400.jpg?t=1795852231",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": "4150720",
+    "itadId": "019dc490-dd0b-72d3-a0b3-9e563320ef94",
+    "cheapsharkId": null,
+    "selectedStoreId": null,
+    "ownedPlatform": "",
+    "released": false,
+    "releaseDate": "8 dic 2026",
+    "releaseDateISO": "2026-12-08",
+    "releaseNote": "8 dic 2026",
+    "manualReleaseOverride": false,
+    "currency": "EUR",
+    "salePrice": null,
+    "retailPrice": null,
+    "discount": 0,
+    "bestStore": "",
+    "deals": [],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
