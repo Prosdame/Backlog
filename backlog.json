@@ -85,7 +85,7 @@
         "uid": "itad_29",
         "shopId": 29,
         "shopName": "GamesPlanet US",
-        "price": 20.71,
+        "price": 20.72,
         "retailPrice": 23.02,
         "savings": 10,
         "currency": "EUR",
@@ -105,8 +105,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 21.57,
-        "retailPrice": 23.97,
+        "price": 21.56,
+        "retailPrice": 23.96,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-ea0c-7227-92b8-50ef94859873/?app=1lmbp4"
@@ -254,7 +254,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 26.96,
-        "retailPrice": 29.96,
+        "retailPrice": 29.95,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/01a0909b-9538-725b-bfea-3f796e61c1a4/?app=1lmbp4"
@@ -393,7 +393,7 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 13.81,
-    "retailPrice": 46.04,
+    "retailPrice": 46.05,
     "discount": 70,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -402,7 +402,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 13.81,
-        "retailPrice": 46.04,
+        "retailPrice": 46.05,
         "savings": 70,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-24f8-7367-95d6-106c57737f2c/?app=1lmbp4"
@@ -462,7 +462,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 16.23,
-        "retailPrice": 53.94,
+        "retailPrice": 53.93,
         "savings": 70,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-24f8-7367-95d6-106c55ed6b12/?app=1lmbp4"
@@ -561,7 +561,7 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 32.23,
-    "retailPrice": 46.04,
+    "retailPrice": 46.05,
     "discount": 30,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -570,7 +570,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 32.23,
-        "retailPrice": 46.04,
+        "retailPrice": 46.05,
         "savings": 30,
         "currency": "EUR",
         "url": "https://itad.link/019fa305-62fe-705c-b20d-86f5070767fc/?app=1lmbp4"
@@ -600,7 +600,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 36.91,
-        "retailPrice": 52.74,
+        "retailPrice": 52.73,
         "savings": 30,
         "currency": "EUR",
         "url": "https://itad.link/019fa304-ffa0-73aa-90a5-a6fcba65c9f5/?app=1lmbp4"
@@ -737,7 +737,7 @@
         "uid": "itad_64",
         "shopId": 64,
         "shopName": "WinGameStore",
-        "price": 28.54,
+        "price": 28.55,
         "retailPrice": 32.23,
         "savings": 11,
         "currency": "EUR",
@@ -1835,7 +1835,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 41.87,
-        "retailPrice": 55.25,
+        "retailPrice": 55.26,
         "savings": 24,
         "currency": "EUR",
         "url": "https://itad.link/019f6637-0452-72d1-94ea-a09dd7dca8dd/?app=1lmbp4"
@@ -1854,8 +1854,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 45.46,
-        "retailPrice": 59.93,
+        "price": 45.45,
+        "retailPrice": 59.92,
         "savings": 24,
         "currency": "EUR",
         "url": "https://itad.link/019f6636-9da2-73de-8cd3-8d853c9af05e/?app=1lmbp4"
@@ -1865,7 +1865,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 48.81,
-        "retailPrice": 55.25,
+        "retailPrice": 55.26,
         "savings": 12,
         "currency": "EUR",
         "url": "https://itad.link/019f6722-5cf3-7197-b9de-87201a0c2825/?app=1lmbp4"
@@ -2106,8 +2106,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 16.2,
-        "retailPrice": 29.96,
+        "price": 16.19,
+        "retailPrice": 29.95,
         "savings": 46,
         "currency": "EUR",
         "url": "https://itad.link/01962020-d062-7203-910e-844ad007ec28/?app=1lmbp4"
@@ -2234,7 +2234,7 @@
         "uid": "itad_29",
         "shopId": 29,
         "shopName": "GamesPlanet US",
-        "price": 20.71,
+        "price": 20.72,
         "retailPrice": 23.02,
         "savings": 10,
         "currency": "EUR",
@@ -2284,7 +2284,7 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 24.27,
+        "price": 24.26,
         "retailPrice": 26.96,
         "savings": 10,
         "currency": "EUR",
@@ -2480,8 +2480,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 5.04,
-        "retailPrice": 20.13,
+        "price": 5.03,
+        "retailPrice": 20.12,
         "savings": 75,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-3448-7246-8602-9f663da8b4ce/?app=1lmbp4"
@@ -2579,7 +2579,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 5.81,
-        "retailPrice": 29.96,
+        "retailPrice": 29.95,
         "savings": 81,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-344e-7092-bfb7-cb3b6ef21c04/?app=1lmbp4"
@@ -2835,7 +2835,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 26.96,
-        "retailPrice": 29.96,
+        "retailPrice": 29.95,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019c0abc-4684-72ae-a8b7-9b065d5a6b63/?app=1lmbp4"
@@ -3032,8 +3032,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 23.97,
-        "retailPrice": 29.95,
+        "price": 23.96,
+        "retailPrice": 29.94,
         "savings": 20,
         "currency": "EUR",
         "url": "https://itad.link/019f27b7-7c20-701e-bb30-2d18748d9dd4/?app=1lmbp4"
@@ -3265,8 +3265,8 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 54.79,
-    "retailPrice": 64.46,
+    "salePrice": 54.8,
+    "retailPrice": 64.47,
     "discount": 15,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -3274,8 +3274,8 @@
         "uid": "itad_29",
         "shopId": 29,
         "shopName": "GamesPlanet US",
-        "price": 54.79,
-        "retailPrice": 64.46,
+        "price": 54.8,
+        "retailPrice": 64.47,
         "savings": 15,
         "currency": "EUR",
         "url": "https://itad.link/019981b6-7bbc-708f-91cc-c74d16c17388/?app=1lmbp4"
@@ -3285,7 +3285,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 58.94,
-        "retailPrice": 64.46,
+        "retailPrice": 64.47,
         "savings": 9,
         "currency": "EUR",
         "url": "https://itad.link/0199826d-3e0c-7223-8e46-c694ec1707f6/?app=1lmbp4"
@@ -3294,8 +3294,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 59.33,
-        "retailPrice": 65.93,
+        "price": 59.32,
+        "retailPrice": 65.91,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019981c8-2fcd-722e-81ec-0465e95ab88a/?app=1lmbp4"
@@ -3481,7 +3481,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 43.19,
-        "retailPrice": 55.25,
+        "retailPrice": 55.26,
         "savings": 22,
         "currency": "EUR",
         "url": "https://itad.link/01a03e88-f882-73ae-b80c-704c8bd2f77e/?app=1lmbp4"
@@ -4072,16 +4072,6 @@
         "url": "https://itad.link/018d9386-519d-7393-9bf0-7936a9b754aa/?app=1lmbp4"
       },
       {
-        "uid": "itad_42",
-        "shopId": 42,
-        "shopName": "IndieGala Store",
-        "price": 4.79,
-        "retailPrice": 29.99,
-        "savings": 84,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-519d-7393-9bf0-7936aafb65f6/?app=1lmbp4"
-      },
-      {
         "uid": "itad_36",
         "shopId": 36,
         "shopName": "GreenManGaming",
@@ -4132,16 +4122,6 @@
         "url": "https://itad.link/018d9386-519d-7393-9bf0-7936aa230adc/?app=1lmbp4"
       },
       {
-        "uid": "itad_65",
-        "shopId": 65,
-        "shopName": "JoyBuggy",
-        "price": 4.8,
-        "retailPrice": 29.99,
-        "savings": 84,
-        "currency": "EUR",
-        "url": "https://itad.link/01a1f922-defb-73b1-b616-a97e1b5e4bb9/?app=1lmbp4"
-      },
-      {
         "uid": "itad_29",
         "shopId": 29,
         "shopName": "GamesPlanet US",
@@ -4166,7 +4146,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 26.95,
-        "retailPrice": 29.95,
+        "retailPrice": 29.94,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-519d-7393-9bf0-7936a6484abc/?app=1lmbp4"
@@ -4176,7 +4156,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 26.96,
-        "retailPrice": 29.95,
+        "retailPrice": 29.94,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019bc066-fd74-73b4-95c0-6264f6da69a8/?app=1lmbp4"
@@ -4260,6 +4240,26 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-519e-709b-97ad-40c643860e46/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_42",
+        "shopId": 42,
+        "shopName": "IndieGala Store",
+        "price": 29.99,
+        "retailPrice": 29.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-519d-7393-9bf0-7936aafb65f6/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_65",
+        "shopId": 65,
+        "shopName": "JoyBuggy",
+        "price": 29.99,
+        "retailPrice": 29.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01a1f922-defb-73b1-b616-a97e1b5e4bb9/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -4304,7 +4304,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 25.69,
-        "retailPrice": 36.83,
+        "retailPrice": 36.84,
         "savings": 30,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-519e-709b-97ad-40c65e8564a2/?app=1lmbp4"
@@ -4340,26 +4340,6 @@
         "url": "https://itad.link/019852bb-69c0-7083-b6bb-0500ab40b76a/?app=1lmbp4"
       },
       {
-        "uid": "itad_65",
-        "shopId": 65,
-        "shopName": "JoyBuggy",
-        "price": 29.99,
-        "retailPrice": 39.99,
-        "savings": 25,
-        "currency": "EUR",
-        "url": "https://itad.link/01a1f922-deee-7348-8f83-77a33d471e1e/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_42",
-        "shopId": 42,
-        "shopName": "IndieGala Store",
-        "price": 29.99,
-        "retailPrice": 39.99,
-        "savings": 25,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9585-5810-73e6-8a6a-010bb64ed09c/?app=1lmbp4"
-      },
-      {
         "uid": "itad_6",
         "shopId": 6,
         "shopName": "Fanatical",
@@ -4393,8 +4373,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 37.75,
-        "retailPrice": 41.95,
+        "price": 37.74,
+        "retailPrice": 41.94,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-519e-709b-97ad-40c656541018/?app=1lmbp4"
@@ -4438,6 +4418,26 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-519e-709b-97ad-40c6657fc24e/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_42",
+        "shopId": 42,
+        "shopName": "IndieGala Store",
+        "price": 39.99,
+        "retailPrice": 39.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9585-5810-73e6-8a6a-010bb64ed09c/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_65",
+        "shopId": 65,
+        "shopName": "JoyBuggy",
+        "price": 39.99,
+        "retailPrice": 39.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01a1f922-deee-7348-8f83-77a33d471e1e/?app=1lmbp4"
       },
       {
         "uid": "itad_20",
@@ -4492,7 +4492,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 25.31,
-        "retailPrice": 55.25,
+        "retailPrice": 55.26,
         "savings": 54,
         "currency": "EUR",
         "url": "https://itad.link/01a1e4cd-b724-7191-bb41-5ae768a577c4/?app=1lmbp4"
@@ -4522,7 +4522,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 27.5,
-        "retailPrice": 59.93,
+        "retailPrice": 59.92,
         "savings": 54,
         "currency": "EUR",
         "url": "https://itad.link/01a1e4cd-54bc-7211-8a56-6dafb24fa301/?app=1lmbp4"
@@ -4661,7 +4661,7 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 10.25,
-    "retailPrice": 55.25,
+    "retailPrice": 55.26,
     "discount": 81,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -4670,7 +4670,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 10.25,
-        "retailPrice": 55.25,
+        "retailPrice": 55.26,
         "savings": 81,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-54fb-7132-b28c-2ee3758c3565/?app=1lmbp4"
@@ -4700,7 +4700,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 11.16,
-        "retailPrice": 59.93,
+        "retailPrice": 59.92,
         "savings": 81,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-54fb-7132-b28c-2ee374d0eafa/?app=1lmbp4"
@@ -5488,8 +5488,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 64.73,
-        "retailPrice": 71.92,
+        "price": 64.71,
+        "retailPrice": 71.91,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019e3ea0-7932-735c-a261-8270bf1538c5/?app=1lmbp4"
@@ -5606,8 +5606,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 64.73,
-        "retailPrice": 71.92,
+        "price": 64.71,
+        "retailPrice": 71.91,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/01a0a949-f4dd-715d-a606-a1b3ed7b74c8/?app=1lmbp4"
@@ -5920,50 +5920,10 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 43.1,
-    "retailPrice": 46.04,
+    "retailPrice": 46.05,
     "discount": 6,
     "bestStore": "WinGameStore",
     "deals": [
-      {
-        "uid": "itad_6",
-        "shopId": 6,
-        "shopName": "Fanatical",
-        "price": 17.99,
-        "retailPrice": 49.99,
-        "savings": 64,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-6c96-73a3-8151-d9e681a571d7/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_42",
-        "shopId": 42,
-        "shopName": "IndieGala Store",
-        "price": 19.99,
-        "retailPrice": 49.99,
-        "savings": 60,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9584-f037-7016-8564-8d3de3d757d7/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_36",
-        "shopId": 36,
-        "shopName": "GreenManGaming",
-        "price": 20,
-        "retailPrice": 49.99,
-        "savings": 60,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-6c96-73a3-8151-d9e67e77ab17/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_20",
-        "shopId": 20,
-        "shopName": "GameBillet",
-        "price": 20,
-        "retailPrice": 49.99,
-        "savings": 60,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-6c96-73a3-8151-d9e6952eaac7/?app=1lmbp4"
-      },
       {
         "uid": "itad_2",
         "shopId": 2,
@@ -5979,7 +5939,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 41.44,
-        "retailPrice": 46.04,
+        "retailPrice": 46.05,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-6c96-73a3-8151-d9e68913c06f/?app=1lmbp4"
@@ -5989,7 +5949,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 43.1,
-        "retailPrice": 46.04,
+        "retailPrice": 46.05,
         "savings": 6,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-6c96-73a3-8151-d9e690ecf07b/?app=1lmbp4"
@@ -5998,8 +5958,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 43.15,
-        "retailPrice": 47.94,
+        "price": 43.14,
+        "retailPrice": 47.93,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-6c96-73a3-8151-d9e6872ef7e9/?app=1lmbp4"
@@ -6025,6 +5985,16 @@
         "url": "https://itad.link/018d9386-6c96-73a3-8151-d9e688479c7e/?app=1lmbp4"
       },
       {
+        "uid": "itad_20",
+        "shopId": 20,
+        "shopName": "GameBillet",
+        "price": 46.99,
+        "retailPrice": 49.99,
+        "savings": 6,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-6c96-73a3-8151-d9e6952eaac7/?app=1lmbp4"
+      },
+      {
         "uid": "itad_25",
         "shopId": 25,
         "shopName": "Gamesload",
@@ -6043,6 +6013,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/018d959e-08aa-72e2-985a-00abccfae400/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_6",
+        "shopId": 6,
+        "shopName": "Fanatical",
+        "price": 49.99,
+        "retailPrice": 49.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-6c96-73a3-8151-d9e681a571d7/?app=1lmbp4"
       },
       {
         "uid": "itad_37",
@@ -6093,6 +6073,26 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-6c96-73a3-8151-d9e689bdd641/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_42",
+        "shopId": 42,
+        "shopName": "IndieGala Store",
+        "price": 49.99,
+        "retailPrice": 49.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9584-f037-7016-8564-8d3de3d757d7/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_36",
+        "shopId": 36,
+        "shopName": "GreenManGaming",
+        "price": 49.99,
+        "retailPrice": 49.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-6c96-73a3-8151-d9e67e77ab17/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -6118,30 +6118,10 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 51.11,
-    "retailPrice": 55.25,
+    "retailPrice": 55.26,
     "discount": 8,
     "bestStore": "WinGameStore",
     "deals": [
-      {
-        "uid": "itad_6",
-        "shopId": 6,
-        "shopName": "Fanatical",
-        "price": 36.29,
-        "retailPrice": 59.99,
-        "savings": 40,
-        "currency": "EUR",
-        "url": "https://itad.link/01920ad1-5b5e-714e-89db-5736112aed7d/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_42",
-        "shopId": 42,
-        "shopName": "IndieGala Store",
-        "price": 36.92,
-        "retailPrice": 55.11,
-        "savings": 33,
-        "currency": "EUR",
-        "url": "https://itad.link/01920bcf-6b5d-714a-8566-c4378dce0855/?app=1lmbp4"
-      },
       {
         "uid": "itad_36",
         "shopId": 36,
@@ -6167,7 +6147,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 51.11,
-        "retailPrice": 55.25,
+        "retailPrice": 55.26,
         "savings": 8,
         "currency": "EUR",
         "url": "https://itad.link/01921f59-5049-73b2-a0be-b6f4c40cb79a/?app=1lmbp4"
@@ -6176,8 +6156,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 53.94,
-        "retailPrice": 59.93,
+        "price": 53.93,
+        "retailPrice": 59.92,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018fcdca-7dfb-7351-a91f-b6f8dd099591/?app=1lmbp4"
@@ -6203,6 +6183,26 @@
         "url": "https://itad.link/018ff4c5-d431-7365-9969-7c145c641c79/?app=1lmbp4"
       },
       {
+        "uid": "itad_42",
+        "shopId": 42,
+        "shopName": "IndieGala Store",
+        "price": 55.11,
+        "retailPrice": 55.11,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01920bcf-6b5d-714a-8566-c4378dce0855/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_20",
+        "shopId": 20,
+        "shopName": "GameBillet",
+        "price": 56.39,
+        "retailPrice": 59.99,
+        "savings": 6,
+        "currency": "EUR",
+        "url": "https://itad.link/01920b3f-30da-70ac-b8f0-c301f7ff67a8/?app=1lmbp4"
+      },
+      {
         "uid": "itad_25",
         "shopId": 25,
         "shopName": "Gamesload",
@@ -6223,14 +6223,14 @@
         "url": "https://itad.link/01920ae8-92e7-7296-aa09-4c7d12e95344/?app=1lmbp4"
       },
       {
-        "uid": "itad_20",
-        "shopId": 20,
-        "shopName": "GameBillet",
+        "uid": "itad_6",
+        "shopId": 6,
+        "shopName": "Fanatical",
         "price": 59.99,
         "retailPrice": 59.99,
         "savings": 0,
         "currency": "EUR",
-        "url": "https://itad.link/01920b3f-30da-70ac-b8f0-c301f7ff67a8/?app=1lmbp4"
+        "url": "https://itad.link/01920ad1-5b5e-714e-89db-5736112aed7d/?app=1lmbp4"
       },
       {
         "uid": "itad_37",
@@ -6295,8 +6295,8 @@
     "releaseNote": "4 mar 2027",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 46.96,
-    "retailPrice": 55.25,
+    "salePrice": 46.97,
+    "retailPrice": 55.26,
     "discount": 15,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -6304,8 +6304,8 @@
         "uid": "itad_29",
         "shopId": 29,
         "shopName": "GamesPlanet US",
-        "price": 46.96,
-        "retailPrice": 55.25,
+        "price": 46.97,
+        "retailPrice": 55.26,
         "savings": 15,
         "currency": "EUR",
         "url": "https://itad.link/01a06be2-3888-7330-9302-7dfbad2f1af5/?app=1lmbp4"
@@ -6354,8 +6354,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 53.94,
-        "retailPrice": 59.93,
+        "price": 53.93,
+        "retailPrice": 59.92,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/01a06be2-152a-73d0-b740-50b5541ad062/?app=1lmbp4"
@@ -6512,8 +6512,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 53.94,
-        "retailPrice": 59.93,
+        "price": 53.93,
+        "retailPrice": 59.92,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019f26fe-8898-73f1-af41-f02eb7c7f4ec/?app=1lmbp4"
@@ -6728,8 +6728,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 50.94,
-        "retailPrice": 59.93,
+        "price": 50.93,
+        "retailPrice": 59.92,
         "savings": 15,
         "currency": "EUR",
         "url": "https://itad.link/018f3d86-0071-7321-bbde-f64c7bf9ab70/?app=1lmbp4"
@@ -6816,7 +6816,7 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 33.15,
-    "retailPrice": 36.83,
+    "retailPrice": 36.84,
     "discount": 10,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -6865,7 +6865,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 33.15,
-        "retailPrice": 36.83,
+        "retailPrice": 36.84,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018e3da4-111f-72f1-ada5-f5cab094f4be/?app=1lmbp4"
@@ -6904,8 +6904,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 36.15,
-        "retailPrice": 40.16,
+        "price": 36.14,
+        "retailPrice": 40.15,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018e3da3-ea02-70b1-89f3-7701387b55d5/?app=1lmbp4"
@@ -7052,8 +7052,8 @@
         "uid": "itad_15",
         "shopId": 15,
         "shopName": "Dreamgame",
-        "price": 55.23,
-        "retailPrice": 55.23,
+        "price": 55.25,
+        "retailPrice": 55.25,
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/019e3b73-3ec9-7349-95d7-4c2be2109c8c/?app=1lmbp4"
@@ -7238,8 +7238,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 29.96,
-        "retailPrice": 29.96,
+        "price": 29.95,
+        "retailPrice": 29.95,
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/0194661d-fa95-722e-84b1-5254aaf6ba2a/?app=1lmbp4"
@@ -7450,7 +7450,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 58.02,
-        "retailPrice": 64.46,
+        "retailPrice": 64.47,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019174f3-b586-712b-9d05-32e1f3246a65/?app=1lmbp4"
@@ -7479,8 +7479,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 64.73,
-        "retailPrice": 71.92,
+        "price": 64.71,
+        "retailPrice": 71.91,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019174f3-9a07-71af-ab2e-250598e80cc9/?app=1lmbp4"
@@ -7618,7 +7618,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 19.41,
-        "retailPrice": 21.57,
+        "retailPrice": 21.56,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/01992985-c4bd-73ce-9c48-c76270578482/?app=1lmbp4"
@@ -7847,8 +7847,8 @@
         "uid": "itad_64",
         "shopId": 64,
         "shopName": "WinGameStore",
-        "price": 38.67,
-        "retailPrice": 55.25,
+        "price": 38.68,
+        "retailPrice": 55.26,
         "savings": 30,
         "currency": "EUR",
         "url": "https://itad.link/019a0780-8a7b-71e1-a96b-8962f55a4d6a/?app=1lmbp4"
@@ -7898,7 +7898,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 49.73,
-        "retailPrice": 55.25,
+        "retailPrice": 55.26,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019a0717-26da-73e9-ba32-99d541184cad/?app=1lmbp4"
@@ -7907,8 +7907,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 53.94,
-        "retailPrice": 59.93,
+        "price": 53.93,
+        "retailPrice": 59.92,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019a0717-07ef-71a9-877a-b0b7f679d4ea/?app=1lmbp4"
@@ -8213,8 +8213,8 @@
         "uid": "itad_64",
         "shopId": 64,
         "shopName": "WinGameStore",
-        "price": 22,
-        "retailPrice": 55.25,
+        "price": 22.01,
+        "retailPrice": 55.26,
         "savings": 60,
         "currency": "EUR",
         "url": "https://itad.link/019eb2e1-0e36-7218-b1c5-81eb64444b24/?app=1lmbp4"
@@ -8224,7 +8224,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 22.1,
-        "retailPrice": 55.25,
+        "retailPrice": 55.26,
         "savings": 60,
         "currency": "EUR",
         "url": "https://itad.link/01917f8a-5580-7008-b63a-ab941ffaba8a/?app=1lmbp4"
@@ -8243,8 +8243,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 23.97,
-        "retailPrice": 59.93,
+        "price": 23.96,
+        "retailPrice": 59.92,
         "savings": 60,
         "currency": "EUR",
         "url": "https://itad.link/01917f8a-2f27-7392-9780-097c00c41e48/?app=1lmbp4"
@@ -8268,16 +8268,6 @@
         "savings": 60,
         "currency": "EUR",
         "url": "https://itad.link/01917f8a-4637-71b6-80cb-5e3c62419f27/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_6",
-        "shopId": 6,
-        "shopName": "Fanatical",
-        "price": 23.99,
-        "retailPrice": 59.99,
-        "savings": 60,
-        "currency": "EUR",
-        "url": "https://itad.link/0195fc33-e510-7346-8f64-5cb89720dc7f/?app=1lmbp4"
       },
       {
         "uid": "itad_37",
@@ -8350,6 +8340,16 @@
         "url": "https://itad.link/0194d1b1-2ef0-70c2-bd36-3725beb3febd/?app=1lmbp4"
       },
       {
+        "uid": "itad_6",
+        "shopId": 6,
+        "shopName": "Fanatical",
+        "price": 59.99,
+        "retailPrice": 59.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/0195fc33-e510-7346-8f64-5cb89720dc7f/?app=1lmbp4"
+      },
+      {
         "uid": "itad_48",
         "shopId": 48,
         "shopName": "Microsoft Store",
@@ -8410,7 +8410,7 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 58.02,
-    "retailPrice": 64.46,
+    "retailPrice": 64.47,
     "discount": 10,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -8418,8 +8418,8 @@
         "uid": "itad_64",
         "shopId": 64,
         "shopName": "WinGameStore",
-        "price": 45.12,
-        "retailPrice": 64.46,
+        "price": 45.13,
+        "retailPrice": 64.47,
         "savings": 30,
         "currency": "EUR",
         "url": "https://itad.link/019bfbad-8a13-72ed-b3b9-36956287f3eb/?app=1lmbp4"
@@ -8499,7 +8499,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 58.02,
-        "retailPrice": 64.46,
+        "retailPrice": 64.47,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019d1591-c2de-72fc-8aaf-ef33614fbee2/?app=1lmbp4"
@@ -8548,8 +8548,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 64.73,
-        "retailPrice": 71.92,
+        "price": 64.71,
+        "retailPrice": 71.91,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019d1591-36f6-71c8-820d-a38be5007e82/?app=1lmbp4"
@@ -8666,7 +8666,7 @@
         "uid": "itad_29",
         "shopId": 29,
         "shopName": "GamesPlanet US",
-        "price": 20.71,
+        "price": 20.72,
         "retailPrice": 23.02,
         "savings": 10,
         "currency": "EUR",
@@ -8686,8 +8686,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 21.57,
-        "retailPrice": 23.97,
+        "price": 21.56,
+        "retailPrice": 23.96,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/01994d7f-44b1-7127-8b61-23481c929803/?app=1lmbp4"
@@ -9061,7 +9061,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 26.96,
-        "retailPrice": 29.96,
+        "retailPrice": 29.95,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-8d32-737f-99f6-ba4ccfb63631/?app=1lmbp4"
@@ -9071,7 +9071,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 26.96,
-        "retailPrice": 29.96,
+        "retailPrice": 29.95,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-8d31-73b5-87ef-45630b48209a/?app=1lmbp4"
@@ -9190,7 +9190,7 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 31.31,
-    "retailPrice": 36.83,
+    "retailPrice": 36.84,
     "discount": 15,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -9199,7 +9199,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 17.4,
-        "retailPrice": 36.83,
+        "retailPrice": 36.84,
         "savings": 53,
         "currency": "EUR",
         "url": "https://itad.link/0197adeb-9977-7044-ad7f-496f5868c58b/?app=1lmbp4"
@@ -9249,7 +9249,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 31.31,
-        "retailPrice": 36.83,
+        "retailPrice": 36.84,
         "savings": 15,
         "currency": "EUR",
         "url": "https://itad.link/0197a359-74fb-733e-8996-834439d61c62/?app=1lmbp4"
@@ -9278,8 +9278,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 35.66,
-        "retailPrice": 41.95,
+        "price": 35.65,
+        "retailPrice": 41.94,
         "savings": 15,
         "currency": "EUR",
         "url": "https://itad.link/0197a3a2-e930-7260-a418-9bba21dbd3ef/?app=1lmbp4"
@@ -9441,8 +9441,8 @@
         "uid": "itad_29",
         "shopId": 29,
         "shopName": "GamesPlanet US",
-        "price": 25.74,
-        "retailPrice": 46.04,
+        "price": 25.75,
+        "retailPrice": 46.05,
         "savings": 44,
         "currency": "EUR",
         "url": "https://itad.link/0196c3b9-e8c3-72b6-b015-fefe05dfdc66/?app=1lmbp4"
@@ -9471,8 +9471,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 29.96,
-        "retailPrice": 53.94,
+        "price": 29.95,
+        "retailPrice": 53.93,
         "savings": 44,
         "currency": "EUR",
         "url": "https://itad.link/0196c3b9-6fc3-7134-b2b0-1fe402ccc326/?app=1lmbp4"
@@ -9618,30 +9618,10 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 52.03,
-    "retailPrice": 55.25,
+    "retailPrice": 55.26,
     "discount": 6,
     "bestStore": "WinGameStore",
     "deals": [
-      {
-        "uid": "itad_36",
-        "shopId": 36,
-        "shopName": "GreenManGaming",
-        "price": 40.19,
-        "retailPrice": 59.99,
-        "savings": 33,
-        "currency": "EUR",
-        "url": "https://itad.link/01937ad1-9bc7-7103-88ee-34fedba85582/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_42",
-        "shopId": 42,
-        "shopName": "IndieGala Store",
-        "price": 40.19,
-        "retailPrice": 59.99,
-        "savings": 33,
-        "currency": "EUR",
-        "url": "https://itad.link/0194b7f6-8851-70a8-9a6a-734394339acf/?app=1lmbp4"
-      },
       {
         "uid": "itad_2",
         "shopId": 2,
@@ -9657,7 +9637,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 52.03,
-        "retailPrice": 55.25,
+        "retailPrice": 55.26,
         "savings": 6,
         "currency": "EUR",
         "url": "https://itad.link/0194dbbd-a122-7285-a6b3-f07bdcdcb7a8/?app=1lmbp4"
@@ -9666,8 +9646,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 53.94,
-        "retailPrice": 59.93,
+        "price": 53.93,
+        "retailPrice": 59.92,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/0194b80c-e8ad-704b-bca3-80d5157e8459/?app=1lmbp4"
@@ -9691,6 +9671,16 @@
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/0194b80d-0344-72bf-85e7-a813bef74adc/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_20",
+        "shopId": 20,
+        "shopName": "GameBillet",
+        "price": 56.39,
+        "retailPrice": 59.99,
+        "savings": 6,
+        "currency": "EUR",
+        "url": "https://itad.link/0194b868-2900-71a9-85e6-6212acb961ee/?app=1lmbp4"
       },
       {
         "uid": "itad_25",
@@ -9733,16 +9723,6 @@
         "url": "https://itad.link/0194b7fb-0464-72a0-b421-9460b8ab44e8/?app=1lmbp4"
       },
       {
-        "uid": "itad_20",
-        "shopId": 20,
-        "shopName": "GameBillet",
-        "price": 59.99,
-        "retailPrice": 59.99,
-        "savings": 0,
-        "currency": "EUR",
-        "url": "https://itad.link/0194b868-2900-71a9-85e6-6212acb961ee/?app=1lmbp4"
-      },
-      {
         "uid": "itad_37",
         "shopId": 37,
         "shopName": "Humble Store",
@@ -9771,6 +9751,26 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/0194b801-6c96-737c-aec1-b75cc57ba3b4/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_42",
+        "shopId": 42,
+        "shopName": "IndieGala Store",
+        "price": 59.99,
+        "retailPrice": 59.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/0194b7f6-8851-70a8-9a6a-734394339acf/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_36",
+        "shopId": 36,
+        "shopName": "GreenManGaming",
+        "price": 59.99,
+        "retailPrice": 59.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01937ad1-9bc7-7103-88ee-34fedba85582/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -9796,30 +9796,10 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 49.73,
-    "retailPrice": 55.25,
+    "retailPrice": 55.26,
     "discount": 10,
     "bestStore": "GamesPlanet US",
     "deals": [
-      {
-        "uid": "itad_6",
-        "shopId": 6,
-        "shopName": "Fanatical",
-        "price": 21.59,
-        "retailPrice": 59.99,
-        "savings": 64,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-9338-71ed-919d-2325141aac33/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_42",
-        "shopId": 42,
-        "shopName": "IndieGala Store",
-        "price": 23.99,
-        "retailPrice": 59.99,
-        "savings": 60,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9585-23e0-72e1-9b62-f18f7d4670e1/?app=1lmbp4"
-      },
       {
         "uid": "itad_36",
         "shopId": 36,
@@ -9831,31 +9811,11 @@
         "url": "https://itad.link/018d9386-9338-71ed-919d-23250168ce76/?app=1lmbp4"
       },
       {
-        "uid": "itad_20",
-        "shopId": 20,
-        "shopName": "GameBillet",
-        "price": 24,
-        "retailPrice": 59.99,
-        "savings": 60,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-9338-71ed-919d-2325156a3da6/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_2",
-        "shopId": 2,
-        "shopName": "AllYouPlay",
-        "price": 24,
-        "retailPrice": 59.99,
-        "savings": 60,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-9338-71ed-919d-23251811a591/?app=1lmbp4"
-      },
-      {
         "uid": "itad_29",
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 49.73,
-        "retailPrice": 55.25,
+        "retailPrice": 55.26,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-9338-71ed-919d-23250b185761/?app=1lmbp4"
@@ -9865,7 +9825,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 51.11,
-        "retailPrice": 55.25,
+        "retailPrice": 55.26,
         "savings": 8,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-9338-71ed-919d-23251c6578ea/?app=1lmbp4"
@@ -9874,8 +9834,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 53.94,
-        "retailPrice": 59.93,
+        "price": 53.93,
+        "retailPrice": 59.92,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-9338-71ed-919d-2325091ef880/?app=1lmbp4"
@@ -9899,6 +9859,16 @@
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-9338-71ed-919d-2325096ff3fd/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_20",
+        "shopId": 20,
+        "shopName": "GameBillet",
+        "price": 56.39,
+        "retailPrice": 59.99,
+        "savings": 6,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-9338-71ed-919d-2325156a3da6/?app=1lmbp4"
       },
       {
         "uid": "itad_25",
@@ -9931,6 +9901,16 @@
         "url": "https://itad.link/018d9386-9338-71ed-919d-232518d47b98/?app=1lmbp4"
       },
       {
+        "uid": "itad_6",
+        "shopId": 6,
+        "shopName": "Fanatical",
+        "price": 59.99,
+        "retailPrice": 59.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-9338-71ed-919d-2325141aac33/?app=1lmbp4"
+      },
+      {
         "uid": "itad_37",
         "shopId": 37,
         "shopName": "Humble Store",
@@ -9959,6 +9939,26 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-9338-71ed-919d-2325168725c0/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_2",
+        "shopId": 2,
+        "shopName": "AllYouPlay",
+        "price": 59.99,
+        "retailPrice": 59.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-9338-71ed-919d-23251811a591/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_42",
+        "shopId": 42,
+        "shopName": "IndieGala Store",
+        "price": 59.99,
+        "retailPrice": 59.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9585-23e0-72e1-9b62-f18f7d4670e1/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -9984,30 +9984,10 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 42.36,
-    "retailPrice": 46.04,
+    "retailPrice": 46.05,
     "discount": 8,
     "bestStore": "WinGameStore",
     "deals": [
-      {
-        "uid": "itad_6",
-        "shopId": 6,
-        "shopName": "Fanatical",
-        "price": 17.99,
-        "retailPrice": 49.99,
-        "savings": 64,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-9338-71ed-919d-2324f98b675a/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_42",
-        "shopId": 42,
-        "shopName": "IndieGala Store",
-        "price": 19.99,
-        "retailPrice": 49.99,
-        "savings": 60,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9585-23e2-7163-bf6e-1c90dd1557ff/?app=1lmbp4"
-      },
       {
         "uid": "itad_36",
         "shopId": 36,
@@ -10019,31 +9999,11 @@
         "url": "https://itad.link/018d9386-9337-72c7-b96f-ecf05a952308/?app=1lmbp4"
       },
       {
-        "uid": "itad_20",
-        "shopId": 20,
-        "shopName": "GameBillet",
-        "price": 20,
-        "retailPrice": 49.99,
-        "savings": 60,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-9337-72c7-b96f-ecf06cb933ac/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_2",
-        "shopId": 2,
-        "shopName": "AllYouPlay",
-        "price": 20,
-        "retailPrice": 49.99,
-        "savings": 60,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-9337-72c7-b96f-ecf06b84414a/?app=1lmbp4"
-      },
-      {
         "uid": "itad_29",
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 41.44,
-        "retailPrice": 46.04,
+        "retailPrice": 46.05,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-9337-72c7-b96f-ecf0621c6f88/?app=1lmbp4"
@@ -10053,7 +10013,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 42.36,
-        "retailPrice": 46.04,
+        "retailPrice": 46.05,
         "savings": 8,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-9338-71ed-919d-2324ffca6fcd/?app=1lmbp4"
@@ -10062,8 +10022,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 43.15,
-        "retailPrice": 47.94,
+        "price": 43.14,
+        "retailPrice": 47.93,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-9337-72c7-b96f-ecf0616fad14/?app=1lmbp4"
@@ -10089,6 +10049,16 @@
         "url": "https://itad.link/018d9386-9337-72c7-b96f-ecf061787371/?app=1lmbp4"
       },
       {
+        "uid": "itad_20",
+        "shopId": 20,
+        "shopName": "GameBillet",
+        "price": 46.99,
+        "retailPrice": 49.99,
+        "savings": 6,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-9337-72c7-b96f-ecf06cb933ac/?app=1lmbp4"
+      },
+      {
         "uid": "itad_25",
         "shopId": 25,
         "shopName": "Gamesload",
@@ -10107,6 +10077,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/018d959d-576b-70e6-8ceb-da4bbe32a9c3/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_6",
+        "shopId": 6,
+        "shopName": "Fanatical",
+        "price": 49.99,
+        "retailPrice": 49.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-9338-71ed-919d-2324f98b675a/?app=1lmbp4"
       },
       {
         "uid": "itad_37",
@@ -10139,6 +10119,16 @@
         "url": "https://itad.link/018d9386-9337-72c7-b96f-ecf06f5aa2dd/?app=1lmbp4"
       },
       {
+        "uid": "itad_2",
+        "shopId": 2,
+        "shopName": "AllYouPlay",
+        "price": 49.99,
+        "retailPrice": 49.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-9337-72c7-b96f-ecf06b84414a/?app=1lmbp4"
+      },
+      {
         "uid": "itad_24",
         "shopId": 24,
         "shopName": "GamersGate",
@@ -10147,6 +10137,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-9338-71ed-919d-2324f8ee72e2/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_42",
+        "shopId": 42,
+        "shopName": "IndieGala Store",
+        "price": 49.99,
+        "retailPrice": 49.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9585-23e2-7163-bf6e-1c90dd1557ff/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -10231,7 +10231,7 @@
         "shopId": 15,
         "shopName": "Dreamgame",
         "price": 8.29,
-        "retailPrice": 27.61,
+        "retailPrice": 27.62,
         "savings": 70,
         "currency": "EUR",
         "url": "https://itad.link/019f1da0-a0a6-70d1-b53e-16c9abda0da2/?app=1lmbp4"
@@ -10359,8 +10359,8 @@
     "releaseNote": "4 feb 2027",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 55.25,
-    "retailPrice": 64.46,
+    "salePrice": 55.26,
+    "retailPrice": 64.47,
     "discount": 14,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -10368,8 +10368,8 @@
         "uid": "itad_29",
         "shopId": 29,
         "shopName": "GamesPlanet US",
-        "price": 55.25,
-        "retailPrice": 64.46,
+        "price": 55.26,
+        "retailPrice": 64.47,
         "savings": 14,
         "currency": "EUR",
         "url": "https://itad.link/01a13a25-3b13-733f-b79d-9c887ab981f2/?app=1lmbp4"
@@ -10448,8 +10448,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 64.73,
-        "retailPrice": 71.92,
+        "price": 64.71,
+        "retailPrice": 71.91,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/01a13a24-a806-7032-a016-f2896c91b6d2/?app=1lmbp4"
@@ -10692,7 +10692,7 @@
         "uid": "itad_29",
         "shopId": 29,
         "shopName": "GamesPlanet US",
-        "price": 3.67,
+        "price": 3.68,
         "retailPrice": 18.41,
         "savings": 80,
         "currency": "EUR",
@@ -10820,7 +10820,7 @@
         "uid": "itad_29",
         "shopId": 29,
         "shopName": "GamesPlanet US",
-        "price": 20.71,
+        "price": 20.72,
         "retailPrice": 23.02,
         "savings": 10,
         "currency": "EUR",
@@ -10840,8 +10840,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 21.57,
-        "retailPrice": 23.97,
+        "price": 21.56,
+        "retailPrice": 23.96,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-a109-7197-98f4-2558dccfb476/?app=1lmbp4"
@@ -11156,8 +11156,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 64.73,
-        "retailPrice": 71.92,
+        "price": 64.71,
+        "retailPrice": 71.91,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/01998111-c85e-70f2-a7af-8bfca8cc254e/?app=1lmbp4"
@@ -11204,8 +11204,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 53.94,
-        "retailPrice": 59.93,
+        "price": 53.93,
+        "retailPrice": 59.92,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-a358-70a8-b263-1d7e072f7f10/?app=1lmbp4"
@@ -11514,7 +11514,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 58.94,
-        "retailPrice": 64.46,
+        "retailPrice": 64.47,
         "savings": 9,
         "currency": "EUR",
         "url": "https://itad.link/019e9354-1d4f-72b0-8113-8fa0daf228ea/?app=1lmbp4"
@@ -11563,8 +11563,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 64.73,
-        "retailPrice": 71.92,
+        "price": 64.71,
+        "retailPrice": 71.91,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019e8dae-2dda-7254-8190-a8d8db65a4a5/?app=1lmbp4"
@@ -11761,8 +11761,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 23.97,
-        "retailPrice": 32.07,
+        "price": 23.96,
+        "retailPrice": 32.06,
         "savings": 25,
         "currency": "EUR",
         "url": "https://itad.link/01a11cba-369f-7072-ba26-028f6ffa1ca2/?app=1lmbp4"
@@ -11871,7 +11871,7 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 58.02,
-    "retailPrice": 64.46,
+    "retailPrice": 64.47,
     "discount": 10,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -11880,7 +11880,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 58.02,
-        "retailPrice": 64.46,
+        "retailPrice": 64.47,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019eacb8-aae0-710d-8c28-7d62f0aa0c94/?app=1lmbp4"
@@ -11910,7 +11910,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 61.61,
-        "retailPrice": 64.46,
+        "retailPrice": 64.47,
         "savings": 4,
         "currency": "EUR",
         "url": "https://itad.link/01a232ed-e18c-721f-b2b8-0dbff2f67a13/?app=1lmbp4"
@@ -11979,8 +11979,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 70.12,
-        "retailPrice": 77.92,
+        "price": 70.11,
+        "retailPrice": 77.9,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019eacb8-8942-73ce-a85d-364caecbc38c/?app=1lmbp4"
@@ -12272,7 +12272,7 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 30.2,
-    "retailPrice": 45.56,
+    "retailPrice": 45.57,
     "discount": 34,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -12281,7 +12281,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 30.2,
-        "retailPrice": 45.56,
+        "retailPrice": 45.57,
         "savings": 34,
         "currency": "EUR",
         "url": "https://itad.link/019d722f-ccf8-7251-b448-d2e8c2108f8a/?app=1lmbp4"
@@ -12310,8 +12310,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 31.51,
-        "retailPrice": 47.44,
+        "price": 31.5,
+        "retailPrice": 47.43,
         "savings": 34,
         "currency": "EUR",
         "url": "https://itad.link/019d722f-eca5-7392-9996-845a1943e422/?app=1lmbp4"
@@ -12611,7 +12611,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 18.33,
-        "retailPrice": 20.37,
+        "retailPrice": 20.36,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/01a181ab-8b0b-7167-82db-0867bec1cf75/?app=1lmbp4"
@@ -12955,7 +12955,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 14.77,
-        "retailPrice": 25.17,
+        "retailPrice": 25.16,
         "savings": 41,
         "currency": "EUR",
         "url": "https://itad.link/019aea01-3721-70ed-ac62-dd847beccdb4/?app=1lmbp4"
@@ -13225,8 +13225,8 @@
         "uid": "itad_64",
         "shopId": 64,
         "shopName": "WinGameStore",
-        "price": 20.71,
-        "retailPrice": 64.46,
+        "price": 20.72,
+        "retailPrice": 64.47,
         "savings": 68,
         "currency": "EUR",
         "url": "https://itad.link/018fe8e5-ec08-73b8-b025-067ed831db6d/?app=1lmbp4"
@@ -13265,8 +13265,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 22.77,
-        "retailPrice": 71.92,
+        "price": 22.76,
+        "retailPrice": 71.91,
         "savings": 68,
         "currency": "EUR",
         "url": "https://itad.link/018fcdef-2112-7125-aff5-a9a70465efe1/?app=1lmbp4"
@@ -13444,7 +13444,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 25.14,
-        "retailPrice": 64.46,
+        "retailPrice": 64.47,
         "savings": 61,
         "currency": "EUR",
         "url": "https://itad.link/0197e5fe-a602-702d-b341-5d7a1f238a4b/?app=1lmbp4"
@@ -13463,8 +13463,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 26.28,
-        "retailPrice": 65.92,
+        "price": 26.27,
+        "retailPrice": 65.9,
         "savings": 60,
         "currency": "EUR",
         "url": "https://itad.link/0197409f-ca45-7285-a069-505974cafb80/?app=1lmbp4"
@@ -13671,8 +13671,8 @@
         "uid": "itad_64",
         "shopId": 64,
         "shopName": "WinGameStore",
-        "price": 38.58,
-        "retailPrice": 46.04,
+        "price": 38.59,
+        "retailPrice": 46.05,
         "savings": 16,
         "currency": "EUR",
         "url": "https://itad.link/019efff0-9565-7238-b63f-a383da26d3b9/?app=1lmbp4"
@@ -13721,8 +13721,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 43.15,
-        "retailPrice": 53.94,
+        "price": 43.14,
+        "retailPrice": 53.93,
         "savings": 20,
         "currency": "EUR",
         "url": "https://itad.link/019eff3a-2d25-70ca-ae68-55cad90a7f46/?app=1lmbp4"
@@ -13910,7 +13910,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 16.29,
-        "retailPrice": 20.37,
+        "retailPrice": 20.36,
         "savings": 20,
         "currency": "EUR",
         "url": "https://itad.link/019aff2d-7826-719d-ad9e-1033970859b9/?app=1lmbp4"
@@ -13997,7 +13997,7 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 33.15,
-    "retailPrice": 36.83,
+    "retailPrice": 36.84,
     "discount": 10,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -14006,7 +14006,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 33.15,
-        "retailPrice": 36.83,
+        "retailPrice": 36.84,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019ce2eb-d6e3-708f-9cba-f000132f67d3/?app=1lmbp4"
@@ -14046,7 +14046,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 36.67,
-        "retailPrice": 40.75,
+        "retailPrice": 40.74,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019ce2eb-8199-73af-ab64-3cd87f9ee163/?app=1lmbp4"
@@ -14224,7 +14224,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 28.76,
-        "retailPrice": 32.07,
+        "retailPrice": 32.06,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-cfed-709f-b218-dbda6bfa9eb1/?app=1lmbp4"
@@ -14348,16 +14348,6 @@
     "bestStore": "WinGameStore",
     "deals": [
       {
-        "uid": "itad_6",
-        "shopId": 6,
-        "shopName": "Fanatical",
-        "price": 42.34,
-        "retailPrice": 69.99,
-        "savings": 40,
-        "currency": "EUR",
-        "url": "https://itad.link/01971760-1377-713c-9761-1b7a5ac8fdca/?app=1lmbp4"
-      },
-      {
         "uid": "itad_36",
         "shopId": 36,
         "shopName": "GreenManGaming",
@@ -14366,26 +14356,6 @@
         "savings": 33,
         "currency": "EUR",
         "url": "https://itad.link/0195056c-89d1-70de-a053-a5f5fc7e6de7/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_42",
-        "shopId": 42,
-        "shopName": "IndieGala Store",
-        "price": 46.89,
-        "retailPrice": 69.99,
-        "savings": 33,
-        "currency": "EUR",
-        "url": "https://itad.link/01971b68-75e8-732b-92ff-123d35c0b666/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_2",
-        "shopId": 2,
-        "shopName": "AllYouPlay",
-        "price": 46.89,
-        "retailPrice": 69.99,
-        "savings": 33,
-        "currency": "EUR",
-        "url": "https://itad.link/01971720-daee-725d-a33d-c5b960d2d05f/?app=1lmbp4"
       },
       {
         "uid": "itad_64",
@@ -14421,11 +14391,21 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 64.73,
-        "retailPrice": 71.92,
+        "price": 64.71,
+        "retailPrice": 71.91,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/01971732-0988-713c-8e25-401cce2d9a6a/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_20",
+        "shopId": 20,
+        "shopName": "GameBillet",
+        "price": 65.79,
+        "retailPrice": 69.99,
+        "savings": 6,
+        "currency": "EUR",
+        "url": "https://itad.link/019716b1-e80b-7252-b94f-5166ca6a18ca/?app=1lmbp4"
       },
       {
         "uid": "itad_16",
@@ -14448,14 +14428,14 @@
         "url": "https://itad.link/01971756-f3d4-725c-94f9-46acab44e3d2/?app=1lmbp4"
       },
       {
-        "uid": "itad_20",
-        "shopId": 20,
-        "shopName": "GameBillet",
+        "uid": "itad_6",
+        "shopId": 6,
+        "shopName": "Fanatical",
         "price": 69.99,
         "retailPrice": 69.99,
         "savings": 0,
         "currency": "EUR",
-        "url": "https://itad.link/019716b1-e80b-7252-b94f-5166ca6a18ca/?app=1lmbp4"
+        "url": "https://itad.link/01971760-1377-713c-9761-1b7a5ac8fdca/?app=1lmbp4"
       },
       {
         "uid": "itad_37",
@@ -14486,6 +14466,26 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/01976104-aec3-71f9-946c-43840ef27825/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_42",
+        "shopId": 42,
+        "shopName": "IndieGala Store",
+        "price": 69.99,
+        "retailPrice": 69.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01971b68-75e8-732b-92ff-123d35c0b666/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_2",
+        "shopId": 2,
+        "shopName": "AllYouPlay",
+        "price": 69.99,
+        "retailPrice": 69.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01971720-daee-725d-a33d-c5b960d2d05f/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -14511,7 +14511,7 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 58.02,
-    "retailPrice": 64.46,
+    "retailPrice": 64.47,
     "discount": 10,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -14520,7 +14520,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 58.02,
-        "retailPrice": 64.46,
+        "retailPrice": 64.47,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019ea76d-a421-7111-a6b2-a8b6d7e14e8b/?app=1lmbp4"
@@ -14569,8 +14569,8 @@
         "uid": "itad_64",
         "shopId": 64,
         "shopName": "WinGameStore",
-        "price": 64.46,
-        "retailPrice": 64.46,
+        "price": 64.47,
+        "retailPrice": 64.47,
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/019ff180-d0b8-7314-bc97-094c53263cbd/?app=1lmbp4"
@@ -14619,8 +14619,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 70.12,
-        "retailPrice": 77.92,
+        "price": 70.11,
+        "retailPrice": 77.9,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019ea780-21f5-739d-b914-8710f53544c2/?app=1lmbp4"
@@ -15010,8 +15010,8 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 49.91,
-    "retailPrice": 64.46,
+    "salePrice": 49.92,
+    "retailPrice": 64.47,
     "discount": 23,
     "bestStore": "WinGameStore",
     "deals": [
@@ -15019,8 +15019,8 @@
         "uid": "itad_64",
         "shopId": 64,
         "shopName": "WinGameStore",
-        "price": 49.91,
-        "retailPrice": 64.46,
+        "price": 49.92,
+        "retailPrice": 64.47,
         "savings": 23,
         "currency": "EUR",
         "url": "https://itad.link/019dd535-e0aa-724a-a025-b5e298bb8f84/?app=1lmbp4"
@@ -15059,8 +15059,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 50.94,
-        "retailPrice": 71.92,
+        "price": 50.93,
+        "retailPrice": 71.91,
         "savings": 29,
         "currency": "EUR",
         "url": "https://itad.link/019dd4fc-e345-70d8-9e72-524f7cebdbf5/?app=1lmbp4"
@@ -15305,7 +15305,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 26.96,
-        "retailPrice": 29.96,
+        "retailPrice": 29.95,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-89be-73a2-b60a-0b6b15b52467/?app=1lmbp4"
@@ -15414,20 +15414,10 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 43.56,
-    "retailPrice": 46.04,
+    "retailPrice": 46.05,
     "discount": 5,
     "bestStore": "WinGameStore",
     "deals": [
-      {
-        "uid": "itad_6",
-        "shopId": 6,
-        "shopName": "Fanatical",
-        "price": 30.24,
-        "retailPrice": 49.99,
-        "savings": 40,
-        "currency": "EUR",
-        "url": "https://itad.link/01948e8c-246d-7218-a4a7-f77248b10ba9/?app=1lmbp4"
-      },
       {
         "uid": "itad_36",
         "shopId": 36,
@@ -15439,31 +15429,11 @@
         "url": "https://itad.link/0193dedd-03b1-7252-bfd6-b44363e40ab4/?app=1lmbp4"
       },
       {
-        "uid": "itad_42",
-        "shopId": 42,
-        "shopName": "IndieGala Store",
-        "price": 33.49,
-        "retailPrice": 49.99,
-        "savings": 33,
-        "currency": "EUR",
-        "url": "https://itad.link/0194a782-f5e6-7326-8779-8443efb5f084/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_2",
-        "shopId": 2,
-        "shopName": "AllYouPlay",
-        "price": 33.49,
-        "retailPrice": 49.99,
-        "savings": 33,
-        "currency": "EUR",
-        "url": "https://itad.link/01948e8e-d75a-7075-bdaa-5791dc065e29/?app=1lmbp4"
-      },
-      {
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 43.15,
-        "retailPrice": 47.94,
+        "price": 43.14,
+        "retailPrice": 47.93,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/01948e7a-1cc6-7210-9a46-5f29e81638cb/?app=1lmbp4"
@@ -15473,7 +15443,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 43.56,
-        "retailPrice": 46.04,
+        "retailPrice": 46.05,
         "savings": 5,
         "currency": "EUR",
         "url": "https://itad.link/01a044c3-bd11-7196-9279-b194f8f8d996/?app=1lmbp4"
@@ -15499,6 +15469,16 @@
         "url": "https://itad.link/01948e7a-4758-70fa-ba97-b00da82afa86/?app=1lmbp4"
       },
       {
+        "uid": "itad_20",
+        "shopId": 20,
+        "shopName": "GameBillet",
+        "price": 46.99,
+        "retailPrice": 49.99,
+        "savings": 6,
+        "currency": "EUR",
+        "url": "https://itad.link/0194acf2-744e-7307-b262-538fc986ae4e/?app=1lmbp4"
+      },
+      {
         "uid": "itad_16",
         "shopId": 16,
         "shopName": "Epic Game Store",
@@ -15517,16 +15497,6 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/01948e8d-d7df-7204-b944-b6da82158dbb/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_20",
-        "shopId": 20,
-        "shopName": "GameBillet",
-        "price": 49.99,
-        "retailPrice": 49.99,
-        "savings": 0,
-        "currency": "EUR",
-        "url": "https://itad.link/0194acf2-744e-7307-b262-538fc986ae4e/?app=1lmbp4"
       },
       {
         "uid": "itad_37",
@@ -15557,6 +15527,36 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/0195fc9b-2cc3-7237-80db-397889ee27e7/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_2",
+        "shopId": 2,
+        "shopName": "AllYouPlay",
+        "price": 49.99,
+        "retailPrice": 49.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01948e8e-d75a-7075-bdaa-5791dc065e29/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_42",
+        "shopId": 42,
+        "shopName": "IndieGala Store",
+        "price": 49.99,
+        "retailPrice": 49.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/0194a782-f5e6-7326-8779-8443efb5f084/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_6",
+        "shopId": 6,
+        "shopName": "Fanatical",
+        "price": 49.99,
+        "retailPrice": 49.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01948e8c-246d-7218-a4a7-f77248b10ba9/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -15582,30 +15582,10 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 51.11,
-    "retailPrice": 55.25,
+    "retailPrice": 55.26,
     "discount": 8,
     "bestStore": "WinGameStore",
     "deals": [
-      {
-        "uid": "itad_6",
-        "shopId": 6,
-        "shopName": "Fanatical",
-        "price": 26.99,
-        "retailPrice": 59.99,
-        "savings": 55,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-89c4-71dd-b17f-8af97701ef55/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_42",
-        "shopId": 42,
-        "shopName": "IndieGala Store",
-        "price": 29.99,
-        "retailPrice": 59.99,
-        "savings": 50,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9585-24ac-725c-8f34-1d7634dbdb71/?app=1lmbp4"
-      },
       {
         "uid": "itad_36",
         "shopId": 36,
@@ -15615,16 +15595,6 @@
         "savings": 50,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-89c4-71dd-b17f-8af96e2b48b2/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_20",
-        "shopId": 20,
-        "shopName": "GameBillet",
-        "price": 30,
-        "retailPrice": 59.99,
-        "savings": 50,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-89c4-71dd-b17f-8af97532c59c/?app=1lmbp4"
       },
       {
         "uid": "itad_2",
@@ -15641,7 +15611,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 49.73,
-        "retailPrice": 55.25,
+        "retailPrice": 55.26,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-89c4-71dd-b17f-8af97153f049/?app=1lmbp4"
@@ -15651,7 +15621,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 51.11,
-        "retailPrice": 55.25,
+        "retailPrice": 55.26,
         "savings": 8,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-89c4-71dd-b17f-8af97fc9d3b5/?app=1lmbp4"
@@ -15660,8 +15630,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 53.94,
-        "retailPrice": 59.93,
+        "price": 53.93,
+        "retailPrice": 59.92,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-89c4-71dd-b17f-8af9701dc493/?app=1lmbp4"
@@ -15685,6 +15655,16 @@
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-89c4-71dd-b17f-8af96fc068b8/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_20",
+        "shopId": 20,
+        "shopName": "GameBillet",
+        "price": 56.39,
+        "retailPrice": 59.99,
+        "savings": 6,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-89c4-71dd-b17f-8af97532c59c/?app=1lmbp4"
       },
       {
         "uid": "itad_25",
@@ -15745,6 +15725,26 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-89c4-71dd-b17f-8af971c0390c/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_42",
+        "shopId": 42,
+        "shopName": "IndieGala Store",
+        "price": 59.99,
+        "retailPrice": 59.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9585-24ac-725c-8f34-1d7634dbdb71/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_6",
+        "shopId": 6,
+        "shopName": "Fanatical",
+        "price": 59.99,
+        "retailPrice": 59.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-89c4-71dd-b17f-8af97701ef55/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -15961,8 +15961,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 64.73,
-        "retailPrice": 71.92,
+        "price": 64.71,
+        "retailPrice": 71.91,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/0197643e-af9a-724a-8ad0-db7937b23f7e/?app=1lmbp4"
@@ -16328,7 +16328,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 26.96,
-        "retailPrice": 29.96,
+        "retailPrice": 29.95,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/019d4eb7-abc3-7273-be92-192924527ccf/?app=1lmbp4"
@@ -16519,8 +16519,8 @@
         "uid": "itad_64",
         "shopId": 64,
         "shopName": "WinGameStore",
-        "price": 36.83,
-        "retailPrice": 36.83,
+        "price": 36.84,
+        "retailPrice": 36.84,
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/01a136a3-eb2a-7364-89c8-73a1722833d0/?app=1lmbp4"
@@ -16934,7 +16934,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 26.96,
-        "retailPrice": 29.96,
+        "retailPrice": 29.95,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018dd311-1790-70aa-b22c-ba0c81681556/?app=1lmbp4"
@@ -16944,7 +16944,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 26.96,
-        "retailPrice": 29.96,
+        "retailPrice": 29.95,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-f73f-7287-874d-6e6016497d0e/?app=1lmbp4"
@@ -17034,7 +17034,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 33.15,
-        "retailPrice": 36.83,
+        "retailPrice": 36.84,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018dd311-282c-714a-a11f-ac4af3f3ab87/?app=1lmbp4"
@@ -17044,7 +17044,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 33.15,
-        "retailPrice": 36.83,
+        "retailPrice": 36.84,
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-f73f-7287-874d-6e60176e1296/?app=1lmbp4"
@@ -17092,7 +17092,7 @@
         "shopId": 26,
         "shopName": "GamesPlanet UK",
         "price": 5,
-        "retailPrice": 19.16,
+        "retailPrice": 19.15,
         "savings": 74,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-f758-7278-9f52-2a482f020d04/?app=1lmbp4"
@@ -17241,7 +17241,7 @@
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 26.7,
-    "retailPrice": 46.04,
+    "retailPrice": 46.05,
     "discount": 42,
     "bestStore": "GamesPlanet US",
     "deals": [
@@ -17250,7 +17250,7 @@
         "shopId": 29,
         "shopName": "GamesPlanet US",
         "price": 26.7,
-        "retailPrice": 46.04,
+        "retailPrice": 46.05,
         "savings": 42,
         "currency": "EUR",
         "url": "https://itad.link/01968748-c4a8-7088-9517-5e78a50bc21a/?app=1lmbp4"
@@ -17260,7 +17260,7 @@
         "shopId": 64,
         "shopName": "WinGameStore",
         "price": 27.16,
-        "retailPrice": 46.04,
+        "retailPrice": 46.05,
         "savings": 41,
         "currency": "EUR",
         "url": "https://itad.link/019687a5-4487-70cf-b1da-405514b37012/?app=1lmbp4"
@@ -17309,8 +17309,8 @@
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
-        "price": 31.16,
-        "retailPrice": 53.94,
+        "price": 31.15,
+        "retailPrice": 53.93,
         "savings": 42,
         "currency": "EUR",
         "url": "https://itad.link/01968748-9d49-731c-9898-7ea6bc30414a/?app=1lmbp4"
