@@ -24633,5 +24633,40 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1796500425341",
+    "title": "VINCIT",
+    "thumb": "https://assets.isthereanydeal.com/0198ce03-5a3c-73f6-ac9a-fb3e509f503a/banner400.jpg?t=1793486721",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "0198ce03-5a3c-73f6-ac9a-fb3e509f503a",
+    "cheapsharkId": null,
+    "selectedStoreId": "cs_7",
+    "ownedPlatform": "",
+    "released": false,
+    "releaseDate": "TBA",
+    "releaseDateISO": null,
+    "releaseNote": "TBA",
+    "manualReleaseOverride": false,
+    "currency": "USD",
+    "salePrice": 2.39,
+    "retailPrice": 5.99,
+    "discount": 60,
+    "bestStore": "GOG",
+    "deals": [
+      {
+        "storeID": "7",
+        "dealID": "2%2B%2Fq8fsMYkZgszOtbxlAEviqwrKZ%2F451bXpl8Ef9tpM%3D",
+        "price": "2.39",
+        "retailPrice": "5.99",
+        "savings": "60.100167"
+      }
+    ],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
