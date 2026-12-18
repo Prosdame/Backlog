@@ -25653,5 +25653,32 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1797600975771",
+    "title": "The Witcher 4",
+    "thumb": "https://assets.isthereanydeal.com/01a262b9-0b42-7040-abad-dd20e5c1b4cb/banner400.jpg?t=1797002127",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "01a262b9-0b42-7040-abad-dd20e5c1b4cb",
+    "cheapsharkId": null,
+    "selectedStoreId": null,
+    "ownedPlatform": "",
+    "released": false,
+    "releaseDate": "TBA",
+    "releaseDateISO": null,
+    "releaseNote": "TBA",
+    "manualReleaseOverride": false,
+    "currency": "EUR",
+    "salePrice": null,
+    "retailPrice": null,
+    "discount": 0,
+    "bestStore": "",
+    "deals": [],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
