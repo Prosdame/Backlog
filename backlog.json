@@ -25865,5 +25865,32 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1797601178979",
+    "title": "Ace Attorney: Next Chapter",
+    "thumb": "https://assets.isthereanydeal.com/01a26439-9bda-7076-b035-3a52d6b5e997/banner400.jpg?t=1796990717",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "01a26439-9bda-7076-b035-3a52d6b5e997",
+    "cheapsharkId": null,
+    "selectedStoreId": null,
+    "ownedPlatform": "",
+    "released": false,
+    "releaseDate": "TBA",
+    "releaseDateISO": null,
+    "releaseNote": "TBA",
+    "manualReleaseOverride": false,
+    "currency": "EUR",
+    "salePrice": null,
+    "retailPrice": null,
+    "discount": 0,
+    "bestStore": "",
+    "deals": [],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
