@@ -25570,5 +25570,32 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1797600940210",
+    "title": "bioshock memento mori",
+    "thumb": null,
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": null,
+    "cheapsharkId": null,
+    "selectedStoreId": null,
+    "ownedPlatform": "",
+    "released": false,
+    "releaseDate": "TBA",
+    "releaseDateISO": null,
+    "releaseNote": "TBA",
+    "manualReleaseOverride": false,
+    "currency": "EUR",
+    "salePrice": null,
+    "retailPrice": null,
+    "discount": 0,
+    "bestStore": "",
+    "deals": [],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
