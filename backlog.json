@@ -25838,5 +25838,32 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1797601157133",
+    "title": "ARMORED CORE PRISONER'S VIGIL",
+    "thumb": "https://assets.isthereanydeal.com/01a26326-f7fb-73ad-9c39-1dfc37301cd2/banner400.jpg?t=1797563109",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "01a26326-f7fb-73ad-9c39-1dfc37301cd2",
+    "cheapsharkId": null,
+    "selectedStoreId": null,
+    "ownedPlatform": "",
+    "released": false,
+    "releaseDate": "31 dic 2027",
+    "releaseDateISO": "2027-12-31",
+    "releaseNote": "31 dic 2027",
+    "manualReleaseOverride": false,
+    "currency": "EUR",
+    "salePrice": null,
+    "retailPrice": null,
+    "discount": 0,
+    "bestStore": "",
+    "deals": [],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
