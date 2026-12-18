@@ -25776,5 +25776,32 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1797601126609",
+    "title": "Back 4 Blood 2",
+    "thumb": "https://assets.isthereanydeal.com/01a26334-89ff-7294-9f2a-f972ad964f17/banner400.jpg?t=1797557142",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "01a26334-89ff-7294-9f2a-f972ad964f17",
+    "cheapsharkId": null,
+    "selectedStoreId": null,
+    "ownedPlatform": "",
+    "released": false,
+    "releaseDate": "27 mag 2027",
+    "releaseDateISO": "2027-05-27",
+    "releaseNote": "27 mag 2027",
+    "manualReleaseOverride": false,
+    "currency": "EUR",
+    "salePrice": null,
+    "retailPrice": null,
+    "discount": 0,
+    "bestStore": "",
+    "deals": [],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
