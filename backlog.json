@@ -25597,5 +25597,61 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1797600956204",
+    "title": "BioShock",
+    "thumb": "https://assets.isthereanydeal.com/01a262b9-0b36-7358-83db-8aed763a9800/banner400.jpg?t=1797288949",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "01a262b9-0b36-7358-83db-8aed763a9800",
+    "cheapsharkId": null,
+    "selectedStoreId": "cs_23",
+    "ownedPlatform": "",
+    "released": false,
+    "releaseDate": "31 dic 2028",
+    "releaseDateISO": "2028-12-31",
+    "releaseNote": "31 dic 2028",
+    "manualReleaseOverride": false,
+    "currency": "USD",
+    "salePrice": 3.35,
+    "retailPrice": 19.99,
+    "discount": 83,
+    "bestStore": "GameBillet",
+    "deals": [
+      {
+        "storeID": "23",
+        "dealID": "et8hm7BwoAPZnyJpSAAehTMKS7M1aPlbLKSZDWmUtEo%3D",
+        "price": "3.35",
+        "retailPrice": "19.99",
+        "savings": "83.241621"
+      },
+      {
+        "storeID": "27",
+        "dealID": "sih7CO1qZ1vUrVB%2BuKVccW82zOPd37fOjCi07Y5ip4k%3D",
+        "price": "3.92",
+        "retailPrice": "19.99",
+        "savings": "80.390195"
+      },
+      {
+        "storeID": "2",
+        "dealID": "DlT5IxXbqt4KI7VAOZVcrt1u%2BS9qYZQ16IY4cory4Cg%3D",
+        "price": "4.00",
+        "retailPrice": "19.99",
+        "savings": "79.989995"
+      },
+      {
+        "storeID": "30",
+        "dealID": "skI63%2BeyPLLEkSKijXOMlOPOB%2FbImS7TMzSRfvfG%2BU8%3D",
+        "price": "19.99",
+        "retailPrice": "19.99",
+        "savings": "0.000000"
+      }
+    ],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
