@@ -25438,5 +25438,40 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1797600882280",
+    "title": "TankRat",
+    "thumb": "https://assets.isthereanydeal.com/019b1012-c758-722e-9c40-c1e43589d3bd/banner400.jpg?t=1796964036",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "019b1012-c758-722e-9c40-c1e43589d3bd",
+    "cheapsharkId": null,
+    "selectedStoreId": "cs_3",
+    "ownedPlatform": "",
+    "released": true,
+    "releaseDate": "11 dic 2024",
+    "releaseDateISO": "2024-12-11",
+    "releaseNote": "",
+    "manualReleaseOverride": false,
+    "currency": "USD",
+    "salePrice": 99.99,
+    "retailPrice": 99.99,
+    "discount": 0,
+    "bestStore": "GreenManGaming",
+    "deals": [
+      {
+        "storeID": "3",
+        "dealID": "%2BQviaqT2IDADfQmaRubnfFOW9qPRSC9wXiVwkvVwOGc%3D",
+        "price": "99.99",
+        "retailPrice": "99.99",
+        "savings": "0.000000"
+      }
+    ],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
