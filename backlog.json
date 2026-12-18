@@ -25327,5 +25327,89 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1797600862871",
+    "title": "Windblown",
+    "thumb": "https://assets.isthereanydeal.com/018d937f-79bd-73aa-8546-5b4cc7e8fdba/banner400.jpg?t=1797001525",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "018d937f-79bd-73aa-8546-5b4cc7e8fdba",
+    "cheapsharkId": null,
+    "selectedStoreId": "cs_23",
+    "ownedPlatform": "",
+    "released": true,
+    "releaseDate": "24 ott 2024",
+    "releaseDateISO": "2024-10-24",
+    "releaseNote": "",
+    "manualReleaseOverride": false,
+    "currency": "USD",
+    "salePrice": 15.54,
+    "retailPrice": 24.99,
+    "discount": 38,
+    "bestStore": "GameBillet",
+    "deals": [
+      {
+        "storeID": "23",
+        "dealID": "YPuMrldr2r74FBcrwDNpz0NDdz9UlwgsMjiIStTDC98%3D",
+        "price": "15.54",
+        "retailPrice": "24.99",
+        "savings": "37.815126"
+      },
+      {
+        "storeID": "30",
+        "dealID": "HDOiuiVsKvQatdq6LZEplH1miYuZf9eZ2n4XX6X18Ms%3D",
+        "price": "15.58",
+        "retailPrice": "24.99",
+        "savings": "37.655062"
+      },
+      {
+        "storeID": "15",
+        "dealID": "K2QbpEmWibD2V6FhZi2fikRF3WLcbUjsbgjJJMq0ehM%3D",
+        "price": "15.74",
+        "retailPrice": "24.99",
+        "savings": "37.014806"
+      },
+      {
+        "storeID": "27",
+        "dealID": "uN9CRY6bigXNnQeFEiz8cTLvvgPssxC8eOGktM2pc6I%3D",
+        "price": "16.40",
+        "retailPrice": "24.99",
+        "savings": "34.373749"
+      },
+      {
+        "storeID": "1",
+        "dealID": "ZQyzO1hJ%2B%2F1QA3Cy6yo2KSNqN6drUlrg8C8UuCXqvMs%3D",
+        "price": "17.49",
+        "retailPrice": "24.99",
+        "savings": "30.012005"
+      },
+      {
+        "storeID": "2",
+        "dealID": "Dcbj20UqCiVo5WE%2FTO51PAkoT2%2Fqi9eKyDGN5pjOVIY%3D",
+        "price": "17.49",
+        "retailPrice": "24.99",
+        "savings": "30.012005"
+      },
+      {
+        "storeID": "32",
+        "dealID": "rftBbjYsKeFxPfvNsIf6IqicUiRrWz7TJZF3cEhBTKE%3D",
+        "price": "24.99",
+        "retailPrice": "24.99",
+        "savings": "0.000000"
+      },
+      {
+        "storeID": "21",
+        "dealID": "A0rhNov3pNkAN3fYPAcmHqJELm1FYCwmjv4NesEXbSQ%3D",
+        "price": "24.99",
+        "retailPrice": "24.99",
+        "savings": "0.000000"
+      }
+    ],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
