@@ -25273,5 +25273,32 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1797600789995",
+    "title": "Besiege Together",
+    "thumb": "https://assets.isthereanydeal.com/01a26274-627a-70f1-be4c-9458f390c60c/banner400.jpg?t=1796953820",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "01a26274-627a-70f1-be4c-9458f390c60c",
+    "cheapsharkId": null,
+    "selectedStoreId": null,
+    "ownedPlatform": "",
+    "released": false,
+    "releaseDate": "TBA",
+    "releaseDateISO": null,
+    "releaseNote": "TBA",
+    "manualReleaseOverride": false,
+    "currency": "EUR",
+    "salePrice": null,
+    "retailPrice": null,
+    "discount": 0,
+    "bestStore": "",
+    "deals": [],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
