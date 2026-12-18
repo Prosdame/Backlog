@@ -25411,5 +25411,32 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1797600869959",
+    "title": "NAUTUS",
+    "thumb": "https://assets.isthereanydeal.com/019ffb51-1c45-7135-ac04-62a060df288e/banner400.jpg?t=1797438616",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "019ffb51-1c45-7135-ac04-62a060df288e",
+    "cheapsharkId": null,
+    "selectedStoreId": null,
+    "ownedPlatform": "",
+    "released": false,
+    "releaseDate": "11 mar 2027",
+    "releaseDateISO": "2027-03-11",
+    "releaseNote": "11 mar 2027",
+    "manualReleaseOverride": false,
+    "currency": "EUR",
+    "salePrice": null,
+    "retailPrice": null,
+    "discount": 0,
+    "bestStore": "",
+    "deals": [],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
