@@ -25749,5 +25749,32 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1797601020909",
+    "title": "LUFONA: Lior's Nocturne",
+    "thumb": "https://assets.isthereanydeal.com/01a2629d-aa5e-714a-a2ff-ba316a56c3b2/banner400.jpg?t=1796955918",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "01a2629d-aa5e-714a-a2ff-ba316a56c3b2",
+    "cheapsharkId": null,
+    "selectedStoreId": null,
+    "ownedPlatform": "",
+    "released": false,
+    "releaseDate": "31 dic 2027",
+    "releaseDateISO": "2027-12-31",
+    "releaseNote": "31 dic 2027",
+    "manualReleaseOverride": false,
+    "currency": "EUR",
+    "salePrice": null,
+    "retailPrice": null,
+    "discount": 0,
+    "bestStore": "",
+    "deals": [],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
