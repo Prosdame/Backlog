@@ -25680,5 +25680,47 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1797600983963",
+    "title": "Witchfire",
+    "thumb": "https://assets.isthereanydeal.com/018d937f-4665-70e4-9df6-9075f7dd9b8b/banner400.jpg?t=1797009029",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "018d937f-4665-70e4-9df6-9075f7dd9b8b",
+    "cheapsharkId": null,
+    "selectedStoreId": "cs_25",
+    "ownedPlatform": "",
+    "released": true,
+    "releaseDate": "20 set 2023",
+    "releaseDateISO": "2023-09-20",
+    "releaseNote": "",
+    "manualReleaseOverride": false,
+    "currency": "USD",
+    "salePrice": 27.99,
+    "retailPrice": 39.99,
+    "discount": 30,
+    "bestStore": "Epic Games Store",
+    "deals": [
+      {
+        "storeID": "1",
+        "dealID": "6sNGEviDz4QJje0gJfde%2B4oqYGAO6AEMZH9MG3JKvRY%3D",
+        "price": "27.99",
+        "retailPrice": "39.99",
+        "savings": "30.007502"
+      },
+      {
+        "storeID": "25",
+        "dealID": "kF9TuYpjw%2BJE2oVq67JGifaFQGQBCbjWFhW2azCLbSM%3D",
+        "price": "27.99",
+        "retailPrice": "39.99",
+        "savings": "30.007502"
+      }
+    ],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
