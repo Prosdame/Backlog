@@ -1705,9 +1705,9 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 38.93,
+    "salePrice": 38.48,
     "retailPrice": 54.99,
-    "discount": 29,
+    "discount": 30,
     "bestStore": "Playsum",
     "deals": [
       {
@@ -1741,6 +1741,16 @@
         "url": "https://itad.link/019f66a7-bd80-70ca-b7de-f32519e84631/?app=1lmbp4"
       },
       {
+        "uid": "itad_70",
+        "shopId": 70,
+        "shopName": "Playsum",
+        "price": 38.48,
+        "retailPrice": 54.99,
+        "savings": 30,
+        "currency": "EUR",
+        "url": "https://itad.link/019fa8bf-c414-7162-8b00-fb6142c75a38/?app=1lmbp4"
+      },
+      {
         "uid": "itad_48",
         "shopId": 48,
         "shopName": "Microsoft Store",
@@ -1769,16 +1779,6 @@
         "savings": 30,
         "currency": "EUR",
         "url": "https://itad.link/019fca12-425a-72fa-88e8-5076f82e746d/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_70",
-        "shopId": 70,
-        "shopName": "Playsum",
-        "price": 38.93,
-        "retailPrice": 54.99,
-        "savings": 29,
-        "currency": "EUR",
-        "url": "https://itad.link/019fa8bf-c414-7162-8b00-fb6142c75a38/?app=1lmbp4"
       },
       {
         "uid": "itad_29",
@@ -2811,16 +2811,6 @@
         "url": "https://itad.link/019c0ab7-9893-70dc-8db1-4303644d9455/?app=1lmbp4"
       },
       {
-        "uid": "itad_70",
-        "shopId": 70,
-        "shopName": "Playsum",
-        "price": 18.47,
-        "retailPrice": 29.99,
-        "savings": 38,
-        "currency": "EUR",
-        "url": "https://itad.link/019c0af6-d40b-739c-853b-a51516e8ff20/?app=1lmbp4"
-      },
-      {
         "uid": "itad_61",
         "shopId": 61,
         "shopName": "Steam",
@@ -2979,6 +2969,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/019c0aee-f23e-733a-9623-17eccf38685c/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_70",
+        "shopId": 70,
+        "shopName": "Playsum",
+        "price": 29.99,
+        "retailPrice": 29.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/019c0af6-d40b-739c-853b-a51516e8ff20/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -4716,7 +4716,7 @@
   {
     "id": "1795811629583_w_46",
     "title": "Dying Light 2 Stay Human - Reloaded Edition",
-    "thumb": "https://assets.isthereanydeal.com/018dd0ec-ce78-7205-887b-cfc7b259ae00/banner400.jpg?t=1797522915",
+    "thumb": "https://assets.isthereanydeal.com/018dd0ec-ce78-7205-887b-cfc7b259ae00/banner400.jpg?t=1797653414",
     "category": "wishlist",
     "hype": false,
     "steamAppId": "534380",
@@ -5707,11 +5707,11 @@
         "uid": "itad_77",
         "shopId": 77,
         "shopName": "Muve",
-        "price": 52.9,
-        "retailPrice": 52.9,
+        "price": 62.9,
+        "retailPrice": 62.9,
         "savings": 0,
         "currency": "EUR",
-        "url": "https://itad.link/01a11b03-fc54-717d-96fa-6393e7678dd8/?app=1lmbp4"
+        "url": "https://itad.link/01a11b03-fc52-7227-865c-4eeedcce07f7/?app=1lmbp4"
       },
       {
         "uid": "itad_77",
@@ -5721,7 +5721,7 @@
         "retailPrice": 62.9,
         "savings": 0,
         "currency": "EUR",
-        "url": "https://itad.link/01a11b03-fc52-7227-865c-4eeedcce07f7/?app=1lmbp4"
+        "url": "https://itad.link/01a11b03-fc54-717d-96fa-6393e7678dd8/?app=1lmbp4"
       },
       {
         "uid": "itad_27",
@@ -5998,16 +5998,6 @@
         "url": "https://itad.link/018d9386-6bc6-7044-adf9-b577586d12e3/?app=1lmbp4"
       },
       {
-        "uid": "itad_78",
-        "shopId": 78,
-        "shopName": "Zapagames",
-        "price": 7.49,
-        "retailPrice": 14.99,
-        "savings": 50,
-        "currency": "EUR",
-        "url": "https://itad.link/01a08df7-c6ac-72f9-a979-0dbcc4e264fb/?app=1lmbp4"
-      },
-      {
         "uid": "itad_20",
         "shopId": 20,
         "shopName": "GameBillet",
@@ -6046,6 +6036,16 @@
         "savings": 50,
         "currency": "EUR",
         "url": "https://itad.link/01a1f922-e4db-72b2-8d45-299ea85889c9/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_78",
+        "shopId": 78,
+        "shopName": "Zapagames",
+        "price": 7.5,
+        "retailPrice": 14.99,
+        "savings": 50,
+        "currency": "EUR",
+        "url": "https://itad.link/01a08df7-c6ac-72f9-a979-0dbcc4e264fb/?app=1lmbp4"
       },
       {
         "uid": "itad_42",
@@ -6992,6 +6992,16 @@
         "url": "https://itad.link/018e3da3-ea02-70b1-89f3-7701387b55d5/?app=1lmbp4"
       },
       {
+        "uid": "itad_70",
+        "shopId": 70,
+        "shopName": "Playsum",
+        "price": 9.09,
+        "retailPrice": 38.99,
+        "savings": 77,
+        "currency": "EUR",
+        "url": "https://itad.link/019e2691-d840-72c7-936f-0de141455368/?app=1lmbp4"
+      },
+      {
         "uid": "itad_61",
         "shopId": 61,
         "shopName": "Steam",
@@ -7000,16 +7010,6 @@
         "savings": 75,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-74dd-7068-9aeb-2be20c76e22f/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_70",
-        "shopId": 70,
-        "shopName": "Playsum",
-        "price": 9.2,
-        "retailPrice": 38.99,
-        "savings": 76,
-        "currency": "EUR",
-        "url": "https://itad.link/019e2691-d840-72c7-936f-0de141455368/?app=1lmbp4"
       },
       {
         "uid": "itad_73",
@@ -8536,6 +8536,16 @@
         "url": "https://itad.link/019d1591-66f4-724a-b327-c461e705021c/?app=1lmbp4"
       },
       {
+        "uid": "itad_70",
+        "shopId": 70,
+        "shopName": "Playsum",
+        "price": 39.18,
+        "retailPrice": 69.99,
+        "savings": 44,
+        "currency": "EUR",
+        "url": "https://itad.link/01a11204-b3b3-718c-aec7-4e1fed9cb430/?app=1lmbp4"
+      },
+      {
         "uid": "itad_64",
         "shopId": 64,
         "shopName": "WinGameStore",
@@ -8544,16 +8554,6 @@
         "savings": 40,
         "currency": "EUR",
         "url": "https://itad.link/019bfbad-8a13-72ed-b3b9-36956287f3eb/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_70",
-        "shopId": 70,
-        "shopName": "Playsum",
-        "price": 39.64,
-        "retailPrice": 69.99,
-        "savings": 43,
-        "currency": "EUR",
-        "url": "https://itad.link/01a11204-b3b3-718c-aec7-4e1fed9cb430/?app=1lmbp4"
       },
       {
         "uid": "itad_26",
@@ -8606,6 +8606,16 @@
         "url": "https://itad.link/019f16d6-5cb9-73f2-81cc-736554861482/?app=1lmbp4"
       },
       {
+        "uid": "itad_78",
+        "shopId": 78,
+        "shopName": "Zapagames",
+        "price": 41.99,
+        "retailPrice": 69.99,
+        "savings": 40,
+        "currency": "EUR",
+        "url": "https://itad.link/01a08df7-e2b8-72be-99e6-89a67495a3a6/?app=1lmbp4"
+      },
+      {
         "uid": "itad_24",
         "shopId": 24,
         "shopName": "GamersGate",
@@ -8644,16 +8654,6 @@
         "savings": 40,
         "currency": "EUR",
         "url": "https://itad.link/019e50b0-49e9-7090-bf8d-2f95f80b90f3/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_78",
-        "shopId": 78,
-        "shopName": "Zapagames",
-        "price": 42,
-        "retailPrice": 69.99,
-        "savings": 40,
-        "currency": "EUR",
-        "url": "https://itad.link/01a08df7-e2b8-72be-99e6-89a67495a3a6/?app=1lmbp4"
       },
       {
         "uid": "itad_74",
@@ -14352,16 +14352,6 @@
         "url": "https://itad.link/018d9386-cfed-709f-b218-dbda70a4341e/?app=1lmbp4"
       },
       {
-        "uid": "itad_70",
-        "shopId": 70,
-        "shopName": "Playsum",
-        "price": 4.14,
-        "retailPrice": 30.49,
-        "savings": 86,
-        "currency": "EUR",
-        "url": "https://itad.link/01980d36-6e64-728d-aa03-363f600bcdde/?app=1lmbp4"
-      },
-      {
         "uid": "itad_24",
         "shopId": 24,
         "shopName": "GamersGate",
@@ -14490,6 +14480,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/019593de-584b-732f-881b-b6a51577c20a/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_70",
+        "shopId": 70,
+        "shopName": "Playsum",
+        "price": 30.49,
+        "retailPrice": 30.49,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01980d36-6e64-728d-aa03-363f600bcdde/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -23635,16 +23635,6 @@
         "url": "https://itad.link/018d9386-e03c-739e-be41-4489ace07d99/?app=1lmbp4"
       },
       {
-        "uid": "itad_70",
-        "shopId": 70,
-        "shopName": "Playsum",
-        "price": 3,
-        "retailPrice": 19.99,
-        "savings": 85,
-        "currency": "EUR",
-        "url": "https://itad.link/019a5152-263f-7337-bce4-3f058876b94f/?app=1lmbp4"
-      },
-      {
         "uid": "itad_76",
         "shopId": 76,
         "shopName": "Gamesporium",
@@ -23743,6 +23733,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/01a21351-34b9-71d1-9c5e-10f3f2264820/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_70",
+        "shopId": 70,
+        "shopName": "Playsum",
+        "price": 19.99,
+        "retailPrice": 19.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/019a5152-263f-7337-bce4-3f058876b94f/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -25044,16 +25044,6 @@
         "url": "https://itad.link/01a1f4c8-9b09-7017-8183-416edd8aca76/?app=1lmbp4"
       },
       {
-        "uid": "itad_70",
-        "shopId": 70,
-        "shopName": "Playsum",
-        "price": 7.14,
-        "retailPrice": 29.99,
-        "savings": 76,
-        "currency": "EUR",
-        "url": "https://itad.link/019a3d01-a51d-7099-8442-de8519984436/?app=1lmbp4"
-      },
-      {
         "uid": "itad_76",
         "shopId": 76,
         "shopName": "Gamesporium",
@@ -25192,6 +25182,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/01a0497b-d29c-7143-b8a6-96b79ab51cbe/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_70",
+        "shopId": 70,
+        "shopName": "Playsum",
+        "price": 29.99,
+        "retailPrice": 29.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/019a3d01-a51d-7099-8442-de8519984436/?app=1lmbp4"
       }
     ],
     "customDeals": [],
