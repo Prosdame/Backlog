@@ -6327,8 +6327,8 @@
         "uid": "itad_42",
         "shopId": 42,
         "shopName": "IndieGala Store",
-        "price": 33.64,
-        "retailPrice": 56.07,
+        "price": 33.72,
+        "retailPrice": 56.2,
         "savings": 40,
         "currency": "EUR",
         "url": "https://itad.link/01920bcf-6b5d-714a-8566-c4378dce0855/?app=1lmbp4"
@@ -10731,6 +10731,16 @@
         "savings": 30,
         "currency": "EUR",
         "url": "https://itad.link/01a28b22-c38b-7037-9140-0c6a2837f816/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_73",
+        "shopId": 73,
+        "shopName": "PlanetPlay",
+        "price": 49.99,
+        "retailPrice": 49.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01a289b0-016c-71e0-8468-567ba9eca1d4/?app=1lmbp4"
       }
     ],
     "customDeals": [],
