@@ -26122,5 +26122,40 @@
     "free": false,
     "status": "Not Played",
     "schemaVersion": 2
+  },
+  {
+    "id": "1797641139980",
+    "title": "Raw Metal",
+    "thumb": "https://assets.isthereanydeal.com/018d937f-6f0e-70b1-9dd3-ca2ab1aa539b/banner400.jpg?t=1797562219",
+    "category": "wishlist",
+    "hype": false,
+    "steamAppId": null,
+    "itadId": "018d937f-6f0e-70b1-9dd3-ca2ab1aa539b",
+    "cheapsharkId": null,
+    "selectedStoreId": "cs_1",
+    "ownedPlatform": "",
+    "released": true,
+    "releaseDate": "19 mar 2024",
+    "releaseDateISO": "2024-03-19",
+    "releaseNote": "",
+    "manualReleaseOverride": false,
+    "currency": "USD",
+    "salePrice": 13.99,
+    "retailPrice": 19.99,
+    "discount": 30,
+    "bestStore": "Steam",
+    "deals": [
+      {
+        "storeID": "1",
+        "dealID": "V8ZCGzkYofZowLQ5lPoXK9hWyTOV5NkR%2FYzkegROmEc%3D",
+        "price": "13.99",
+        "retailPrice": "19.99",
+        "savings": "30.015008"
+      }
+    ],
+    "customDeals": [],
+    "free": false,
+    "status": "Not Played",
+    "schemaVersion": 2
   }
 ]
