@@ -4522,7 +4522,7 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 20.26,
+    "salePrice": 20.27,
     "retailPrice": 59.99,
     "discount": 66,
     "bestStore": "Zapagames",
@@ -4531,7 +4531,7 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 20.26,
+        "price": 20.27,
         "retailPrice": 59.99,
         "savings": 66,
         "currency": "EUR",
@@ -4814,16 +4814,6 @@
         "savings": 90,
         "currency": "EUR",
         "url": "https://itad.link/01a1683f-6256-71d1-ad60-7f8f7af3a033/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_42",
-        "shopId": 42,
-        "shopName": "IndieGala Store",
-        "price": 5.99,
-        "retailPrice": 59.99,
-        "savings": 90,
-        "currency": "EUR",
-        "url": "https://itad.link/01a0aefe-22b3-70fc-9b7f-0b483d1031de/?app=1lmbp4"
       },
       {
         "uid": "itad_24",
