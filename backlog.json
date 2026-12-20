@@ -5988,6 +5988,16 @@
         "url": "https://itad.link/018d9386-6bc6-7044-adf9-b577586d12e3/?app=1lmbp4"
       },
       {
+        "uid": "itad_78",
+        "shopId": 78,
+        "shopName": "Zapagames",
+        "price": 7.49,
+        "retailPrice": 14.99,
+        "savings": 50,
+        "currency": "EUR",
+        "url": "https://itad.link/01a08df7-c6ac-72f9-a979-0dbcc4e264fb/?app=1lmbp4"
+      },
+      {
         "uid": "itad_20",
         "shopId": 20,
         "shopName": "GameBillet",
@@ -6026,16 +6036,6 @@
         "savings": 50,
         "currency": "EUR",
         "url": "https://itad.link/01a1f922-e4db-72b2-8d45-299ea85889c9/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_78",
-        "shopId": 78,
-        "shopName": "Zapagames",
-        "price": 7.5,
-        "retailPrice": 14.99,
-        "savings": 50,
-        "currency": "EUR",
-        "url": "https://itad.link/01a08df7-c6ac-72f9-a979-0dbcc4e264fb/?app=1lmbp4"
       },
       {
         "uid": "itad_42",
@@ -8206,9 +8206,9 @@
         "uid": "itad_74",
         "shopId": 74,
         "shopName": "PlayerLand",
-        "price": 5.99,
+        "price": 5.49,
         "retailPrice": 6,
-        "savings": 0,
+        "savings": 8,
         "currency": "EUR",
         "url": "https://itad.link/019c0b72-81f0-72ca-9a82-056e3d753e9c/?app=1lmbp4"
       },
@@ -8351,6 +8351,16 @@
         "url": "https://itad.link/019efe75-af66-7101-9146-095dbe2b9647/?app=1lmbp4"
       },
       {
+        "uid": "itad_77",
+        "shopId": 77,
+        "shopName": "Muve",
+        "price": 23.9,
+        "retailPrice": 23.9,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01a18d61-83fd-7229-8177-4bfadf50d2a6/?app=1lmbp4"
+      },
+      {
         "uid": "itad_26",
         "shopId": 26,
         "shopName": "GamesPlanet UK",
@@ -8399,16 +8409,6 @@
         "savings": 65,
         "currency": "EUR",
         "url": "https://itad.link/019645ee-5f78-7095-b770-23818edf0b50/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_77",
-        "shopId": 77,
-        "shopName": "Muve",
-        "price": 24.9,
-        "retailPrice": 24.9,
-        "savings": 0,
-        "currency": "EUR",
-        "url": "https://itad.link/01a18d61-83fd-7229-8177-4bfadf50d2a6/?app=1lmbp4"
       },
       {
         "uid": "itad_24",
