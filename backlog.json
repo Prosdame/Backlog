@@ -1952,9 +1952,9 @@
         "uid": "itad_16",
         "shopId": 16,
         "shopName": "Epic Game Store",
-        "price": 59.99,
+        "price": 41.99,
         "retailPrice": 59.99,
-        "savings": 0,
+        "savings": 30,
         "currency": "EUR",
         "url": "https://itad.link/01916d8d-4301-712c-adb0-dcd1c4f53554/?app=1lmbp4"
       }
@@ -2000,9 +2000,9 @@
         "uid": "itad_16",
         "shopId": 16,
         "shopName": "Epic Game Store",
-        "price": 59.99,
+        "price": 41.99,
         "retailPrice": 59.99,
-        "savings": 0,
+        "savings": 30,
         "currency": "EUR",
         "url": "https://itad.link/01916d8d-4301-712c-adb0-dcd1c4f53554/?app=1lmbp4"
       }
@@ -2781,16 +2781,6 @@
     "bestStore": "GamesPlanet US",
     "deals": [
       {
-        "uid": "itad_75",
-        "shopId": 75,
-        "shopName": "Fortuna Digital",
-        "price": 16.63,
-        "retailPrice": 29.99,
-        "savings": 45,
-        "currency": "EUR",
-        "url": "https://itad.link/019f4154-67b0-715a-8148-6426ae479013/?app=1lmbp4"
-      },
-      {
         "uid": "itad_36",
         "shopId": 36,
         "shopName": "GreenManGaming",
@@ -2889,6 +2879,16 @@
         "savings": 34,
         "currency": "EUR",
         "url": "https://itad.link/019c0f36-d0b0-7173-8b15-b805df2e80a5/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_75",
+        "shopId": 75,
+        "shopName": "Fortuna Digital",
+        "price": 19.79,
+        "retailPrice": 29.99,
+        "savings": 34,
+        "currency": "EUR",
+        "url": "https://itad.link/019f4154-67b0-715a-8148-6426ae479013/?app=1lmbp4"
       },
       {
         "uid": "itad_42",
@@ -4866,6 +4866,16 @@
         "url": "https://itad.link/01a26582-db04-70bc-9409-4e379068de33/?app=1lmbp4"
       },
       {
+        "uid": "itad_20",
+        "shopId": 20,
+        "shopName": "GameBillet",
+        "price": 6,
+        "retailPrice": 59.99,
+        "savings": 90,
+        "currency": "EUR",
+        "url": "https://itad.link/01a0a96d-cef2-716e-ad8a-99c5e0eaf39c/?app=1lmbp4"
+      },
+      {
         "uid": "itad_36",
         "shopId": 36,
         "shopName": "GreenManGaming",
@@ -4874,16 +4884,6 @@
         "savings": 82,
         "currency": "EUR",
         "url": "https://itad.link/01a0900a-1e98-739e-87ae-27e3816a0fe9/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_20",
-        "shopId": 20,
-        "shopName": "GameBillet",
-        "price": 56.39,
-        "retailPrice": 59.99,
-        "savings": 6,
-        "currency": "EUR",
-        "url": "https://itad.link/01a0a96d-cef2-716e-ad8a-99c5e0eaf39c/?app=1lmbp4"
       },
       {
         "uid": "itad_42",
@@ -14302,16 +14302,6 @@
         "url": "https://itad.link/018d9386-cfed-709f-b218-dbda6feaf5f1/?app=1lmbp4"
       },
       {
-        "uid": "itad_75",
-        "shopId": 75,
-        "shopName": "Fortuna Digital",
-        "price": 3.2,
-        "retailPrice": 30.49,
-        "savings": 90,
-        "currency": "EUR",
-        "url": "https://itad.link/01a24fe5-f806-7085-b088-db90f5b2af9d/?app=1lmbp4"
-      },
-      {
         "uid": "itad_16",
         "shopId": 16,
         "shopName": "Epic Game Store",
@@ -14380,6 +14370,16 @@
         "savings": 85,
         "currency": "EUR",
         "url": "https://itad.link/019bfb09-4979-7182-b684-7be4a9445e03/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_75",
+        "shopId": 75,
+        "shopName": "Fortuna Digital",
+        "price": 4.57,
+        "retailPrice": 30.49,
+        "savings": 85,
+        "currency": "EUR",
+        "url": "https://itad.link/01a24fe5-f806-7085-b088-db90f5b2af9d/?app=1lmbp4"
       },
       {
         "uid": "itad_35",
@@ -16004,18 +16004,18 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 20.99,
+    "salePrice": 19.79,
     "retailPrice": 59.99,
-    "discount": 65,
+    "discount": 67,
     "bestStore": "Fanatical",
     "deals": [
       {
         "uid": "itad_6",
         "shopId": 6,
         "shopName": "Fanatical",
-        "price": 20.99,
+        "price": 19.79,
         "retailPrice": 59.99,
-        "savings": 65,
+        "savings": 67,
         "currency": "EUR",
         "url": "https://itad.link/01a18cc2-e727-7043-abfc-bc69433b9e1d/?app=1lmbp4"
       },
@@ -17872,6 +17872,16 @@
     "discount": 79,
     "bestStore": "GOG",
     "deals": [
+      {
+        "uid": "itad_16",
+        "shopId": 16,
+        "shopName": "Epic Game Store",
+        "price": 0,
+        "retailPrice": 17.99,
+        "savings": 100,
+        "currency": "EUR",
+        "url": "https://itad.link/01a2940f-5cc7-70fd-a9f0-cdc4b87cf37b/?app=1lmbp4"
+      },
       {
         "uid": "itad_35",
         "shopId": 35,
