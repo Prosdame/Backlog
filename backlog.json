@@ -4816,16 +4816,6 @@
         "url": "https://itad.link/01a0900a-1e98-739e-87ae-27e3816a0fe9/?app=1lmbp4"
       },
       {
-        "uid": "itad_42",
-        "shopId": 42,
-        "shopName": "IndieGala Store",
-        "price": 59.99,
-        "retailPrice": 59.99,
-        "savings": 0,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9586-c99a-71cb-8215-c150424d304f/?app=1lmbp4"
-      },
-      {
         "uid": "itad_76",
         "shopId": 76,
         "shopName": "Gamesporium",
@@ -5634,6 +5624,16 @@
         "url": "https://itad.link/01a111c8-8744-72f6-bde0-963b3c7bd569/?app=1lmbp4"
       },
       {
+        "uid": "itad_77",
+        "shopId": 77,
+        "shopName": "Muve",
+        "price": 54.9,
+        "retailPrice": 54.9,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01a11b03-fc54-717d-96fa-6393e7678dd8/?app=1lmbp4"
+      },
+      {
         "uid": "itad_27",
         "shopId": 27,
         "shopName": "GamesPlanet DE",
@@ -5672,16 +5672,6 @@
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/01a0a949-f4dd-715d-a606-a1b3ed7b74c8/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_77",
-        "shopId": 77,
-        "shopName": "Muve",
-        "price": 64.9,
-        "retailPrice": 64.9,
-        "savings": 0,
-        "currency": "EUR",
-        "url": "https://itad.link/01a11b03-fc54-717d-96fa-6393e7678dd8/?app=1lmbp4"
       },
       {
         "uid": "itad_77",
@@ -8176,8 +8166,8 @@
         "uid": "itad_77",
         "shopId": 77,
         "shopName": "Muve",
-        "price": 4.9,
-        "retailPrice": 4.9,
+        "price": 5.9,
+        "retailPrice": 5.9,
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/01a19b8a-f4d0-712c-a145-9bc0198897c5/?app=1lmbp4"
@@ -8351,16 +8341,6 @@
         "url": "https://itad.link/01917f8a-2f27-7392-9780-097c00c41e48/?app=1lmbp4"
       },
       {
-        "uid": "itad_77",
-        "shopId": 77,
-        "shopName": "Muve",
-        "price": 23.9,
-        "retailPrice": 23.9,
-        "savings": 0,
-        "currency": "EUR",
-        "url": "https://itad.link/01a18d61-83fd-7229-8177-4bfadf50d2a6/?app=1lmbp4"
-      },
-      {
         "uid": "itad_28",
         "shopId": 28,
         "shopName": "GamesPlanet FR",
@@ -8409,6 +8389,16 @@
         "savings": 65,
         "currency": "EUR",
         "url": "https://itad.link/019645ee-5f78-7095-b770-23818edf0b50/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_77",
+        "shopId": 77,
+        "shopName": "Muve",
+        "price": 26.9,
+        "retailPrice": 26.9,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01a18d61-83fd-7229-8177-4bfadf50d2a6/?app=1lmbp4"
       },
       {
         "uid": "itad_74",
@@ -11350,16 +11340,6 @@
     "discount": 59,
     "bestStore": "Steam",
     "deals": [
-      {
-        "uid": "itad_6",
-        "shopId": 6,
-        "shopName": "Fanatical",
-        "price": 28.79,
-        "retailPrice": 79.99,
-        "savings": 64,
-        "currency": "EUR",
-        "url": "https://itad.link/019c316e-8b03-7348-aa72-d8d655797c6b/?app=1lmbp4"
-      },
       {
         "uid": "itad_61",
         "shopId": 61,
@@ -15126,6 +15106,16 @@
         "savings": 29,
         "currency": "EUR",
         "url": "https://itad.link/019dd4fc-e345-70d8-9e72-524f7cebdbf5/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_74",
+        "shopId": 74,
+        "shopName": "PlayerLand",
+        "price": 51.99,
+        "retailPrice": 69.99,
+        "savings": 26,
+        "currency": "EUR",
+        "url": "https://itad.link/019eb6e4-9a1a-7397-b865-7c38b5bbba62/?app=1lmbp4"
       },
       {
         "uid": "itad_77",
