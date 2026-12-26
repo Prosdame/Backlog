@@ -4669,7 +4669,7 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 5.17,
+        "price": 5.16,
         "retailPrice": 59.99,
         "savings": 91,
         "currency": "EUR",
@@ -8586,16 +8586,6 @@
         "url": "https://itad.link/019f16d6-5cb9-73f2-81cc-736554861482/?app=1lmbp4"
       },
       {
-        "uid": "itad_78",
-        "shopId": 78,
-        "shopName": "Zapagames",
-        "price": 41.99,
-        "retailPrice": 69.99,
-        "savings": 40,
-        "currency": "EUR",
-        "url": "https://itad.link/01a08df7-e2b8-72be-99e6-89a67495a3a6/?app=1lmbp4"
-      },
-      {
         "uid": "itad_24",
         "shopId": 24,
         "shopName": "GamersGate",
@@ -8634,6 +8624,16 @@
         "savings": 40,
         "currency": "EUR",
         "url": "https://itad.link/019e50b0-49e9-7090-bf8d-2f95f80b90f3/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_78",
+        "shopId": 78,
+        "shopName": "Zapagames",
+        "price": 42,
+        "retailPrice": 69.99,
+        "savings": 40,
+        "currency": "EUR",
+        "url": "https://itad.link/01a08df7-e2b8-72be-99e6-89a67495a3a6/?app=1lmbp4"
       },
       {
         "uid": "itad_74",
@@ -11341,16 +11341,6 @@
     "bestStore": "Steam",
     "deals": [
       {
-        "uid": "itad_6",
-        "shopId": 6,
-        "shopName": "Fanatical",
-        "price": 28.79,
-        "retailPrice": 79.99,
-        "savings": 64,
-        "currency": "EUR",
-        "url": "https://itad.link/019c316e-8b03-7348-aa72-d8d655797c6b/?app=1lmbp4"
-      },
-      {
         "uid": "itad_61",
         "shopId": 61,
         "shopName": "Steam",
@@ -11506,7 +11496,7 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 44.81,
+    "salePrice": 44.8,
     "retailPrice": 69.99,
     "discount": 36,
     "bestStore": "Zapagames",
@@ -11515,7 +11505,7 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 44.81,
+        "price": 44.8,
         "retailPrice": 69.99,
         "savings": 36,
         "currency": "EUR",
@@ -17512,7 +17502,7 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 35,
+        "price": 34.99,
         "retailPrice": 49.99,
         "savings": 30,
         "currency": "EUR",
