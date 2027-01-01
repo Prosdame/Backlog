@@ -2067,7 +2067,7 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 11.69,
+    "salePrice": 11.7,
     "retailPrice": 29.99,
     "discount": 61,
     "bestStore": "Zapagames",
@@ -2076,7 +2076,7 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 11.69,
+        "price": 11.7,
         "retailPrice": 29.99,
         "savings": 61,
         "currency": "EUR",
@@ -2751,6 +2751,16 @@
         "url": "https://itad.link/019c0abc-4684-72ae-a8b7-9b065d5a6b63/?app=1lmbp4"
       },
       {
+        "uid": "itad_70",
+        "shopId": 70,
+        "shopName": "Playsum",
+        "price": 17.16,
+        "retailPrice": 29.99,
+        "savings": 43,
+        "currency": "EUR",
+        "url": "https://itad.link/019c0af6-d40b-739c-853b-a51516e8ff20/?app=1lmbp4"
+      },
+      {
         "uid": "itad_61",
         "shopId": 61,
         "shopName": "Steam",
@@ -2789,16 +2799,6 @@
         "savings": 34,
         "currency": "EUR",
         "url": "https://itad.link/019c0abc-7cbd-7114-8ce4-1ba32cb3fbaf/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_70",
-        "shopId": 70,
-        "shopName": "Playsum",
-        "price": 20.99,
-        "retailPrice": 29.99,
-        "savings": 30,
-        "currency": "EUR",
-        "url": "https://itad.link/019c0af6-d40b-739c-853b-a51516e8ff20/?app=1lmbp4"
       },
       {
         "uid": "itad_77",
@@ -4669,7 +4669,7 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 5.18,
+        "price": 5.17,
         "retailPrice": 59.99,
         "savings": 91,
         "currency": "EUR",
@@ -5624,16 +5624,6 @@
         "url": "https://itad.link/01a111c8-8744-72f6-bde0-963b3c7bd569/?app=1lmbp4"
       },
       {
-        "uid": "itad_77",
-        "shopId": 77,
-        "shopName": "Muve",
-        "price": 54.9,
-        "retailPrice": 54.9,
-        "savings": 0,
-        "currency": "EUR",
-        "url": "https://itad.link/01a11b03-fc54-717d-96fa-6393e7678dd8/?app=1lmbp4"
-      },
-      {
         "uid": "itad_27",
         "shopId": 27,
         "shopName": "GamesPlanet DE",
@@ -5672,6 +5662,16 @@
         "savings": 10,
         "currency": "EUR",
         "url": "https://itad.link/01a0a949-f4dd-715d-a606-a1b3ed7b74c8/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_77",
+        "shopId": 77,
+        "shopName": "Muve",
+        "price": 64.9,
+        "retailPrice": 64.9,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01a11b03-fc54-717d-96fa-6393e7678dd8/?app=1lmbp4"
       },
       {
         "uid": "itad_77",
@@ -7012,16 +7012,6 @@
         "url": "https://itad.link/018d9386-74dd-7068-9aeb-2be20ac82cf7/?app=1lmbp4"
       },
       {
-        "uid": "itad_37",
-        "shopId": 37,
-        "shopName": "Humble Store",
-        "price": 12.5,
-        "retailPrice": 49.99,
-        "savings": 75,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-74dd-7068-9aeb-2be20cc56072/?app=1lmbp4"
-      },
-      {
         "uid": "itad_6",
         "shopId": 6,
         "shopName": "Fanatical",
@@ -7040,6 +7030,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/0193b600-d941-714e-a90a-d33e1ba2d349/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_37",
+        "shopId": 37,
+        "shopName": "Humble Store",
+        "price": 49.99,
+        "retailPrice": 49.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-74dd-7068-9aeb-2be20cc56072/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -7100,16 +7100,6 @@
         "url": "https://itad.link/019c5792-3942-724e-8ae6-98f8643137fc/?app=1lmbp4"
       },
       {
-        "uid": "itad_37",
-        "shopId": 37,
-        "shopName": "Humble Store",
-        "price": 44.24,
-        "retailPrice": 58.99,
-        "savings": 25,
-        "currency": "EUR",
-        "url": "https://itad.link/019c57f1-2fa5-72da-bae6-c5c2ba558d6b/?app=1lmbp4"
-      },
-      {
         "uid": "itad_15",
         "shopId": 15,
         "shopName": "Dreamgame",
@@ -7118,6 +7108,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/019e3b73-3ec9-7349-95d7-4c2be2109c8c/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_37",
+        "shopId": 37,
+        "shopName": "Humble Store",
+        "price": 58.99,
+        "retailPrice": 58.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/019c57f1-2fa5-72da-bae6-c5c2ba558d6b/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -7889,7 +7889,7 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 27.65,
+    "salePrice": 27.66,
     "retailPrice": 59.99,
     "discount": 54,
     "bestStore": "Zapagames",
@@ -7898,7 +7898,7 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 27.65,
+        "price": 27.66,
         "retailPrice": 59.99,
         "savings": 54,
         "currency": "EUR",
@@ -11652,6 +11652,16 @@
         "url": "https://itad.link/019f36d2-3eba-7092-afb5-7f8ad4e41a11/?app=1lmbp4"
       },
       {
+        "uid": "itad_6",
+        "shopId": 6,
+        "shopName": "Fanatical",
+        "price": 57.39,
+        "retailPrice": 69.99,
+        "savings": 18,
+        "currency": "EUR",
+        "url": "https://itad.link/01a06a99-2809-72f1-a725-448804b7ef9f/?app=1lmbp4"
+      },
+      {
         "uid": "itad_77",
         "shopId": 77,
         "shopName": "Muve",
@@ -11700,16 +11710,6 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/019e8e65-a4fa-70b8-bb19-75e49d99f453/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_6",
-        "shopId": 6,
-        "shopName": "Fanatical",
-        "price": 69.99,
-        "retailPrice": 69.99,
-        "savings": 0,
-        "currency": "EUR",
-        "url": "https://itad.link/01a06a99-2809-72f1-a725-448804b7ef9f/?app=1lmbp4"
       },
       {
         "uid": "itad_74",
@@ -12251,16 +12251,6 @@
         "url": "https://itad.link/018d9386-b268-7211-a4ab-f15554cd35c1/?app=1lmbp4"
       },
       {
-        "uid": "itad_37",
-        "shopId": 37,
-        "shopName": "Humble Store",
-        "price": 12.5,
-        "retailPrice": 24.99,
-        "savings": 50,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-b268-7211-a4ab-f15553501194/?app=1lmbp4"
-      },
-      {
         "uid": "itad_36",
         "shopId": 36,
         "shopName": "GreenManGaming",
@@ -12289,6 +12279,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-b268-7211-a4ab-f1555e1b8661/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_37",
+        "shopId": 37,
+        "shopName": "Humble Store",
+        "price": 24.99,
+        "retailPrice": 24.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-b268-7211-a4ab-f15553501194/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -12810,9 +12810,9 @@
         "uid": "itad_37",
         "shopId": 37,
         "shopName": "Humble Store",
-        "price": 32.99,
+        "price": 26.39,
         "retailPrice": 32.99,
-        "savings": 0,
+        "savings": 20,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-b9c8-71ea-8724-47f826af147f/?app=1lmbp4"
       }
@@ -17573,7 +17573,7 @@
         "uid": "itad_78",
         "shopId": 78,
         "shopName": "Zapagames",
-        "price": 35,
+        "price": 34.99,
         "retailPrice": 49.99,
         "savings": 30,
         "currency": "EUR",
