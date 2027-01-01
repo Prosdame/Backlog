@@ -870,10 +870,10 @@
     "cheapsharkId": null,
     "selectedStoreId": null,
     "ownedPlatform": "",
-    "released": false,
+    "released": true,
     "releaseDate": "31 dic 2026",
     "releaseDateISO": "2026-12-31",
-    "releaseNote": "31 dic 2026",
+    "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": null,
@@ -897,10 +897,10 @@
     "cheapsharkId": null,
     "selectedStoreId": null,
     "ownedPlatform": "",
-    "released": false,
+    "released": true,
     "releaseDate": "31 dic 2026",
     "releaseDateISO": "2026-12-31",
-    "releaseNote": "31 dic 2026",
+    "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": null,
@@ -2555,16 +2555,6 @@
         "url": "https://itad.link/018d9386-344e-7092-bfb7-cb3b6ef21c04/?app=1lmbp4"
       },
       {
-        "uid": "itad_77",
-        "shopId": 77,
-        "shopName": "Muve",
-        "price": 5.98,
-        "retailPrice": 29.99,
-        "savings": 80,
-        "currency": "EUR",
-        "url": "https://itad.link/019eb6e4-f103-73c4-a797-8554d9eed54e/?app=1lmbp4"
-      },
-      {
         "uid": "itad_42",
         "shopId": 42,
         "shopName": "IndieGala Store",
@@ -2613,6 +2603,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-344e-7092-bfb7-cb3b72388c21/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_77",
+        "shopId": 77,
+        "shopName": "Muve",
+        "price": 29.99,
+        "retailPrice": 29.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/019eb6e4-f103-73c4-a797-8554d9eed54e/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -2791,6 +2791,16 @@
         "url": "https://itad.link/019c0abc-7cbd-7114-8ce4-1ba32cb3fbaf/?app=1lmbp4"
       },
       {
+        "uid": "itad_70",
+        "shopId": 70,
+        "shopName": "Playsum",
+        "price": 20.99,
+        "retailPrice": 29.99,
+        "savings": 30,
+        "currency": "EUR",
+        "url": "https://itad.link/019c0af6-d40b-739c-853b-a51516e8ff20/?app=1lmbp4"
+      },
+      {
         "uid": "itad_77",
         "shopId": 77,
         "shopName": "Muve",
@@ -2829,16 +2839,6 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/019c0aee-f23e-733a-9623-17eccf38685c/?app=1lmbp4"
-      },
-      {
-        "uid": "itad_70",
-        "shopId": 70,
-        "shopName": "Playsum",
-        "price": 29.99,
-        "retailPrice": 29.99,
-        "savings": 0,
-        "currency": "EUR",
-        "url": "https://itad.link/019c0af6-d40b-739c-853b-a51516e8ff20/?app=1lmbp4"
       },
       {
         "uid": "itad_24",
@@ -2938,16 +2938,6 @@
     "discount": 20,
     "bestStore": "WinGameStore",
     "deals": [
-      {
-        "uid": "itad_36",
-        "shopId": 36,
-        "shopName": "GreenManGaming",
-        "price": 22.49,
-        "retailPrice": 29.99,
-        "savings": 25,
-        "currency": "EUR",
-        "url": "https://itad.link/019ed622-f4cc-73a8-8b9e-8787d0dc84ca/?app=1lmbp4"
-      },
       {
         "uid": "itad_6",
         "shopId": 6,
@@ -3117,6 +3107,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/019f6730-843c-71f0-8ac2-5ff9215a93d4/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_36",
+        "shopId": 36,
+        "shopName": "GreenManGaming",
+        "price": 29.99,
+        "retailPrice": 29.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/019ed622-f4cc-73a8-8b9e-8787d0dc84ca/?app=1lmbp4"
       },
       {
         "uid": "itad_77",
@@ -3758,16 +3758,6 @@
         "url": "https://itad.link/01a16f3e-73c4-72e1-a472-f75e9fa97fe1/?app=1lmbp4"
       },
       {
-        "uid": "itad_37",
-        "shopId": 37,
-        "shopName": "Humble Store",
-        "price": 17.99,
-        "retailPrice": 29.99,
-        "savings": 40,
-        "currency": "EUR",
-        "url": "https://itad.link/018d9386-46b0-70e5-9b53-b1ca0dbfdcd8/?app=1lmbp4"
-      },
-      {
         "uid": "itad_35",
         "shopId": 35,
         "shopName": "GOG",
@@ -3806,6 +3796,16 @@
         "savings": 40,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-46b0-70e5-9b53-b1ca0e3a589d/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_37",
+        "shopId": 37,
+        "shopName": "Humble Store",
+        "price": 29.99,
+        "retailPrice": 29.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/018d9386-46b0-70e5-9b53-b1ca0dbfdcd8/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -4290,16 +4290,6 @@
         "url": "https://itad.link/018d9386-519e-709b-97ad-40c65e8564a2/?app=1lmbp4"
       },
       {
-        "uid": "itad_77",
-        "shopId": 77,
-        "shopName": "Muve",
-        "price": 26.77,
-        "retailPrice": 39.99,
-        "savings": 33,
-        "currency": "EUR",
-        "url": "https://itad.link/019eb6e4-ea1a-7039-bf56-fc6dc169ba7f/?app=1lmbp4"
-      },
-      {
         "uid": "itad_68",
         "shopId": 68,
         "shopName": "Gamer Thor",
@@ -4418,6 +4408,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/018d9386-519e-709b-97ad-40c6657fc24e/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_77",
+        "shopId": 77,
+        "shopName": "Muve",
+        "price": 39.99,
+        "retailPrice": 39.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/019eb6e4-ea1a-7039-bf56-fc6dc169ba7f/?app=1lmbp4"
       },
       {
         "uid": "itad_20",
@@ -5938,16 +5938,6 @@
         "url": "https://itad.link/018d9386-6bc6-7044-adf9-b577586d12e3/?app=1lmbp4"
       },
       {
-        "uid": "itad_78",
-        "shopId": 78,
-        "shopName": "Zapagames",
-        "price": 7.49,
-        "retailPrice": 14.99,
-        "savings": 50,
-        "currency": "EUR",
-        "url": "https://itad.link/01a08df7-c6ac-72f9-a979-0dbcc4e264fb/?app=1lmbp4"
-      },
-      {
         "uid": "itad_20",
         "shopId": 20,
         "shopName": "GameBillet",
@@ -5986,6 +5976,16 @@
         "savings": 50,
         "currency": "EUR",
         "url": "https://itad.link/01a1f922-e4db-72b2-8d45-299ea85889c9/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_78",
+        "shopId": 78,
+        "shopName": "Zapagames",
+        "price": 7.5,
+        "retailPrice": 14.99,
+        "savings": 50,
+        "currency": "EUR",
+        "url": "https://itad.link/01a08df7-c6ac-72f9-a979-0dbcc4e264fb/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -6257,8 +6257,8 @@
         "uid": "itad_42",
         "shopId": 42,
         "shopName": "IndieGala Store",
-        "price": 33.98,
-        "retailPrice": 56.64,
+        "price": 34.12,
+        "retailPrice": 56.88,
         "savings": 40,
         "currency": "EUR",
         "url": "https://itad.link/01920bcf-6b5d-714a-8566-c4378dce0855/?app=1lmbp4"
@@ -9610,16 +9610,6 @@
         "url": "https://itad.link/0196c3b9-8d2e-7153-bdde-0057b9040edf/?app=1lmbp4"
       },
       {
-        "uid": "itad_77",
-        "shopId": 77,
-        "shopName": "Muve",
-        "price": 29.99,
-        "retailPrice": 43.89,
-        "savings": 32,
-        "currency": "EUR",
-        "url": "https://itad.link/019eb6e4-ffea-718f-952c-ce3388674c3d/?app=1lmbp4"
-      },
-      {
         "uid": "itad_73",
         "shopId": 73,
         "shopName": "PlanetPlay",
@@ -9678,6 +9668,16 @@
         "savings": 44,
         "currency": "EUR",
         "url": "https://itad.link/0196c3b9-6fc3-7134-b2b0-1fe402ccc326/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_77",
+        "shopId": 77,
+        "shopName": "Muve",
+        "price": 43.89,
+        "retailPrice": 43.89,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/019eb6e4-ffea-718f-952c-ce3388674c3d/?app=1lmbp4"
       },
       {
         "uid": "itad_37",
@@ -11542,16 +11542,6 @@
         "url": "https://itad.link/019e9354-1d4f-72b0-8113-8fa0daf228ea/?app=1lmbp4"
       },
       {
-        "uid": "itad_6",
-        "shopId": 6,
-        "shopName": "Fanatical",
-        "price": 48.99,
-        "retailPrice": 69.99,
-        "savings": 30,
-        "currency": "EUR",
-        "url": "https://itad.link/01a06a99-2809-72f1-a725-448804b7ef9f/?app=1lmbp4"
-      },
-      {
         "uid": "itad_68",
         "shopId": 68,
         "shopName": "Gamer Thor",
@@ -11612,16 +11602,6 @@
         "url": "https://itad.link/0196c3f9-e33e-723d-9de5-aacc239fbc75/?app=1lmbp4"
       },
       {
-        "uid": "itad_77",
-        "shopId": 77,
-        "shopName": "Muve",
-        "price": 55.99,
-        "retailPrice": 61.79,
-        "savings": 9,
-        "currency": "EUR",
-        "url": "https://itad.link/019eb6e5-08e8-70f2-8bb7-afff3232fd15/?app=1lmbp4"
-      },
-      {
         "uid": "itad_65",
         "shopId": 65,
         "shopName": "JoyBuggy",
@@ -11672,6 +11652,16 @@
         "url": "https://itad.link/019f36d2-3eba-7092-afb5-7f8ad4e41a11/?app=1lmbp4"
       },
       {
+        "uid": "itad_77",
+        "shopId": 77,
+        "shopName": "Muve",
+        "price": 61.79,
+        "retailPrice": 61.79,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/019eb6e5-08e8-70f2-8bb7-afff3232fd15/?app=1lmbp4"
+      },
+      {
         "uid": "itad_28",
         "shopId": 28,
         "shopName": "GamesPlanet FR",
@@ -11710,6 +11700,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/019e8e65-a4fa-70b8-bb19-75e49d99f453/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_6",
+        "shopId": 6,
+        "shopName": "Fanatical",
+        "price": 69.99,
+        "retailPrice": 69.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01a06a99-2809-72f1-a725-448804b7ef9f/?app=1lmbp4"
       },
       {
         "uid": "itad_74",
@@ -12487,16 +12487,6 @@
     "bestStore": "Steam",
     "deals": [
       {
-        "uid": "itad_36",
-        "shopId": 36,
-        "shopName": "GreenManGaming",
-        "price": 33.19,
-        "retailPrice": 39.99,
-        "savings": 17,
-        "currency": "EUR",
-        "url": "https://itad.link/01a23cc8-3b21-707e-bc1c-16b9daaa9cd0/?app=1lmbp4"
-      },
-      {
         "uid": "itad_29",
         "shopId": 29,
         "shopName": "GamesPlanet US",
@@ -12565,6 +12555,16 @@
         "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/01a23cbf-38a9-7071-9c6f-ad7a90cd911e/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_36",
+        "shopId": 36,
+        "shopName": "GreenManGaming",
+        "price": 39.99,
+        "retailPrice": 39.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/01a23cc8-3b21-707e-bc1c-16b9daaa9cd0/?app=1lmbp4"
       }
     ],
     "customDeals": [],
@@ -13387,9 +13387,9 @@
         "uid": "itad_77",
         "shopId": 77,
         "shopName": "Muve",
-        "price": 28,
+        "price": 59.77,
         "retailPrice": 59.77,
-        "savings": 53,
+        "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/019eb6e4-f8b2-704b-bf5b-9faf3aa0654f/?app=1lmbp4"
       },
@@ -13572,16 +13572,6 @@
         "url": "https://itad.link/0197593b-3f66-704b-81fc-0ac2fab5ebb7/?app=1lmbp4"
       },
       {
-        "uid": "itad_77",
-        "shopId": 77,
-        "shopName": "Muve",
-        "price": 34.99,
-        "retailPrice": 69.99,
-        "savings": 50,
-        "currency": "EUR",
-        "url": "https://itad.link/019eb6e4-fff1-7205-83f7-6f31e9ca2156/?app=1lmbp4"
-      },
-      {
         "uid": "itad_65",
         "shopId": 65,
         "shopName": "JoyBuggy",
@@ -13655,6 +13645,16 @@
         "uid": "itad_77",
         "shopId": 77,
         "shopName": "Muve",
+        "price": 69.99,
+        "retailPrice": 69.99,
+        "savings": 0,
+        "currency": "EUR",
+        "url": "https://itad.link/019eb6e4-fff1-7205-83f7-6f31e9ca2156/?app=1lmbp4"
+      },
+      {
+        "uid": "itad_77",
+        "shopId": 77,
+        "shopName": "Muve",
         "price": 71.9,
         "retailPrice": 71.9,
         "savings": 0,
@@ -13694,9 +13694,9 @@
     "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
-    "salePrice": 37.49,
+    "salePrice": 39.99,
     "retailPrice": 49.99,
-    "discount": 25,
+    "discount": 20,
     "bestStore": "GreenManGaming",
     "deals": [
       {
@@ -13770,16 +13770,6 @@
         "url": "https://itad.link/01a26582-ef8d-70af-ae70-b6b85937816f/?app=1lmbp4"
       },
       {
-        "uid": "itad_36",
-        "shopId": 36,
-        "shopName": "GreenManGaming",
-        "price": 37.49,
-        "retailPrice": 49.99,
-        "savings": 25,
-        "currency": "EUR",
-        "url": "https://itad.link/019f2234-3639-7263-8401-0dadfb723415/?app=1lmbp4"
-      },
-      {
         "uid": "itad_24",
         "shopId": 24,
         "shopName": "GamersGate",
@@ -13820,12 +13810,22 @@
         "url": "https://itad.link/019f0231-7704-7331-ae5b-5b4a9461cc3e/?app=1lmbp4"
       },
       {
+        "uid": "itad_36",
+        "shopId": 36,
+        "shopName": "GreenManGaming",
+        "price": 39.99,
+        "retailPrice": 49.99,
+        "savings": 20,
+        "currency": "EUR",
+        "url": "https://itad.link/019f2234-3639-7263-8401-0dadfb723415/?app=1lmbp4"
+      },
+      {
         "uid": "itad_77",
         "shopId": 77,
         "shopName": "Muve",
-        "price": 39.99,
+        "price": 49.94,
         "retailPrice": 49.94,
-        "savings": 20,
+        "savings": 0,
         "currency": "EUR",
         "url": "https://itad.link/019f02d2-97cb-7146-a4bf-5f4bc656981b/?app=1lmbp4"
       },
@@ -16036,10 +16036,10 @@
     "cheapsharkId": null,
     "selectedStoreId": "itad_48",
     "ownedPlatform": "",
-    "released": false,
+    "released": true,
     "releaseDate": "31 dic 2026",
     "releaseDateISO": "2026-12-31",
-    "releaseNote": "31 dic 2026",
+    "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": 23.99,
@@ -17805,10 +17805,10 @@
     "cheapsharkId": null,
     "selectedStoreId": null,
     "ownedPlatform": "",
-    "released": false,
+    "released": true,
     "releaseDate": "31 dic 2026",
     "releaseDateISO": "2026-12-31",
-    "releaseNote": "31 dic 2026",
+    "releaseNote": "",
     "manualReleaseOverride": false,
     "currency": "EUR",
     "salePrice": null,
